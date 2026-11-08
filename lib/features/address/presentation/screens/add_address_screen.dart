@@ -172,7 +172,7 @@ class _AddAddressScreenState extends State<AddAddressScreen> {
                     mainAxisSize: MainAxisSize.min,
                     children: [
                       const CustomText(
-                        text: '+880',
+                        text: '+88',
                         fontWeight: FontWeight.w500,
                       ),
                       Container(

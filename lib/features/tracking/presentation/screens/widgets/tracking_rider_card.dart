@@ -28,6 +28,8 @@ class TrackingRiderCard extends StatelessWidget {
 
     final phone = currentRider.phone?.trim();
 
+    debugPrint('Rider phone: $rider');
+
     return CustomContainer(
       radiusAll: 12.r,
       color: context.colors.bgSecondary,
@@ -87,7 +89,7 @@ class TrackingRiderCard extends StatelessWidget {
               ],
             ),
           ),
-          CommonActionIcon(
+          /*CommonActionIcon(
             onTap: () {
               context.push(
                 RoutePaths.riderChatPath(tracking.orderId),
@@ -95,7 +97,7 @@ class TrackingRiderCard extends StatelessWidget {
               );
             },
             icon: Assets.icons.chat.path,
-          ),
+          ),*/
           SizedBox(width: 8.w),
           CommonActionIcon(
             onTap: () => _open(Uri(scheme: 'tel', path: phone)),
