@@ -78,7 +78,7 @@ abstract final class TrackingStatus {
     if (tracking.rider != null) {
       final minutes = tracking.etaMinutes;
       if (minutes != null && minutes > 0) {
-        return 'Arriving in $minutes minutes';
+        return 'Arriving in soon please wait';
       }
       return 'On the way';
     }

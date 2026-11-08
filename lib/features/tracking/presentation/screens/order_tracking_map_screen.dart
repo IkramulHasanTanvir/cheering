@@ -81,7 +81,7 @@ class _OrderTrackingMapScreenState extends State<OrderTrackingMapScreen> {
                 zoomControlsEnabled: false,
                 compassEnabled: false,
                 mapToolbarEnabled: false,
-                padding: EdgeInsets.only(bottom: 360.h),
+                padding: EdgeInsets.only(bottom: 160.h),
               ),
 
               Positioned(
