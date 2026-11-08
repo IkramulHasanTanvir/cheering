@@ -24,7 +24,7 @@ final List<RouteBase> authRoutes = [
   GoRoute(
     path: RoutePaths.password,
     builder: (context, state) {
-      final email = (state.extra as String?) ?? '';
+      final email = state.extra is String ? state.extra as String : '';
       return PasswordScreen(email: email);
     },
   ),
@@ -32,15 +32,21 @@ final List<RouteBase> authRoutes = [
   GoRoute(
     path: RoutePaths.otp,
     builder: (context, state) {
-      if (state.extra is OtpScreenArgs) {
-        final args = state.extra as OtpScreenArgs;
+      final extra = state.extra;
+      if (extra is OtpScreenArgs) {
         return OtpScreen(
-          email: args.email,
-          isForgotPassword: args.isForgotPassword,
+          email: extra.email,
+          isForgotPassword: extra.isForgotPassword,
+        );
+      }
+      if (extra is Map) {
+        return OtpScreen(
+          email: (extra['email'] as String?) ?? '',
+          isForgotPassword: (extra['isForgotPassword'] as bool?) ?? false,
         );
       }
       return OtpScreen(
-        email: (state.extra as String?) ?? '',
+        email: extra is String ? extra : '',
         isForgotPassword: false,
       );
     },
