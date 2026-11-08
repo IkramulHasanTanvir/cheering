@@ -1,12 +1,13 @@
-import 'package:cheering/core/theme/app_theme_colors.dart';
-import 'package:cheering/features/bottom_nav_bar/data/models/nav_item_model.dart';
+import 'package:flutter/foundation.dart';
 import 'package:flutter/material.dart';
 import 'package:go_router/go_router.dart';
-import 'widgets/bottom_nav_bar.dart';
+import 'package:upgrader/upgrader.dart';
 
-import 'package:flutter_bloc/flutter_bloc.dart';
-import 'package:cheering/features/address/presentation/bloc/address_bloc.dart';
-import 'package:cheering/features/address/presentation/bloc/address_event.dart';
+import '../../../../core/config/app_update_config.dart';
+import '../../../../core/router/app_router.dart';
+import '../../../../core/theme/app_theme_colors.dart';
+import '../../data/models/nav_item_model.dart';
+import 'widgets/bottom_nav_bar.dart';
 
 class BottomNavScreen extends StatefulWidget {
   final StatefulNavigationShell navigationShell;
@@ -32,14 +33,25 @@ class _BottomNavScreenState extends State<BottomNavScreen> {
 
   @override
   Widget build(BuildContext context) {
-    return Scaffold(
-      extendBody: true,
-      backgroundColor: context.colors.background,
-      body: widget.navigationShell,
-      bottomNavigationBar: BottomNavBar(
-        navItems: NavItemModel.navItems,
-        selectedIndex: widget.navigationShell.currentIndex,
-        onItemSelected: _onTabSelected,
+    return UpgradeAlert(
+      upgrader: AppUpdateConfig.upgrader,
+      navigatorKey: rootNavigatorKey,
+      showIgnore: false,
+      showLater: false,
+      barrierDismissible: false,
+      shouldPopScope: () => false,
+      dialogStyle: defaultTargetPlatform == TargetPlatform.iOS
+          ? UpgradeDialogStyle.cupertino
+          : UpgradeDialogStyle.material,
+      child: Scaffold(
+        extendBody: true,
+        backgroundColor: context.colors.background,
+        body: widget.navigationShell,
+        bottomNavigationBar: BottomNavBar(
+          navItems: NavItemModel.navItems,
+          selectedIndex: widget.navigationShell.currentIndex,
+          onItemSelected: _onTabSelected,
+        ),
       ),
     );
   }
