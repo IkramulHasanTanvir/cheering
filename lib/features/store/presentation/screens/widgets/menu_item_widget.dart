@@ -1,6 +1,7 @@
 import 'package:cheering/core/common_widgets/quantity_button.dart';
 import 'package:cheering/core/di/service_locator.dart';
 import 'package:cheering/core/helpers/fly_to_cart.dart';
+import 'package:cheering/core/helpers/toast_message_helper.dart';
 import 'package:cheering/core/router/app_router_notifier.dart';
 import 'package:cheering/core/router/route_paths.dart';
 import 'package:cheering/core/widgets/widgets.dart';
@@ -16,8 +17,13 @@ import 'package:go_router/go_router.dart';
 
 class MenuItemWidget extends StatefulWidget {
   final MenuItemEntity? menuItem;
+  final bool isRestaurantOpen;
 
-  const MenuItemWidget({super.key, this.menuItem});
+  const MenuItemWidget({
+    super.key,
+    this.menuItem,
+    this.isRestaurantOpen = true,
+  });
 
   @override
   State<MenuItemWidget> createState() => _MenuItemWidgetState();
@@ -57,6 +63,10 @@ class _MenuItemWidgetState extends State<MenuItemWidget> {
 
     return CustomContainer(
       onTap: () {
+        if (!widget.isRestaurantOpen) {
+          ToastMessageHelper.show('This restaurant is currently closed.');
+          return;
+        }
         if (isLoggedIn && hasOptions) {
           context.push(RoutePaths.itemDetails, extra: menuItem);
         }
@@ -138,6 +148,10 @@ class _MenuItemWidgetState extends State<MenuItemWidget> {
                             return QuantityButton(
                               count: count,
                               onIncrement: () {
+                                if (!widget.isRestaurantOpen) {
+                                  ToastMessageHelper.show('This restaurant is currently closed.');
+                                  return;
+                                }
                                 if (hasOptions && count == 0) {
                                   context.push(
                                     RoutePaths.itemDetails,

@@ -1,3 +1,4 @@
+import 'package:cheering/core/helpers/toast_message_helper.dart';
 import 'package:cheering/core/router/route_paths.dart';
 import 'package:cheering/core/widgets/widgets.dart';
 import 'package:cheering/features/food/domain/entities/restaurant_entity.dart';
@@ -27,6 +28,10 @@ class RestaurantCardWidget extends StatelessWidget {
     return GestureDetector(
       behavior: HitTestBehavior.opaque,
       onTap: () {
+        if (!restaurant.isOpen) {
+          ToastMessageHelper.show('This restaurant is currently closed.');
+          return;
+        }
         context.push(RoutePaths.storeDetails(restaurant.id), extra: restaurant);
       },
       child: SizedBox(
@@ -49,34 +54,12 @@ class RestaurantCardWidget extends StatelessWidget {
                       alignment: Alignment.center,
                       radiusAll: 12.r,
                       color: context.colors.black.withValues(alpha: 0.7),
-                      child: Padding(
-                        padding: EdgeInsets.symmetric(horizontal: 24.w),
-                        child: Column(
-                          mainAxisSize: MainAxisSize.min,
-                          children: [
-                            CustomText(
-                              bottom: 8.w,
-                              textAlign: TextAlign.center,
-                              text: 'Closed for\nnow',
-                              color: context.colors.white,
-                              fontWeight: FontWeight.w600,
-                            ),
-                            CustomButton(
-                              backgroundColor: context.colors.white,
-                              foregroundColor: context.colors.primary,
-                              fontWeight: FontWeight.w600,
-                              radius: 6.r,
-                              height: 28.w,
-                              fontSize: 12.w,
-                              onPressed: () {
-                                context.push(
-                                  RoutePaths.storeDetails(restaurant.id),
-                                  extra: restaurant,
-                                );
-                              },
-                              label: 'Order for later',
-                            ),
-                          ],
+                      child: Center(
+                        child: CustomText(
+                          textAlign: TextAlign.center,
+                          text: 'Closed for\nnow',
+                          color: context.colors.white,
+                          fontWeight: FontWeight.w600,
                         ),
                       ),
                     ),

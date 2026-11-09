@@ -1,8 +1,4 @@
 import 'package:cheering/core/helpers/fly_to_cart.dart';
-import 'package:cheering/core/helpers/toast_message_helper.dart';
-import 'package:cheering/features/food/domain/entities/restaurant_entity.dart';
-import 'package:cheering/features/food/presentation/screens/widgets/delivery_time_sheet.dart';
-import 'package:cheering/features/orders/domain/entities/order_schedule_state.dart';
 import 'package:flutter/material.dart';
 import 'package:flutter_screenutil/flutter_screenutil.dart';
 import 'package:flutter_bloc/flutter_bloc.dart';
@@ -83,35 +79,13 @@ class _RestaurantDetailsScreenState extends State<RestaurantDetailsScreen> {
     _isAutoScrolling = false;
   }
 
-  Future<void> _handleClosedRestaurant(RestaurantEntity restaurant) async {
-    if (restaurant.businessHours == null || restaurant.businessHours!.isEmpty) {
-      ToastMessageHelper.show('Business hours are not available for this restaurant.');
-      context.pop();
-      return;
-    }
-    final selectedTime = await DeliveryTimeSheet.show(context, restaurant.businessHours!);
-    if (selectedTime != null) {
-      OrderScheduleState.setSchedule(restaurant.id, selectedTime);
-    }else {
-      context.pop();
-    }
-  }
-
   @override
   Widget build(BuildContext context) {
-    return BlocConsumer<RestaurantDetailsBloc, RestaurantDetailsState>(
-      listenWhen: (previous, current) => 
-          previous.status != current.status && 
-          current.status == RestaurantDetailsStatus.success,
-      listener: (context, state) {
-        final restaurant = state.restaurant;
-        if (restaurant != null && !restaurant.isOpen) {
-          _handleClosedRestaurant(restaurant);
-        }
-      },
+    return BlocBuilder<RestaurantDetailsBloc, RestaurantDetailsState>(
       buildWhen: (previous, current) => previous != current,
       builder: (context, state) {
         final restaurant = state.restaurant;
+        final isClosed = restaurant != null && !restaurant.isOpen;
         return FlyToCartScope(
           controller: _fly,
           child: SliverScaffold(
@@ -130,7 +104,36 @@ class _RestaurantDetailsScreenState extends State<RestaurantDetailsScreen> {
                 ),
                 floatingActionButtonLocation:
                     FloatingActionButtonLocation.centerFloat,
-            floatingActionButton: BlocBuilder<CartBloc, CartState>(
+            floatingActionButton: isClosed
+                ? Container(
+                    margin: EdgeInsets.symmetric(horizontal: 16.w),
+                    padding: EdgeInsets.symmetric(
+                      vertical: 12.w,
+                      horizontal: 16.w,
+                    ),
+                    decoration: BoxDecoration(
+                      color: context.colors.black.withValues(alpha: 0.8),
+                      borderRadius: BorderRadius.circular(12.r),
+                    ),
+                    child: Row(
+                      mainAxisAlignment: MainAxisAlignment.center,
+                      children: [
+                        Icon(
+                          Icons.info_outline,
+                          color: context.colors.white,
+                          size: 18.r,
+                        ),
+                        SizedBox(width: 8.w),
+                        CustomText(
+                          text: 'Restaurant is currently closed',
+                          color: context.colors.white,
+                          fontWeight: FontWeight.w600,
+                          fontSize: 14.r,
+                        ),
+                      ],
+                    ),
+                  )
+                : BlocBuilder<CartBloc, CartState>(
               builder: (context, cartState) {
                 final itemCount = cartState.cart?.itemCount ?? 0;
                 return CartTarget(
@@ -173,6 +176,7 @@ class _RestaurantDetailsScreenState extends State<RestaurantDetailsScreen> {
                   ],
                   RestaurantDetailsStatus.success => _buildMenuSections(
                     state.validMenuCategories,
+                    isRestaurantOpen: !isClosed,
                   ),
                 },
               ),
@@ -181,7 +185,10 @@ class _RestaurantDetailsScreenState extends State<RestaurantDetailsScreen> {
         );
   }
 
-  List<Widget> _buildMenuSections(List<MenuCategoryEntity> categories) {
+  List<Widget> _buildMenuSections(
+    List<MenuCategoryEntity> categories, {
+    required bool isRestaurantOpen,
+  }) {
     if (categories.isEmpty) {
       return [
         SizedBox(height: 100.w),
@@ -226,6 +233,7 @@ class _RestaurantDetailsScreenState extends State<RestaurantDetailsScreen> {
                     animationType: CustomItemAnimationType.slide,
                     child: MenuItemWidget(
                       menuItem: category.items[itemIndex],
+                      isRestaurantOpen: isRestaurantOpen,
                     ),
                   );
                 },

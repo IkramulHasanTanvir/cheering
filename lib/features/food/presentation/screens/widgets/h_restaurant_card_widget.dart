@@ -1,3 +1,4 @@
+import 'package:cheering/core/helpers/toast_message_helper.dart';
 import 'package:cheering/core/router/route_paths.dart';
 import 'package:cheering/core/widgets/widgets.dart';
 import 'package:cheering/features/food/domain/entities/restaurant_entity.dart';
@@ -19,7 +20,13 @@ class HRestaurantCardWidget extends StatelessWidget {
       child: GestureDetector(
         behavior: HitTestBehavior.opaque,
         onTap: () {
-          if (restaurant != null) context.push(RoutePaths.storeDetails(restaurant!.id), extra: restaurant);
+          if (restaurant?.isOpen == false) {
+            ToastMessageHelper.show('This restaurant is currently closed.');
+            return;
+          }
+          if (restaurant != null) {
+            context.push(RoutePaths.storeDetails(restaurant!.id), extra: restaurant);
+          }
         },
         child: Row(
           crossAxisAlignment: CrossAxisAlignment.start,
@@ -33,36 +40,23 @@ class HRestaurantCardWidget extends StatelessWidget {
                   borderRadius: 12.r,
                   imageUrl: restaurant?.logoUrl ?? restaurant?.coverImageUrl,
                 ),
-                if(restaurant?.isOpen == false)
-                  Positioned.fill(child: CustomContainer(
-                    alignment: Alignment.center,
-                    radiusAll: 12.r,
-                    color: context.colors.black.withValues(alpha: 0.7),
-                    child: Padding(
-                      padding:  EdgeInsets.symmetric(horizontal: 8.w),
-                      child: Column(
-                        mainAxisSize: MainAxisSize.min,
-                        children: [
-                          CustomText(
-                              bottom: 6.w,
-                              textAlign: TextAlign.center,
-                              fontSize: 10.w,
-                              text: 'Closed for\nnow',color: context.colors.white,fontWeight: FontWeight.w600),
-                          CustomButton(
-                              backgroundColor: context.colors.white,
-                              foregroundColor: context.colors.primary,
-                              fontWeight: FontWeight.w600,
-                              radius: 6.r,
-                              height: 24.w,
-                              fontSize: 10.w,
-                              padding: EdgeInsets.symmetric(horizontal: 4.w),
-                              onPressed: (){
-                                if (restaurant != null) context.push(RoutePaths.storeDetails(restaurant!.id), extra: restaurant);
-                              },label: 'Order for later')
-                        ],
+                if (restaurant?.isOpen == false)
+                  Positioned.fill(
+                    child: CustomContainer(
+                      alignment: Alignment.center,
+                      radiusAll: 12.r,
+                      color: context.colors.black.withValues(alpha: 0.7),
+                      child: Center(
+                        child: CustomText(
+                          textAlign: TextAlign.center,
+                          fontSize: 10.w,
+                          text: 'Closed for\nnow',
+                          color: context.colors.white,
+                          fontWeight: FontWeight.w600,
+                        ),
                       ),
                     ),
-                  )),
+                  ),
               ],
             ),
             SizedBox(width: 16.w),

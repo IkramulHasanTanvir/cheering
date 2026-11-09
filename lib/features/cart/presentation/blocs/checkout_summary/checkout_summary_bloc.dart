@@ -3,7 +3,6 @@ import '../../../../orders/domain/usecases/create_order_usecase.dart';
 import '../../../../orders/domain/entities/create_order_params.dart';
 import '../../../domain/entities/checkout_summary_params.dart';
 import '../../../domain/usecases/get_checkout_summary_usecase.dart';
-import '../../../../orders/domain/entities/order_schedule_state.dart';
 import 'checkout_summary_event.dart';
 import 'checkout_summary_state.dart';
 
@@ -123,7 +122,6 @@ class CheckoutSummaryBloc
     ));
 
     try {
-      // Pass scheduled time if available
       final params = CreateOrderParams(
         paymentMethod: state.paymentMethod,
         addressId: state.currentParams!.addressId,
@@ -131,13 +129,9 @@ class CheckoutSummaryBloc
         tip: state.currentParams!.tip,
         deliveryType: state.currentParams!.deliveryType,
         specialInstructions: event.specialInstructions,
-        scheduledFor: OrderScheduleState.scheduledFor,
       );
 
       final order = await _createOrderUseCase(params);
-      
-      // Clean schedule time after successful order placement
-      OrderScheduleState.clear();
 
       emit(state.copyWith(
         isPlacingOrder: false,

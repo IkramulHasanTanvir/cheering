@@ -78,26 +78,31 @@ class _CartScreenState extends State<CartScreen> {
           bottomNavigationBar:
               state.cart?.items != null && state.cart!.items.isNotEmpty
               ? CartBottomBarWidget(
-                  onPressed: () {
-                    final addressState = context.read<AddressBloc>().state;
-                    final activeAddress = addressState.activeAddress;
-                    if (activeAddress == null || activeAddress.isCurrentLocation) {
-                      context.push(RoutePaths.address);
-                    } else {
-                      final checkoutBloc = context.read<CheckoutSummaryBloc>();
-                      final activeCode = checkoutBloc.state.currentParams?.promoCode ??
-                          checkoutBloc.state.summary?.promoCode;
-                      final isValid = activeCode != null &&
-                          state.cart!.promotions.any((p) => p.code == activeCode);
-                      if (activeCode != null && !isValid) {
-                        final addressId = addressState.activeDefaultId ?? activeAddress.id;
-                        checkoutBloc.add(
-                          LoadCheckoutSummary(CheckoutSummaryParams(addressId: addressId)),
-                        );
-                      }
-                      context.push(RoutePaths.checkout);
-                    }
-                  },
+                  errorText: state.cart?.restaurantIsOpen == false
+                      ? 'Restaurant is currently closed'
+                      : null,
+                  onPressed: state.cart?.restaurantIsOpen == false
+                      ? null
+                      : () {
+                          final addressState = context.read<AddressBloc>().state;
+                          final activeAddress = addressState.activeAddress;
+                          if (activeAddress == null || activeAddress.isCurrentLocation) {
+                            context.push(RoutePaths.address);
+                          } else {
+                            final checkoutBloc = context.read<CheckoutSummaryBloc>();
+                            final activeCode = checkoutBloc.state.currentParams?.promoCode ??
+                                checkoutBloc.state.summary?.promoCode;
+                            final isValid = activeCode != null &&
+                                state.cart!.promotions.any((p) => p.code == activeCode);
+                            if (activeCode != null && !isValid) {
+                              final addressId = addressState.activeDefaultId ?? activeAddress.id;
+                              checkoutBloc.add(
+                                LoadCheckoutSummary(CheckoutSummaryParams(addressId: addressId)),
+                              );
+                            }
+                            context.push(RoutePaths.checkout);
+                          }
+                        },
                   totalPrice: state.cart!.itemTotal)
               : const SizedBox.shrink(),
           bodyList: switch (state.status) {
