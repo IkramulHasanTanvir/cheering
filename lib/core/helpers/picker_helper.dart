@@ -1,3 +1,4 @@
+import 'package:cheering/core/theme/app_text_theme.dart';
 import 'dart:io';
 import 'package:file_picker/file_picker.dart';
 import 'package:flutter/material.dart';
@@ -5,7 +6,7 @@ import 'package:flutter_screenutil/flutter_screenutil.dart';
 import 'package:image_cropper/image_cropper.dart';
 import 'package:image_picker/image_picker.dart';
 
-import '../widgets/widgets.dart';
+import 'package:cheering/core/widgets/widgets.dart';
 
 // // Image only
 // context.pickImage(
@@ -142,17 +143,17 @@ class _PickerCore {
   }) {
     _showSheet(
       context: context,
-      title: 'Select Photo',
+      title: context.l10n.selectPhoto,
       options: [
         _PickerOption(
           icon: Icons.camera_alt,
-          label: 'Camera',
+          label: context.l10n.camera,
           onTap: () =>
               _pickImageFrom(context, ImageSource.camera, onImagePicked),
         ),
         _PickerOption(
           icon: Icons.photo_library,
-          label: 'Gallery',
+          label: context.l10n.gallery,
           onTap: () =>
               _pickImageFrom(context, ImageSource.gallery, onImagePicked),
         ),
@@ -166,11 +167,11 @@ class _PickerCore {
   }) {
     _showSheet(
       context: context,
-      title: 'Select File Type',
+      title: context.l10n.selectFileType,
       options: [
         _PickerOption(
           icon: Icons.insert_drive_file,
-          label: 'Documents',
+          label: context.l10n.documents,
           onTap: () => pickFile(
             context: context,
             type: FileType.custom,
@@ -180,12 +181,8 @@ class _PickerCore {
         ),
         _PickerOption(
           icon: Icons.folder,
-          label: 'Any File',
-          onTap: () => pickFile(
-            context: context,
-            type: FileType.any,
-            onFilePicked: onFilePicked,
-          ),
+          label: context.l10n.anyFile,
+          onTap: () => pickFile(context: context, onFilePicked: onFilePicked),
         ),
       ],
     );
@@ -223,9 +220,9 @@ class _PickerCore {
       if (!context.mounted) return;
       ScaffoldMessenger.of(context).showSnackBar(
         SnackBar(
-          content: CustomText(
-            text: 'Error picking file: $e',
-            color: context.colors.white,
+          content: Text(
+            context.l10n.errorPickingFile(e),
+            style: context.textTheme.bodyMedium.withColor(context.colors.white),
           ),
           backgroundColor: context.colors.error,
         ),
@@ -266,11 +263,11 @@ class _PickerCore {
                   borderRadius: BorderRadius.circular(2.r),
                 ),
               ),
-              CustomText(
-                text: title,
-                fontSize: 16.r,
-                fontWeight: FontWeight.bold,
-                color: sheetContext.colors.textPrimary,
+              Text(
+                title,
+                style: context.textTheme.titleMedium.bold.withColor(
+                  sheetContext.colors.textPrimary,
+                ),
               ),
               SizedBox(height: 20.w),
               Row(
@@ -317,9 +314,11 @@ class _PickerOptionWidget extends StatelessWidget {
               ),
             ),
             SizedBox(height: 8.w),
-            CustomText(
-              text: option.label,
-              color: context.colors.textPrimary,
+            Text(
+              option.label,
+              style: context.textTheme.bodyMedium.withColor(
+                context.colors.textPrimary,
+              ),
               textAlign: TextAlign.center,
             ),
           ],
@@ -343,13 +342,11 @@ class ImageCropHelper {
   static const ImageCropConfig productPicture = ImageCropConfig(
     cropWidth: 1,
     cropHeight: 1,
-    cropStyle: CropStyle.rectangle,
   );
 
   static const ImageCropConfig square = ImageCropConfig(
     cropWidth: 1,
     cropHeight: 1,
-    cropStyle: CropStyle.rectangle,
   );
 
   static ImageCropConfig coverPhoto({
@@ -372,6 +369,7 @@ class ImageCropHelper {
           ? context.colors.textPrimary
           : Colors.black;
 
+      final cropTitle = context?.l10n.cropImage ?? 'Crop Image';
       final cropped = await ImageCropper().cropImage(
         sourcePath: imagePath,
         aspectRatio: CropAspectRatio(
@@ -380,7 +378,7 @@ class ImageCropHelper {
         ),
         uiSettings: [
           AndroidUiSettings(
-            toolbarTitle: 'Crop Image',
+            toolbarTitle: cropTitle,
             toolbarColor: toolbarColor,
             toolbarWidgetColor: Colors.white,
             activeControlsWidgetColor: primaryColor,
@@ -389,7 +387,7 @@ class ImageCropHelper {
             cropStyle: config.cropStyle,
           ),
           IOSUiSettings(
-            title: 'Crop Image',
+            title: cropTitle,
             aspectRatioLockEnabled: true,
             resetAspectRatioEnabled: false,
             cropStyle: config.cropStyle,

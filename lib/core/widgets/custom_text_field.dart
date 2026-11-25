@@ -1,10 +1,11 @@
+import 'package:cheering/core/l10n/l10n.dart';
+import 'package:cheering/core/theme/app_text_theme.dart';
 import 'package:cheering/core/theme/app_theme_colors.dart';
 import 'package:cheering/core/utils/assets/fonts.gen.dart';
 import 'package:cheering/core/utils/validators.dart';
 import 'package:flutter/material.dart';
 import 'package:flutter/services.dart';
 import 'package:flutter_screenutil/flutter_screenutil.dart';
-import 'custom_text.dart';
 
 /// Ultra-smooth, fully customizable, theme-reactive CustomTextField.
 ///
@@ -22,19 +23,19 @@ import 'custom_text.dart';
 /// ```dart
 /// // 1. Default (Required field — label derived automatically)
 /// CustomTextField(
-///   labelText: 'Store Name *',
-///   hintText: 'Enter store name',
+///   labelText: context.l10n.storeName,
+///   hintText: context.l10n.enterStoreName,
 /// )
 ///
 /// // 2. Optional field — just pass validatorType: null
 /// CustomTextField(
-///   labelText: 'Additional Notes',
+///   labelText: context.l10n.additionalNotes,
 ///   validatorType: null,
 /// )
 ///
 /// // 3. Specific validator type (e.g. Email)
 /// CustomTextField(
-///   labelText: 'Email',
+///   labelText: context.l10n.emailLabel,
 ///   validatorType: ValidatorType.email,
 /// )
 /// ```
@@ -502,7 +503,6 @@ class _CustomTextFieldState extends State<CustomTextField>
         : 0.0;
 
     return OverlayEntry(
-      maintainState: false,
       builder: (overlayContext) => Stack(
         children: [
           Positioned.fill(
@@ -736,12 +736,17 @@ class _CustomTextFieldState extends State<CustomTextField>
             mainAxisSize: MainAxisSize.min,
             crossAxisAlignment: CrossAxisAlignment.start,
             children: [
-              CustomText(
-                text: widget.labelText!,
-                fontSize: widget.labelSize.sp,
-                fontWeight: widget.labelWeight,
-                color: widget.labelColor ?? colors.textPrimary,
-                bottom: widget.labelBottom.h,
+              Padding(
+                padding: EdgeInsets.only(bottom: widget.labelBottom.h),
+                child: Text(
+                  widget.labelText!,
+                  style: context.textTheme.titleSmall
+                      .withColor(widget.labelColor ?? colors.textPrimary)
+                      ?.copyWith(
+                        fontSize: widget.labelSize.sp,
+                        fontWeight: widget.labelWeight,
+                      ),
+                ),
               ),
               field,
             ],
@@ -878,7 +883,7 @@ class _DropdownMenuState extends State<_DropdownMenu> {
             ? Padding(
                 padding: EdgeInsets.all(16.r),
                 child: Text(
-                  'No options available',
+                  context.l10n.noOptionsAvailable,
                   style: TextStyle(
                     color: colors.textPlaceholder,
                     fontSize: widget.textSize.sp,

@@ -3,7 +3,7 @@ import 'package:flutter/material.dart';
 import 'package:flutter_screenutil/flutter_screenutil.dart';
 
 import 'package:cheering/core/theme/app_theme_colors.dart';
-import 'custom_sliver_app_bar.dart';
+import 'package:cheering/core/widgets/custom_sliver_app_bar.dart';
 
 class SliverScaffold extends StatefulWidget {
   const SliverScaffold({
@@ -179,9 +179,13 @@ class _SliverScaffoldState extends State<SliverScaffold> {
       floatingActionButton: widget.floatingActionButton != null
           ? RepaintBoundary(child: widget.floatingActionButton!)
           : null,
-      bottomNavigationBar: widget.bottomNavigationBar != null && widget.isNavWrap
+      bottomNavigationBar:
+          widget.bottomNavigationBar != null && widget.isNavWrap
           ? RepaintBoundary(
-              child: _BottomNavWrapper(backgroundColor: widget.backgroundColor, child: widget.bottomNavigationBar!),
+              child: _BottomNavWrapper(
+                backgroundColor: widget.backgroundColor,
+                child: widget.bottomNavigationBar!,
+              ),
             )
           : widget.bottomNavigationBar,
       body: GestureDetector(
@@ -239,7 +243,7 @@ class _RefreshIndicator extends StatelessWidget {
 }
 
 class _BottomNavWrapper extends StatelessWidget {
-  const _BottomNavWrapper({required this.child,  this.backgroundColor});
+  const _BottomNavWrapper({required this.child, this.backgroundColor});
 
   final Widget child;
   final Color? backgroundColor;
@@ -247,7 +251,9 @@ class _BottomNavWrapper extends StatelessWidget {
   @override
   Widget build(BuildContext context) {
     return ColoredBox(
-      color: backgroundColor?.withValues(alpha: 0.6) ?? context.colors.background.withValues(alpha: 0.6),
+      color:
+          backgroundColor?.withValues(alpha: 0.6) ??
+          context.colors.background.withValues(alpha: 0.6),
       child: Padding(
         padding: EdgeInsets.fromLTRB(
           16.w,

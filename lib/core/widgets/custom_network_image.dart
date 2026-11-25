@@ -5,34 +5,13 @@ import 'package:cheering/core/utils/assets/assets.gen.dart';
 import 'package:flutter/material.dart';
 import 'package:shimmer/shimmer.dart';
 
-import 'image_preview_screen.dart';
+import 'package:cheering/core/widgets/image_preview_screen.dart';
 
 // ─────────────────────────────────────────────────────────────────────────────
 // Custom Network Image
 // ─────────────────────────────────────────────────────────────────────────────
 
 class CustomNetworkImage extends StatelessWidget {
-  final String? imageUrl;
-  final File? imageFile;
-  final Widget? fallbackAsset;
-
-  final double? height;
-  final double? width;
-
-  final Border? border;
-  final double? borderRadius;
-  final BoxShape boxShape;
-
-  final Color? backgroundColor;
-  final Widget? child;
-  final ColorFilter? colorFilter;
-
-  final List<BoxShadow>? boxShadow;
-  final bool elevation;
-  final BoxFit? fit;
-
-  final bool _enablePreview;
-
   const CustomNetworkImage({
     super.key,
     this.child,
@@ -68,6 +47,26 @@ class CustomNetworkImage extends StatelessWidget {
     this.elevation = false,
     this.fit,
   }) : _enablePreview = true;
+  final String? imageUrl;
+  final File? imageFile;
+  final Widget? fallbackAsset;
+
+  final double? height;
+  final double? width;
+
+  final Border? border;
+  final double? borderRadius;
+  final BoxShape boxShape;
+
+  final Color? backgroundColor;
+  final Widget? child;
+  final ColorFilter? colorFilter;
+
+  final List<BoxShadow>? boxShadow;
+  final bool elevation;
+  final BoxFit? fit;
+
+  final bool _enablePreview;
 
   // ── Helpers ────────────────────────────────────────────────────────────────
 
@@ -91,9 +90,9 @@ class CustomNetworkImage extends StatelessWidget {
         opaque: false,
         barrierColor: Colors.transparent,
         transitionDuration: const Duration(milliseconds: 250),
-        pageBuilder: (_, __, ___) =>
+        pageBuilder: (_, _, _) =>
             ImagePreviewScreen(imageProvider: provider, heroTag: _heroTag),
-        transitionsBuilder: (_, anim, __, child) =>
+        transitionsBuilder: (_, anim, _, child) =>
             FadeTransition(opacity: anim, child: child),
       ),
     );
@@ -131,21 +130,23 @@ class CustomNetworkImage extends StatelessWidget {
     if (url.isNotEmpty) {
       return CachedNetworkImage(
         imageUrl: url,
-        memCacheWidth:
-            (width != null && width!.isFinite) ? width!.toInt() : null,
-        memCacheHeight:
-            (height != null && height!.isFinite) ? height!.toInt() : null,
+        memCacheWidth: (width != null && width!.isFinite)
+            ? width!.toInt()
+            : null,
+        memCacheHeight: (height != null && height!.isFinite)
+            ? height!.toInt()
+            : null,
         fadeInDuration: Duration.zero,
         fadeOutDuration: Duration.zero,
 
         imageBuilder: (ctx, provider) =>
             _withPreview(ctx, provider: provider, child: _container(provider)),
-        placeholder: (_, __) => Shimmer.fromColors(
+        placeholder: (_, _) => Shimmer.fromColors(
           baseColor: Colors.grey.shade200,
           highlightColor: Colors.grey.shade50,
           child: _container(null, shimmer: true),
         ),
-        errorWidget: (_, __, err) {
+        errorWidget: (_, _, err) {
           debugPrint('❌ Image load error: $err');
           return _fallback();
         },

@@ -4,8 +4,8 @@ import 'package:dio/dio.dart';
 import 'package:flutter/foundation.dart';
 import 'package:google_maps_flutter/google_maps_flutter.dart';
 
-import '../../features/address/domain/entities/map_location_entities.dart';
-import '../config/app_config.dart';
+import 'package:cheering/core/maps/map_location.dart';
+import 'package:cheering/core/config/app_config.dart';
 
 /// Google Places Autocomplete + Details over HTTP.
 class PlacesApiClient {

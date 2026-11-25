@@ -301,6 +301,1338 @@ abstract class AppLocalizations {
   /// In en, this message translates to:
   /// **'Buy groceries, order medicines, explore great deals, and enjoy everything you need in one convenient app.'**
   String get onboardingSubtitle3;
+
+  /// No description provided for @favoritesTitle.
+  ///
+  /// In en, this message translates to:
+  /// **'My Favorites'**
+  String get favoritesTitle;
+
+  /// No description provided for @favoritesEmptyTitle.
+  ///
+  /// In en, this message translates to:
+  /// **'Your Favorite is empty'**
+  String get favoritesEmptyTitle;
+
+  /// No description provided for @favoritesEmptyMessage.
+  ///
+  /// In en, this message translates to:
+  /// **'You haven\'t added anything to your favorite yet'**
+  String get favoritesEmptyMessage;
+
+  /// No description provided for @favoritesExploreButton.
+  ///
+  /// In en, this message translates to:
+  /// **'Start Explore'**
+  String get favoritesExploreButton;
+
+  /// No description provided for @favoritesLoadFailed.
+  ///
+  /// In en, this message translates to:
+  /// **'Failed to load favorites'**
+  String get favoritesLoadFailed;
+
+  /// No description provided for @aConcernOf.
+  ///
+  /// In en, this message translates to:
+  /// **'A Concern of '**
+  String get aConcernOf;
+
+  /// No description provided for @privacyPolicy.
+  ///
+  /// In en, this message translates to:
+  /// **'Privacy Policy'**
+  String get privacyPolicy;
+
+  /// No description provided for @termsConditions.
+  ///
+  /// In en, this message translates to:
+  /// **'Terms & Conditions'**
+  String get termsConditions;
+
+  /// No description provided for @ourStory.
+  ///
+  /// In en, this message translates to:
+  /// **'Our Story'**
+  String get ourStory;
+
+  /// No description provided for @aboutUs.
+  ///
+  /// In en, this message translates to:
+  /// **'About Us'**
+  String get aboutUs;
+
+  /// No description provided for @saveAddress.
+  ///
+  /// In en, this message translates to:
+  /// **'Save Address'**
+  String get saveAddress;
+
+  /// No description provided for @phoneNumber.
+  ///
+  /// In en, this message translates to:
+  /// **'Phone Number'**
+  String get phoneNumber;
+
+  /// No description provided for @landmarkHelpsTheRiderFind.
+  ///
+  /// In en, this message translates to:
+  /// **'Landmark (helps the rider find you)'**
+  String get landmarkHelpsTheRiderFind;
+
+  /// No description provided for @typeYouLocation.
+  ///
+  /// In en, this message translates to:
+  /// **'type you location'**
+  String get typeYouLocation;
+
+  /// No description provided for @area.
+  ///
+  /// In en, this message translates to:
+  /// **'Area'**
+  String get area;
+
+  /// No description provided for @houseRoadBlock.
+  ///
+  /// In en, this message translates to:
+  /// **'House / road / block'**
+  String get houseRoadBlock;
+
+  /// No description provided for @addAddress.
+  ///
+  /// In en, this message translates to:
+  /// **'Add Address'**
+  String get addAddress;
+
+  /// No description provided for @savedAddress.
+  ///
+  /// In en, this message translates to:
+  /// **'Saved Address'**
+  String get savedAddress;
+
+  /// No description provided for @myAddress.
+  ///
+  /// In en, this message translates to:
+  /// **'My Address'**
+  String get myAddress;
+
+  /// No description provided for @searchYourArea.
+  ///
+  /// In en, this message translates to:
+  /// **'Search your area ...'**
+  String get searchYourArea;
+
+  /// No description provided for @pleaseSelectYourLocationOn.
+  ///
+  /// In en, this message translates to:
+  /// **'Please select your location on the map'**
+  String get pleaseSelectYourLocationOn;
+
+  /// No description provided for @change.
+  ///
+  /// In en, this message translates to:
+  /// **'Change'**
+  String get change;
+
+  /// No description provided for @tapToAddYourLocation.
+  ///
+  /// In en, this message translates to:
+  /// **'Tap to add your location'**
+  String get tapToAddYourLocation;
+
+  /// No description provided for @enterManually.
+  ///
+  /// In en, this message translates to:
+  /// **'Enter Manually'**
+  String get enterManually;
+
+  /// No description provided for @useCurrentLocation.
+  ///
+  /// In en, this message translates to:
+  /// **'Use current location'**
+  String get useCurrentLocation;
+
+  /// No description provided for @delete.
+  ///
+  /// In en, this message translates to:
+  /// **'Delete'**
+  String get delete;
+
+  /// No description provided for @setAsDefault.
+  ///
+  /// In en, this message translates to:
+  /// **'Set as Default'**
+  String get setAsDefault;
+
+  /// No description provided for @edit.
+  ///
+  /// In en, this message translates to:
+  /// **'Edit'**
+  String get edit;
+
+  /// No description provided for @deliveryTo.
+  ///
+  /// In en, this message translates to:
+  /// **'Delivery to'**
+  String get deliveryTo;
+
+  /// No description provided for @addYourDeliveryAddressFor.
+  ///
+  /// In en, this message translates to:
+  /// **'Add your delivery address\nfor a faster checkout experience'**
+  String get addYourDeliveryAddressFor;
+
+  /// No description provided for @noSavedAddress.
+  ///
+  /// In en, this message translates to:
+  /// **'No saved address'**
+  String get noSavedAddress;
+
+  /// No description provided for @confirmLocation.
+  ///
+  /// In en, this message translates to:
+  /// **'Confirm Location'**
+  String get confirmLocation;
+
+  /// No description provided for @clear.
+  ///
+  /// In en, this message translates to:
+  /// **'Clear'**
+  String get clear;
+
+  /// No description provided for @noPlacesFoundTryAdding.
+  ///
+  /// In en, this message translates to:
+  /// **'No places found. Try adding area and city, e.g. Dhanmondi, Dhaka'**
+  String get noPlacesFoundTryAdding;
+
+  /// No description provided for @other.
+  ///
+  /// In en, this message translates to:
+  /// **'Other'**
+  String get other;
+
+  /// No description provided for @work.
+  ///
+  /// In en, this message translates to:
+  /// **'Work'**
+  String get work;
+
+  /// No description provided for @saveAs.
+  ///
+  /// In en, this message translates to:
+  /// **'Save As'**
+  String get saveAs;
+
+  /// No description provided for @setAnotherAddressAsDefault.
+  ///
+  /// In en, this message translates to:
+  /// **'Set another address as default before deleting this one'**
+  String get setAnotherAddressAsDefault;
+
+  /// No description provided for @tapToSave.
+  ///
+  /// In en, this message translates to:
+  /// **'Tap to Save'**
+  String get tapToSave;
+
+  /// No description provided for @defaultLabel.
+  ///
+  /// In en, this message translates to:
+  /// **'Default'**
+  String get defaultLabel;
+
+  /// No description provided for @confirm.
+  ///
+  /// In en, this message translates to:
+  /// **'Confirm'**
+  String get confirm;
+
+  /// No description provided for @yourName.
+  ///
+  /// In en, this message translates to:
+  /// **'Your Name'**
+  String get yourName;
+
+  /// No description provided for @enterYourNameToFinish.
+  ///
+  /// In en, this message translates to:
+  /// **'Enter your name to finish creating your account.'**
+  String get enterYourNameToFinish;
+
+  /// No description provided for @tellUsAboutYou.
+  ///
+  /// In en, this message translates to:
+  /// **'Tell us about you'**
+  String get tellUsAboutYou;
+
+  /// No description provided for @continueWithGoogle.
+  ///
+  /// In en, this message translates to:
+  /// **'Continue with Google'**
+  String get continueWithGoogle;
+
+  /// No description provided for @or.
+  ///
+  /// In en, this message translates to:
+  /// **'   Or   '**
+  String get or;
+
+  /// No description provided for @enterYourEmail.
+  ///
+  /// In en, this message translates to:
+  /// **'Enter your email'**
+  String get enterYourEmail;
+
+  /// No description provided for @hiWelcomeBack.
+  ///
+  /// In en, this message translates to:
+  /// **'Hi, Welcome Back! 👋'**
+  String get hiWelcomeBack;
+
+  /// No description provided for @maybeLater.
+  ///
+  /// In en, this message translates to:
+  /// **'Maybe Later'**
+  String get maybeLater;
+
+  /// No description provided for @optionalEnableForFasterSign.
+  ///
+  /// In en, this message translates to:
+  /// **'Optional — enable for faster sign-in, or continue to the app.'**
+  String get optionalEnableForFasterSign;
+
+  /// No description provided for @sendResetCode.
+  ///
+  /// In en, this message translates to:
+  /// **'Send Reset Code'**
+  String get sendResetCode;
+
+  /// No description provided for @enterTheEmailAssociatedWith.
+  ///
+  /// In en, this message translates to:
+  /// **'Enter the email associated with your account and we\'ll send you a verification code.'**
+  String get enterTheEmailAssociatedWith;
+
+  /// No description provided for @forgotPassword.
+  ///
+  /// In en, this message translates to:
+  /// **'Forgot Password? 🔐'**
+  String get forgotPassword;
+
+  /// No description provided for @didnTReceiveCode.
+  ///
+  /// In en, this message translates to:
+  /// **'Didn\'t receive code?'**
+  String get didnTReceiveCode;
+
+  /// No description provided for @confirmSubmit.
+  ///
+  /// In en, this message translates to:
+  /// **'Confirm & Submit'**
+  String get confirmSubmit;
+
+  /// No description provided for @verificationCodeSent.
+  ///
+  /// In en, this message translates to:
+  /// **'We have sent a verification code to {email}'**
+  String verificationCodeSent(Object email);
+
+  /// No description provided for @enterOtp.
+  ///
+  /// In en, this message translates to:
+  /// **'Enter OTP'**
+  String get enterOtp;
+
+  /// No description provided for @loginWithPassword.
+  ///
+  /// In en, this message translates to:
+  /// **'Login with Password'**
+  String get loginWithPassword;
+
+  /// No description provided for @forgotPassword2.
+  ///
+  /// In en, this message translates to:
+  /// **'Forgot Password?'**
+  String get forgotPassword2;
+
+  /// No description provided for @enterYourPassword.
+  ///
+  /// In en, this message translates to:
+  /// **'Enter your password'**
+  String get enterYourPassword;
+
+  /// No description provided for @enterYourPasswordFor.
+  ///
+  /// In en, this message translates to:
+  /// **'Enter your password for {email}'**
+  String enterYourPasswordFor(Object email);
+
+  /// No description provided for @resetPassword.
+  ///
+  /// In en, this message translates to:
+  /// **'Reset Password'**
+  String get resetPassword;
+
+  /// No description provided for @reEnterPassword.
+  ///
+  /// In en, this message translates to:
+  /// **'Re-enter Password'**
+  String get reEnterPassword;
+
+  /// No description provided for @newPassword.
+  ///
+  /// In en, this message translates to:
+  /// **'New Password'**
+  String get newPassword;
+
+  /// No description provided for @enterYourDesiredPasswordIn.
+  ///
+  /// In en, this message translates to:
+  /// **'Enter your desired password in both fields.'**
+  String get enterYourDesiredPasswordIn;
+
+  /// No description provided for @setPassword.
+  ///
+  /// In en, this message translates to:
+  /// **'Set Password'**
+  String get setPassword;
+
+  /// No description provided for @yourPasswordHasBeenUpdated.
+  ///
+  /// In en, this message translates to:
+  /// **'Your password has been updated successfully. Please log in with your new password to continue.'**
+  String get yourPasswordHasBeenUpdated;
+
+  /// No description provided for @passwordChanged.
+  ///
+  /// In en, this message translates to:
+  /// **'Password Changed!'**
+  String get passwordChanged;
+
+  /// No description provided for @loginSignUp.
+  ///
+  /// In en, this message translates to:
+  /// **'Login / Sign up'**
+  String get loginSignUp;
+
+  /// No description provided for @cancel.
+  ///
+  /// In en, this message translates to:
+  /// **'Cancel'**
+  String get cancel;
+
+  /// No description provided for @logInToYourCheering.
+  ///
+  /// In en, this message translates to:
+  /// **'Log in to your Cheering account'**
+  String get logInToYourCheering;
+
+  /// No description provided for @looksLikeYouHavenT.
+  ///
+  /// In en, this message translates to:
+  /// **'Looks like you haven\'t added anything yet.\nExplore restaurants to get started.'**
+  String get looksLikeYouHavenT;
+
+  /// No description provided for @yourCartIsEmpty.
+  ///
+  /// In en, this message translates to:
+  /// **'Your cart is empty'**
+  String get yourCartIsEmpty;
+
+  /// No description provided for @pickupModeIsNotAvailable.
+  ///
+  /// In en, this message translates to:
+  /// **'Pickup mode is not available yet'**
+  String get pickupModeIsNotAvailable;
+
+  /// No description provided for @yourCart.
+  ///
+  /// In en, this message translates to:
+  /// **'Your cart'**
+  String get yourCart;
+
+  /// No description provided for @paymentMethod.
+  ///
+  /// In en, this message translates to:
+  /// **'Payment method'**
+  String get paymentMethod;
+
+  /// No description provided for @placeOrder.
+  ///
+  /// In en, this message translates to:
+  /// **'Place order'**
+  String get placeOrder;
+
+  /// No description provided for @checkout.
+  ///
+  /// In en, this message translates to:
+  /// **'Checkout'**
+  String get checkout;
+
+  /// No description provided for @backToHome.
+  ///
+  /// In en, this message translates to:
+  /// **'Back to home'**
+  String get backToHome;
+
+  /// No description provided for @trackOrder.
+  ///
+  /// In en, this message translates to:
+  /// **'Track order'**
+  String get trackOrder;
+
+  /// No description provided for @orderId.
+  ///
+  /// In en, this message translates to:
+  /// **'Order ID'**
+  String get orderId;
+
+  /// No description provided for @preparingOrderEta.
+  ///
+  /// In en, this message translates to:
+  /// **'{restaurantName} is preparing your order.\nEstimated delivery in ~ {eta} mins.'**
+  String preparingOrderEta(Object restaurantName, Object eta);
+
+  /// No description provided for @orderPlaced.
+  ///
+  /// In en, this message translates to:
+  /// **'Order placed!'**
+  String get orderPlaced;
+
+  /// No description provided for @modifyCountdown.
+  ///
+  /// In en, this message translates to:
+  /// **'Modify(00:0{seconds})'**
+  String modifyCountdown(Object seconds);
+
+  /// No description provided for @pleaseWaitAMomentWhile.
+  ///
+  /// In en, this message translates to:
+  /// **'Please wait a moment while we confirm your order This won\'t take long'**
+  String get pleaseWaitAMomentWhile;
+
+  /// No description provided for @placingYourOrder.
+  ///
+  /// In en, this message translates to:
+  /// **'Placing your Order...'**
+  String get placingYourOrder;
+
+  /// No description provided for @billDetails.
+  ///
+  /// In en, this message translates to:
+  /// **'Bill details'**
+  String get billDetails;
+
+  /// No description provided for @viewDetailsBillings.
+  ///
+  /// In en, this message translates to:
+  /// **'View details billings'**
+  String get viewDetailsBillings;
+
+  /// No description provided for @includingFeeTaxes.
+  ///
+  /// In en, this message translates to:
+  /// **'(Including fee, taxes)\n'**
+  String get includingFeeTaxes;
+
+  /// No description provided for @total.
+  ///
+  /// In en, this message translates to:
+  /// **'Total '**
+  String get total;
+
+  /// No description provided for @addOns.
+  ///
+  /// In en, this message translates to:
+  /// **'Add-ons'**
+  String get addOns;
+
+  /// No description provided for @addMoreItems.
+  ///
+  /// In en, this message translates to:
+  /// **'Add more items'**
+  String get addMoreItems;
+
+  /// No description provided for @itemsCount.
+  ///
+  /// In en, this message translates to:
+  /// **'{itemCount} Items'**
+  String itemsCount(Object itemCount);
+
+  /// No description provided for @etaRange.
+  ///
+  /// In en, this message translates to:
+  /// **'{etaMinMinutes}-{etaMaxMinutes} min'**
+  String etaRange(Object etaMinMinutes, Object etaMaxMinutes);
+
+  /// No description provided for @payWhenYourOrderArrives.
+  ///
+  /// In en, this message translates to:
+  /// **'Pay when your order arrives'**
+  String get payWhenYourOrderArrives;
+
+  /// No description provided for @cashOnDelivery.
+  ///
+  /// In en, this message translates to:
+  /// **'Cash on delivery'**
+  String get cashOnDelivery;
+
+  /// No description provided for @tipGoesRightToThe.
+  ///
+  /// In en, this message translates to:
+  /// **'100% tip goes right to the rider.'**
+  String get tipGoesRightToThe;
+
+  /// No description provided for @tipToYourRider.
+  ///
+  /// In en, this message translates to:
+  /// **'Tip to your rider'**
+  String get tipToYourRider;
+
+  /// No description provided for @noMessagesYet.
+  ///
+  /// In en, this message translates to:
+  /// **'No messages yet'**
+  String get noMessagesYet;
+
+  /// No description provided for @cellularCallIsNotAvailable.
+  ///
+  /// In en, this message translates to:
+  /// **'Cellular call is not available'**
+  String get cellularCallIsNotAvailable;
+
+  /// No description provided for @typeAMessage.
+  ///
+  /// In en, this message translates to:
+  /// **'Type a message ...'**
+  String get typeAMessage;
+
+  /// No description provided for @weAreWorkingHardTo.
+  ///
+  /// In en, this message translates to:
+  /// **'We are working hard to bring you a vibrant community experience. Stay tuned for exciting updates!'**
+  String get weAreWorkingHardTo;
+
+  /// No description provided for @comingSoon.
+  ///
+  /// In en, this message translates to:
+  /// **'Coming Soon!'**
+  String get comingSoon;
+
+  /// No description provided for @community.
+  ///
+  /// In en, this message translates to:
+  /// **'Community'**
+  String get community;
+
+  /// No description provided for @noRestaurantsFound.
+  ///
+  /// In en, this message translates to:
+  /// **'No restaurants found'**
+  String get noRestaurantsFound;
+
+  /// No description provided for @searchForRestaurant.
+  ///
+  /// In en, this message translates to:
+  /// **'Search for restaurant...'**
+  String get searchForRestaurant;
+
+  /// No description provided for @noMenuAvailable.
+  ///
+  /// In en, this message translates to:
+  /// **'No menu available'**
+  String get noMenuAvailable;
+
+  /// No description provided for @restaurantIsCurrentlyClosed.
+  ///
+  /// In en, this message translates to:
+  /// **'Restaurant is currently closed'**
+  String get restaurantIsCurrentlyClosed;
+
+  /// No description provided for @close.
+  ///
+  /// In en, this message translates to:
+  /// **'Close'**
+  String get close;
+
+  /// No description provided for @category.
+  ///
+  /// In en, this message translates to:
+  /// **'Category'**
+  String get category;
+
+  /// No description provided for @allRestaurants.
+  ///
+  /// In en, this message translates to:
+  /// **'All Restaurants'**
+  String get allRestaurants;
+
+  /// No description provided for @discoverWhatEveryoneSEating.
+  ///
+  /// In en, this message translates to:
+  /// **'Discover what everyone\'s eating'**
+  String get discoverWhatEveryoneSEating;
+
+  /// No description provided for @bites.
+  ///
+  /// In en, this message translates to:
+  /// **'Bites 🔥'**
+  String get bites;
+
+  /// No description provided for @prepTime.
+  ///
+  /// In en, this message translates to:
+  /// **' {avgPrepTimeMins} mins'**
+  String prepTime(Object avgPrepTimeMins);
+
+  /// No description provided for @closedForNow.
+  ///
+  /// In en, this message translates to:
+  /// **'Closed for\nnow'**
+  String get closedForNow;
+
+  /// No description provided for @thisRestaurantIsCurrentlyClosed.
+  ///
+  /// In en, this message translates to:
+  /// **'This restaurant is currently closed.'**
+  String get thisRestaurantIsCurrentlyClosed;
+
+  /// No description provided for @topRestaurants.
+  ///
+  /// In en, this message translates to:
+  /// **'Top Restaurants'**
+  String get topRestaurants;
+
+  /// No description provided for @foodNear.
+  ///
+  /// In en, this message translates to:
+  /// **'Food Near 🔥'**
+  String get foodNear;
+
+  /// No description provided for @todaySDeals.
+  ///
+  /// In en, this message translates to:
+  /// **'Today’s Deals'**
+  String get todaySDeals;
+
+  /// No description provided for @topSellers.
+  ///
+  /// In en, this message translates to:
+  /// **'Top Sellers'**
+  String get topSellers;
+
+  /// No description provided for @viewCart.
+  ///
+  /// In en, this message translates to:
+  /// **'View cart'**
+  String get viewCart;
+
+  /// No description provided for @chooseVariant.
+  ///
+  /// In en, this message translates to:
+  /// **'Choose Variant'**
+  String get chooseVariant;
+
+  /// No description provided for @added.
+  ///
+  /// In en, this message translates to:
+  /// **'{count} added'**
+  String added(Object count);
+
+  /// No description provided for @distanceDot.
+  ///
+  /// In en, this message translates to:
+  /// **'  •  {distance}Km'**
+  String distanceDot(Object distance);
+
+  /// No description provided for @view.
+  ///
+  /// In en, this message translates to:
+  /// **'View'**
+  String get view;
+
+  /// No description provided for @searchMenu.
+  ///
+  /// In en, this message translates to:
+  /// **'Search Menu'**
+  String get searchMenu;
+
+  /// No description provided for @distanceLine.
+  ///
+  /// In en, this message translates to:
+  /// **' {distanceKm}Km\n'**
+  String distanceLine(Object distanceKm);
+
+  /// No description provided for @fastest.
+  ///
+  /// In en, this message translates to:
+  /// **'Fastest'**
+  String get fastest;
+
+  /// No description provided for @rating.
+  ///
+  /// In en, this message translates to:
+  /// **'Rating 4+'**
+  String get rating;
+
+  /// No description provided for @under.
+  ///
+  /// In en, this message translates to:
+  /// **'Under ৳300'**
+  String get under;
+
+  /// No description provided for @prepTimePadded.
+  ///
+  /// In en, this message translates to:
+  /// **' {avgPrepTimeMins} mins  '**
+  String prepTimePadded(Object avgPrepTimeMins);
+
+  /// No description provided for @ratingCountLabel.
+  ///
+  /// In en, this message translates to:
+  /// **'({ratingCount} review) · '**
+  String ratingCountLabel(Object ratingCount);
+
+  /// No description provided for @closedForNow2.
+  ///
+  /// In en, this message translates to:
+  /// **'Closed for now'**
+  String get closedForNow2;
+
+  /// No description provided for @viewCartTotal.
+  ///
+  /// In en, this message translates to:
+  /// **'View cart · ৳{total}'**
+  String viewCartTotal(Object total);
+
+  /// No description provided for @trackOrder2.
+  ///
+  /// In en, this message translates to:
+  /// **'Track Order'**
+  String get trackOrder2;
+
+  /// No description provided for @orderAgain.
+  ///
+  /// In en, this message translates to:
+  /// **'Order Again'**
+  String get orderAgain;
+
+  /// No description provided for @rateOrder.
+  ///
+  /// In en, this message translates to:
+  /// **'Rate Order'**
+  String get rateOrder;
+
+  /// No description provided for @orderIn.
+  ///
+  /// In en, this message translates to:
+  /// **'Order In {scheduledFor}'**
+  String orderIn(Object scheduledFor);
+
+  /// No description provided for @unableToLoadOrder.
+  ///
+  /// In en, this message translates to:
+  /// **'Unable to load order'**
+  String get unableToLoadOrder;
+
+  /// No description provided for @orderDetails.
+  ///
+  /// In en, this message translates to:
+  /// **'Order Details'**
+  String get orderDetails;
+
+  /// No description provided for @looksLikeYouHavenT2.
+  ///
+  /// In en, this message translates to:
+  /// **'Looks like you haven\'t any order yet.\nExplore our categories and order now.'**
+  String get looksLikeYouHavenT2;
+
+  /// No description provided for @noOrderYet.
+  ///
+  /// In en, this message translates to:
+  /// **'No Order Yet'**
+  String get noOrderYet;
+
+  /// No description provided for @order.
+  ///
+  /// In en, this message translates to:
+  /// **'Order'**
+  String get order;
+
+  /// No description provided for @submitReview.
+  ///
+  /// In en, this message translates to:
+  /// **'Submit Review'**
+  String get submitReview;
+
+  /// No description provided for @rateYourOrder.
+  ///
+  /// In en, this message translates to:
+  /// **'Rate Your Order'**
+  String get rateYourOrder;
+
+  /// No description provided for @thankYouYourReviewHas.
+  ///
+  /// In en, this message translates to:
+  /// **'Thank you! Your review has been submitted.'**
+  String get thankYouYourReviewHas;
+
+  /// No description provided for @deliveredTo.
+  ///
+  /// In en, this message translates to:
+  /// **'Delivered to'**
+  String get deliveredTo;
+
+  /// No description provided for @scheduledAt.
+  ///
+  /// In en, this message translates to:
+  /// **'Scheduled at {scheduledFor}'**
+  String scheduledAt(Object scheduledFor);
+
+  /// No description provided for @yourOrdersWillAppearHere.
+  ///
+  /// In en, this message translates to:
+  /// **'Your orders will appear here once you place one.'**
+  String get yourOrdersWillAppearHere;
+
+  /// No description provided for @tellUsWhatYouLiked.
+  ///
+  /// In en, this message translates to:
+  /// **'Tell us what you liked or what could be better...'**
+  String get tellUsWhatYouLiked;
+
+  /// No description provided for @leaveACommentOptional.
+  ///
+  /// In en, this message translates to:
+  /// **'Leave a comment (optional)'**
+  String get leaveACommentOptional;
+
+  /// No description provided for @rateRestaurant.
+  ///
+  /// In en, this message translates to:
+  /// **'Rate restaurant'**
+  String get rateRestaurant;
+
+  /// No description provided for @whatWentWell.
+  ///
+  /// In en, this message translates to:
+  /// **'What went well?'**
+  String get whatWentWell;
+
+  /// No description provided for @yourFeedbackHelpsOtherCustomers.
+  ///
+  /// In en, this message translates to:
+  /// **'Your feedback helps other customers and the restaurant'**
+  String get yourFeedbackHelpsOtherCustomers;
+
+  /// No description provided for @howWas.
+  ///
+  /// In en, this message translates to:
+  /// **'How was {restaurantName}?'**
+  String howWas(Object restaurantName);
+
+  /// No description provided for @deliveredInMins.
+  ///
+  /// In en, this message translates to:
+  /// **'Delivered in {deliveryMinutes} mins'**
+  String deliveredInMins(Object deliveryMinutes);
+
+  /// No description provided for @rateYourRider.
+  ///
+  /// In en, this message translates to:
+  /// **'Rate your rider'**
+  String get rateYourRider;
+
+  /// No description provided for @saveChanges.
+  ///
+  /// In en, this message translates to:
+  /// **'Save Changes'**
+  String get saveChanges;
+
+  /// No description provided for @fullName.
+  ///
+  /// In en, this message translates to:
+  /// **'Full Name'**
+  String get fullName;
+
+  /// No description provided for @accountSettings.
+  ///
+  /// In en, this message translates to:
+  /// **'Account Settings'**
+  String get accountSettings;
+
+  /// No description provided for @youWillNeedToLogin.
+  ///
+  /// In en, this message translates to:
+  /// **'You will need to login again to access your account'**
+  String get youWillNeedToLogin;
+
+  /// No description provided for @areYouSureWantTo.
+  ///
+  /// In en, this message translates to:
+  /// **'Are you sure want\nto logout?'**
+  String get areYouSureWantTo;
+
+  /// No description provided for @logout.
+  ///
+  /// In en, this message translates to:
+  /// **'Logout'**
+  String get logout;
+
+  /// No description provided for @aboutUs2.
+  ///
+  /// In en, this message translates to:
+  /// **'About us'**
+  String get aboutUs2;
+
+  /// No description provided for @helpCenter.
+  ///
+  /// In en, this message translates to:
+  /// **'Help Center'**
+  String get helpCenter;
+
+  /// No description provided for @support.
+  ///
+  /// In en, this message translates to:
+  /// **'Support'**
+  String get support;
+
+  /// No description provided for @address.
+  ///
+  /// In en, this message translates to:
+  /// **'Address'**
+  String get address;
+
+  /// No description provided for @editProfile.
+  ///
+  /// In en, this message translates to:
+  /// **'Edit Profile'**
+  String get editProfile;
+
+  /// No description provided for @myAccount.
+  ///
+  /// In en, this message translates to:
+  /// **'My Account'**
+  String get myAccount;
+
+  /// No description provided for @profile.
+  ///
+  /// In en, this message translates to:
+  /// **'Profile'**
+  String get profile;
+
+  /// No description provided for @loginSignUp2.
+  ///
+  /// In en, this message translates to:
+  /// **'Login/ Sign up'**
+  String get loginSignUp2;
+
+  /// No description provided for @signInToAccessYour.
+  ///
+  /// In en, this message translates to:
+  /// **'Sign in to access your order, settings, reward, and exclusive benefits'**
+  String get signInToAccessYour;
+
+  /// No description provided for @welcomeToCheering.
+  ///
+  /// In en, this message translates to:
+  /// **'Welcome to Cheering'**
+  String get welcomeToCheering;
+
+  /// No description provided for @noResultsFound.
+  ///
+  /// In en, this message translates to:
+  /// **'No results found'**
+  String get noResultsFound;
+
+  /// No description provided for @searchFood.
+  ///
+  /// In en, this message translates to:
+  /// **'Search Food'**
+  String get searchFood;
+
+  /// No description provided for @sort.
+  ///
+  /// In en, this message translates to:
+  /// **'Sort'**
+  String get sort;
+
+  /// No description provided for @reset.
+  ///
+  /// In en, this message translates to:
+  /// **'Reset'**
+  String get reset;
+
+  /// No description provided for @filterSort.
+  ///
+  /// In en, this message translates to:
+  /// **'Filter & Sort'**
+  String get filterSort;
+
+  /// No description provided for @recentSearches.
+  ///
+  /// In en, this message translates to:
+  /// **'Recent searches'**
+  String get recentSearches;
+
+  /// No description provided for @dishes.
+  ///
+  /// In en, this message translates to:
+  /// **'Dishes'**
+  String get dishes;
+
+  /// No description provided for @restaurants.
+  ///
+  /// In en, this message translates to:
+  /// **'Restaurants'**
+  String get restaurants;
+
+  /// No description provided for @topPicsForYou.
+  ///
+  /// In en, this message translates to:
+  /// **'Top Pics for you'**
+  String get topPicsForYou;
+
+  /// No description provided for @allStores.
+  ///
+  /// In en, this message translates to:
+  /// **'All Stores'**
+  String get allStores;
+
+  /// No description provided for @searchForProductOrBrands.
+  ///
+  /// In en, this message translates to:
+  /// **'Search for product or brands...'**
+  String get searchForProductOrBrands;
+
+  /// No description provided for @grocery.
+  ///
+  /// In en, this message translates to:
+  /// **'Grocery'**
+  String get grocery;
+
+  /// No description provided for @searchForHelp.
+  ///
+  /// In en, this message translates to:
+  /// **'Search for help'**
+  String get searchForHelp;
+
+  /// No description provided for @youCanToggleStoreStatus.
+  ///
+  /// In en, this message translates to:
+  /// **'You can toggle store status from your store settings or dashboard.'**
+  String get youCanToggleStoreStatus;
+
+  /// No description provided for @howDoIPauseMy.
+  ///
+  /// In en, this message translates to:
+  /// **'How do I pause my store?'**
+  String get howDoIPauseMy;
+
+  /// No description provided for @yourRatingIsAnAverage.
+  ///
+  /// In en, this message translates to:
+  /// **'Your rating is an average of customer reviews submitted over the last 90 days.'**
+  String get yourRatingIsAnAverage;
+
+  /// No description provided for @howIsMyRatingCalculated.
+  ///
+  /// In en, this message translates to:
+  /// **'How is my rating calculated?'**
+  String get howIsMyRatingCalculated;
+
+  /// No description provided for @payoutsAreProcessedInstantlyTo.
+  ///
+  /// In en, this message translates to:
+  /// **'Payouts are processed instantly to your mobile wallet or within 1–2 business days to your bank.'**
+  String get payoutsAreProcessedInstantlyTo;
+
+  /// No description provided for @whenDoPayoutsArrive.
+  ///
+  /// In en, this message translates to:
+  /// **'When do payouts arrive?'**
+  String get whenDoPayoutsArrive;
+
+  /// No description provided for @youCanReachOurSupport.
+  ///
+  /// In en, this message translates to:
+  /// **'You can reach our support team via the “Contact Us” option available in the app.'**
+  String get youCanReachOurSupport;
+
+  /// No description provided for @howDoRefundsWork.
+  ///
+  /// In en, this message translates to:
+  /// **'How do refunds work?'**
+  String get howDoRefundsWork;
+
+  /// No description provided for @youCanAddOrEdit.
+  ///
+  /// In en, this message translates to:
+  /// **'You can add or edit items directly in the Menu tab from the bottom navigation.'**
+  String get youCanAddOrEdit;
+
+  /// No description provided for @howDoIUpdateMy.
+  ///
+  /// In en, this message translates to:
+  /// **'How do I update my menu?'**
+  String get howDoIUpdateMy;
+
+  /// No description provided for @delivered.
+  ///
+  /// In en, this message translates to:
+  /// **'Delivered'**
+  String get delivered;
+
+  /// No description provided for @riderPickedUpOrder.
+  ///
+  /// In en, this message translates to:
+  /// **'Rider picked up order'**
+  String get riderPickedUpOrder;
+
+  /// No description provided for @preparingYourOrder.
+  ///
+  /// In en, this message translates to:
+  /// **'Preparing your order'**
+  String get preparingYourOrder;
+
+  /// No description provided for @orderPlacedTitle.
+  ///
+  /// In en, this message translates to:
+  /// **'Order placed'**
+  String get orderPlacedTitle;
+
+  /// No description provided for @details.
+  ///
+  /// In en, this message translates to:
+  /// **'Details'**
+  String get details;
+
+  /// No description provided for @myOrder.
+  ///
+  /// In en, this message translates to:
+  /// **'My Order'**
+  String get myOrder;
+
+  /// No description provided for @orderIdLabel.
+  ///
+  /// In en, this message translates to:
+  /// **'ID {id}'**
+  String orderIdLabel(Object id);
+
+  /// No description provided for @trackRider.
+  ///
+  /// In en, this message translates to:
+  /// **'Track Rider'**
+  String get trackRider;
+
+  /// No description provided for @store.
+  ///
+  /// In en, this message translates to:
+  /// **'Store'**
+  String get store;
+
+  /// No description provided for @food.
+  ///
+  /// In en, this message translates to:
+  /// **'Food'**
+  String get food;
+
+  /// No description provided for @noOptionsAvailable.
+  ///
+  /// In en, this message translates to:
+  /// **'No options available'**
+  String get noOptionsAvailable;
+
+  /// No description provided for @additionalNotes.
+  ///
+  /// In en, this message translates to:
+  /// **'Additional Notes'**
+  String get additionalNotes;
+
+  /// No description provided for @enterStoreName.
+  ///
+  /// In en, this message translates to:
+  /// **'Enter store name'**
+  String get enterStoreName;
+
+  /// No description provided for @storeName.
+  ///
+  /// In en, this message translates to:
+  /// **'Store Name *'**
+  String get storeName;
+
+  /// No description provided for @cropImage.
+  ///
+  /// In en, this message translates to:
+  /// **'Crop Image'**
+  String get cropImage;
+
+  /// No description provided for @errorPickingFile.
+  ///
+  /// In en, this message translates to:
+  /// **'Error picking file: {e}'**
+  String errorPickingFile(Object e);
+
+  /// No description provided for @anyFile.
+  ///
+  /// In en, this message translates to:
+  /// **'Any File'**
+  String get anyFile;
+
+  /// No description provided for @documents.
+  ///
+  /// In en, this message translates to:
+  /// **'Documents'**
+  String get documents;
+
+  /// No description provided for @selectFileType.
+  ///
+  /// In en, this message translates to:
+  /// **'Select File Type'**
+  String get selectFileType;
+
+  /// No description provided for @gallery.
+  ///
+  /// In en, this message translates to:
+  /// **'Gallery'**
+  String get gallery;
+
+  /// No description provided for @camera.
+  ///
+  /// In en, this message translates to:
+  /// **'Camera'**
+  String get camera;
+
+  /// No description provided for @selectPhoto.
+  ///
+  /// In en, this message translates to:
+  /// **'Select Photo'**
+  String get selectPhoto;
+
+  /// No description provided for @selectRestaurantRating.
+  ///
+  /// In en, this message translates to:
+  /// **'Please select a rating for the restaurant'**
+  String get selectRestaurantRating;
+
+  /// No description provided for @selectRiderRating.
+  ///
+  /// In en, this message translates to:
+  /// **'Please select a rating for the rider'**
+  String get selectRiderRating;
+
+  /// No description provided for @errorTimeout.
+  ///
+  /// In en, this message translates to:
+  /// **'Connection timed out. Please try again.'**
+  String get errorTimeout;
+
+  /// No description provided for @cartItemCount.
+  ///
+  /// In en, this message translates to:
+  /// **'{count, plural, =1{1 item} other{{count} items}}'**
+  String cartItemCount(int count);
 }
 
 class _AppLocalizationsDelegate

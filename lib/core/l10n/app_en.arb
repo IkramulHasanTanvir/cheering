@@ -11,7 +11,9 @@
   "otpSubtitle": "Enter the 6-digit code sent to {phone}",
   "@otpSubtitle": {
     "placeholders": {
-      "phone": { "type": "String" }
+      "phone": {
+        "type": "String"
+      }
     }
   },
   "emailLabel": "Email",
@@ -31,14 +33,380 @@
   "retryButton": "Retry",
   "loadingText": "Loading...",
   "getStartedButton": "Get Started",
-
   "splashTitle": "CHEERING",
   "splashSubtitle": "Order everything",
-
   "onboardingTitle1": "Order Food & Book Rides",
   "onboardingSubtitle1": "Enjoy fast food delivery, instant ride booking, and trusted everyday services with just a few simple taps.",
   "onboardingTitle2": "Pay & Top Up Instantly",
   "onboardingSubtitle2": "Add money, make secure payments, and manage your wallet anytime with a smooth and simple experience.",
   "onboardingTitle3": "Shop & Save Every Day",
-  "onboardingSubtitle3": "Buy groceries, order medicines, explore great deals, and enjoy everything you need in one convenient app."
+  "onboardingSubtitle3": "Buy groceries, order medicines, explore great deals, and enjoy everything you need in one convenient app.",
+  "favoritesTitle": "My Favorites",
+  "favoritesEmptyTitle": "Your Favorite is empty",
+  "favoritesEmptyMessage": "You haven't added anything to your favorite yet",
+  "favoritesExploreButton": "Start Explore",
+  "favoritesLoadFailed": "Failed to load favorites",
+  "aConcernOf": "A Concern of ",
+  "privacyPolicy": "Privacy Policy",
+  "termsConditions": "Terms & Conditions",
+  "ourStory": "Our Story",
+  "aboutUs": "About Us",
+  "saveAddress": "Save Address",
+  "phoneNumber": "Phone Number",
+  "landmarkHelpsTheRiderFind": "Landmark (helps the rider find you)",
+  "typeYouLocation": "type you location",
+  "area": "Area",
+  "houseRoadBlock": "House / road / block",
+  "addAddress": "Add Address",
+  "savedAddress": "Saved Address",
+  "myAddress": "My Address",
+  "searchYourArea": "Search your area ...",
+  "pleaseSelectYourLocationOn": "Please select your location on the map",
+  "change": "Change",
+  "tapToAddYourLocation": "Tap to add your location",
+  "enterManually": "Enter Manually",
+  "useCurrentLocation": "Use current location",
+  "delete": "Delete",
+  "setAsDefault": "Set as Default",
+  "edit": "Edit",
+  "deliveryTo": "Delivery to",
+  "addYourDeliveryAddressFor": "Add your delivery address\nfor a faster checkout experience",
+  "noSavedAddress": "No saved address",
+  "confirmLocation": "Confirm Location",
+  "clear": "Clear",
+  "noPlacesFoundTryAdding": "No places found. Try adding area and city, e.g. Dhanmondi, Dhaka",
+  "other": "Other",
+  "work": "Work",
+  "saveAs": "Save As",
+  "setAnotherAddressAsDefault": "Set another address as default before deleting this one",
+  "tapToSave": "Tap to Save",
+  "defaultLabel": "Default",
+  "confirm": "Confirm",
+  "yourName": "Your Name",
+  "enterYourNameToFinish": "Enter your name to finish creating your account.",
+  "tellUsAboutYou": "Tell us about you",
+  "continueWithGoogle": "Continue with Google",
+  "or": "   Or   ",
+  "enterYourEmail": "Enter your email",
+  "hiWelcomeBack": "Hi, Welcome Back! 👋",
+  "maybeLater": "Maybe Later",
+  "optionalEnableForFasterSign": "Optional — enable for faster sign-in, or continue to the app.",
+  "sendResetCode": "Send Reset Code",
+  "enterTheEmailAssociatedWith": "Enter the email associated with your account and we'll send you a verification code.",
+  "forgotPassword": "Forgot Password? 🔐",
+  "didnTReceiveCode": "Didn't receive code?",
+  "confirmSubmit": "Confirm & Submit",
+  "verificationCodeSent": "We have sent a verification code to {email}",
+  "@verificationCodeSent": {
+    "placeholders": {
+      "email": {
+        "type": "Object"
+      }
+    }
+  },
+  "enterOtp": "Enter OTP",
+  "loginWithPassword": "Login with Password",
+  "forgotPassword2": "Forgot Password?",
+  "enterYourPassword": "Enter your password",
+  "enterYourPasswordFor": "Enter your password for {email}",
+  "@enterYourPasswordFor": {
+    "placeholders": {
+      "email": {
+        "type": "Object"
+      }
+    }
+  },
+  "resetPassword": "Reset Password",
+  "reEnterPassword": "Re-enter Password",
+  "newPassword": "New Password",
+  "enterYourDesiredPasswordIn": "Enter your desired password in both fields.",
+  "setPassword": "Set Password",
+  "yourPasswordHasBeenUpdated": "Your password has been updated successfully. Please log in with your new password to continue.",
+  "passwordChanged": "Password Changed!",
+  "loginSignUp": "Login / Sign up",
+  "cancel": "Cancel",
+  "logInToYourCheering": "Log in to your Cheering account",
+  "looksLikeYouHavenT": "Looks like you haven't added anything yet.\nExplore restaurants to get started.",
+  "yourCartIsEmpty": "Your cart is empty",
+  "pickupModeIsNotAvailable": "Pickup mode is not available yet",
+  "yourCart": "Your cart",
+  "paymentMethod": "Payment method",
+  "placeOrder": "Place order",
+  "checkout": "Checkout",
+  "backToHome": "Back to home",
+  "trackOrder": "Track order",
+  "orderId": "Order ID",
+  "preparingOrderEta": "{restaurantName} is preparing your order.\nEstimated delivery in ~ {eta} mins.",
+  "@preparingOrderEta": {
+    "placeholders": {
+      "restaurantName": {
+        "type": "Object"
+      },
+      "eta": {
+        "type": "Object"
+      }
+    }
+  },
+  "orderPlaced": "Order placed!",
+  "modifyCountdown": "Modify(00:0{seconds})",
+  "@modifyCountdown": {
+    "placeholders": {
+      "seconds": {
+        "type": "Object"
+      }
+    }
+  },
+  "pleaseWaitAMomentWhile": "Please wait a moment while we confirm your order This won't take long",
+  "placingYourOrder": "Placing your Order...",
+  "billDetails": "Bill details",
+  "viewDetailsBillings": "View details billings",
+  "includingFeeTaxes": "(Including fee, taxes)\n",
+  "total": "Total ",
+  "addOns": "Add-ons",
+  "addMoreItems": "Add more items",
+  "itemsCount": "{itemCount} Items",
+  "@itemsCount": {
+    "placeholders": {
+      "itemCount": {
+        "type": "Object"
+      }
+    }
+  },
+  "etaRange": "{etaMinMinutes}-{etaMaxMinutes} min",
+  "@etaRange": {
+    "placeholders": {
+      "etaMinMinutes": {
+        "type": "Object"
+      },
+      "etaMaxMinutes": {
+        "type": "Object"
+      }
+    }
+  },
+  "payWhenYourOrderArrives": "Pay when your order arrives",
+  "cashOnDelivery": "Cash on delivery",
+  "tipGoesRightToThe": "100% tip goes right to the rider.",
+  "tipToYourRider": "Tip to your rider",
+  "noMessagesYet": "No messages yet",
+  "cellularCallIsNotAvailable": "Cellular call is not available",
+  "typeAMessage": "Type a message ...",
+  "weAreWorkingHardTo": "We are working hard to bring you a vibrant community experience. Stay tuned for exciting updates!",
+  "comingSoon": "Coming Soon!",
+  "community": "Community",
+  "noRestaurantsFound": "No restaurants found",
+  "searchForRestaurant": "Search for restaurant...",
+  "noMenuAvailable": "No menu available",
+  "restaurantIsCurrentlyClosed": "Restaurant is currently closed",
+  "close": "Close",
+  "category": "Category",
+  "allRestaurants": "All Restaurants",
+  "discoverWhatEveryoneSEating": "Discover what everyone's eating",
+  "bites": "Bites 🔥",
+  "prepTime": " {avgPrepTimeMins} mins",
+  "@prepTime": {
+    "placeholders": {
+      "avgPrepTimeMins": {
+        "type": "Object"
+      }
+    }
+  },
+  "closedForNow": "Closed for\nnow",
+  "thisRestaurantIsCurrentlyClosed": "This restaurant is currently closed.",
+  "topRestaurants": "Top Restaurants",
+  "foodNear": "Food Near 🔥",
+  "todaySDeals": "Today’s Deals",
+  "topSellers": "Top Sellers",
+  "viewCart": "View cart",
+  "chooseVariant": "Choose Variant",
+  "added": "{count} added",
+  "@added": {
+    "placeholders": {
+      "count": {
+        "type": "Object"
+      }
+    }
+  },
+  "distanceDot": "  •  {distance}Km",
+  "@distanceDot": {
+    "placeholders": {
+      "distance": {
+        "type": "Object"
+      }
+    }
+  },
+  "view": "View",
+  "searchMenu": "Search Menu",
+  "distanceLine": " {distanceKm}Km\n",
+  "@distanceLine": {
+    "placeholders": {
+      "distanceKm": {
+        "type": "Object"
+      }
+    }
+  },
+  "fastest": "Fastest",
+  "rating": "Rating 4+",
+  "under": "Under ৳300",
+  "prepTimePadded": " {avgPrepTimeMins} mins  ",
+  "@prepTimePadded": {
+    "placeholders": {
+      "avgPrepTimeMins": {
+        "type": "Object"
+      }
+    }
+  },
+  "ratingCountLabel": "({ratingCount} review) · ",
+  "@ratingCountLabel": {
+    "placeholders": {
+      "ratingCount": {
+        "type": "Object"
+      }
+    }
+  },
+  "closedForNow2": "Closed for now",
+  "viewCartTotal": "View cart · ৳{total}",
+  "@viewCartTotal": {
+    "placeholders": {
+      "total": {
+        "type": "Object"
+      }
+    }
+  },
+  "trackOrder2": "Track Order",
+  "orderAgain": "Order Again",
+  "rateOrder": "Rate Order",
+  "orderIn": "Order In {scheduledFor}",
+  "@orderIn": {
+    "placeholders": {
+      "scheduledFor": {
+        "type": "Object"
+      }
+    }
+  },
+  "unableToLoadOrder": "Unable to load order",
+  "orderDetails": "Order Details",
+  "looksLikeYouHavenT2": "Looks like you haven't any order yet.\nExplore our categories and order now.",
+  "noOrderYet": "No Order Yet",
+  "order": "Order",
+  "submitReview": "Submit Review",
+  "rateYourOrder": "Rate Your Order",
+  "thankYouYourReviewHas": "Thank you! Your review has been submitted.",
+  "deliveredTo": "Delivered to",
+  "scheduledAt": "Scheduled at {scheduledFor}",
+  "@scheduledAt": {
+    "placeholders": {
+      "scheduledFor": {
+        "type": "Object"
+      }
+    }
+  },
+  "yourOrdersWillAppearHere": "Your orders will appear here once you place one.",
+  "tellUsWhatYouLiked": "Tell us what you liked or what could be better...",
+  "leaveACommentOptional": "Leave a comment (optional)",
+  "rateRestaurant": "Rate restaurant",
+  "whatWentWell": "What went well?",
+  "yourFeedbackHelpsOtherCustomers": "Your feedback helps other customers and the restaurant",
+  "howWas": "How was {restaurantName}?",
+  "@howWas": {
+    "placeholders": {
+      "restaurantName": {
+        "type": "Object"
+      }
+    }
+  },
+  "deliveredInMins": "Delivered in {deliveryMinutes} mins",
+  "@deliveredInMins": {
+    "placeholders": {
+      "deliveryMinutes": {
+        "type": "Object"
+      }
+    }
+  },
+  "rateYourRider": "Rate your rider",
+  "saveChanges": "Save Changes",
+  "fullName": "Full Name",
+  "accountSettings": "Account Settings",
+  "youWillNeedToLogin": "You will need to login again to access your account",
+  "areYouSureWantTo": "Are you sure want\nto logout?",
+  "logout": "Logout",
+  "aboutUs2": "About us",
+  "helpCenter": "Help Center",
+  "support": "Support",
+  "address": "Address",
+  "editProfile": "Edit Profile",
+  "myAccount": "My Account",
+  "profile": "Profile",
+  "loginSignUp2": "Login/ Sign up",
+  "signInToAccessYour": "Sign in to access your order, settings, reward, and exclusive benefits",
+  "welcomeToCheering": "Welcome to Cheering",
+  "noResultsFound": "No results found",
+  "searchFood": "Search Food",
+  "sort": "Sort",
+  "reset": "Reset",
+  "filterSort": "Filter & Sort",
+  "recentSearches": "Recent searches",
+  "dishes": "Dishes",
+  "restaurants": "Restaurants",
+  "topPicsForYou": "Top Pics for you",
+  "allStores": "All Stores",
+  "searchForProductOrBrands": "Search for product or brands...",
+  "grocery": "Grocery",
+  "searchForHelp": "Search for help",
+  "youCanToggleStoreStatus": "You can toggle store status from your store settings or dashboard.",
+  "howDoIPauseMy": "How do I pause my store?",
+  "yourRatingIsAnAverage": "Your rating is an average of customer reviews submitted over the last 90 days.",
+  "howIsMyRatingCalculated": "How is my rating calculated?",
+  "payoutsAreProcessedInstantlyTo": "Payouts are processed instantly to your mobile wallet or within 1–2 business days to your bank.",
+  "whenDoPayoutsArrive": "When do payouts arrive?",
+  "youCanReachOurSupport": "You can reach our support team via the “Contact Us” option available in the app.",
+  "howDoRefundsWork": "How do refunds work?",
+  "youCanAddOrEdit": "You can add or edit items directly in the Menu tab from the bottom navigation.",
+  "howDoIUpdateMy": "How do I update my menu?",
+  "delivered": "Delivered",
+  "riderPickedUpOrder": "Rider picked up order",
+  "preparingYourOrder": "Preparing your order",
+  "orderPlacedTitle": "Order placed",
+  "details": "Details",
+  "myOrder": "My Order",
+  "orderIdLabel": "ID {id}",
+  "@orderIdLabel": {
+    "placeholders": {
+      "id": {
+        "type": "Object"
+      }
+    }
+  },
+  "trackRider": "Track Rider",
+  "store": "Store",
+  "food": "Food",
+  "noOptionsAvailable": "No options available",
+  "additionalNotes": "Additional Notes",
+  "enterStoreName": "Enter store name",
+  "storeName": "Store Name *",
+  "cropImage": "Crop Image",
+  "errorPickingFile": "Error picking file: {e}",
+  "@errorPickingFile": {
+    "placeholders": {
+      "e": {
+        "type": "Object"
+      }
+    }
+  },
+  "anyFile": "Any File",
+  "documents": "Documents",
+  "selectFileType": "Select File Type",
+  "gallery": "Gallery",
+  "camera": "Camera",
+  "selectPhoto": "Select Photo",
+  "selectRestaurantRating": "Please select a rating for the restaurant",
+  "selectRiderRating": "Please select a rating for the rider",
+  "errorTimeout": "Connection timed out. Please try again.",
+  "cartItemCount": "{count, plural, =1{1 item} other{{count} items}}",
+  "@cartItemCount": {
+    "placeholders": {
+      "count": {
+        "type": "int"
+      }
+    }
+  }
 }

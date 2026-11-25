@@ -3,11 +3,10 @@ import 'dart:math' as math;
 import 'package:cheering/core/helpers/map_marker_helper.dart';
 import 'package:cheering/core/services/directions_api_client.dart';
 import 'package:cheering/core/utils/assets/assets.gen.dart';
-import 'package:cheering/features/address/domain/entities/map_location_entities.dart';
-import 'package:cheering/features/tracking/domain/entities/order_tracking_entity.dart';
+import 'package:cheering/core/maps/map_location.dart';
+import 'package:cheering/features/tracking/domain/entities/order_tracking.dart';
 import 'package:cheering/features/tracking/presentation/helpers/tracking_status.dart';
 import 'package:flutter/material.dart';
-import 'package:get_it/get_it.dart';
 import 'package:google_maps_flutter/google_maps_flutter.dart';
 
 class TrackingMapOverlay {
@@ -22,8 +21,8 @@ class TrackingMapOverlay {
   final List<LatLng> routePoints;
 
   static Future<TrackingMapOverlay> build({
-    required OrderTrackingEntity tracking,
-    DirectionsApiClient? directionsClient,
+    required OrderTracking tracking,
+    required DirectionsApiClient directionsClient,
   }) async {
     final restaurant = TrackingMapGeometry.restaurantOf(tracking);
     final rider = TrackingMapGeometry.riderOf(tracking);
@@ -31,24 +30,19 @@ class TrackingMapOverlay {
 
     final icons = await Future.wait<BitmapDescriptor?>([
       if (delivery == null)
-        Future<BitmapDescriptor?>.value(null)
+        Future<BitmapDescriptor?>.value()
       else
-        _loadIcon(
-          () => MapMarkerHelper.createLocationMarker(
-            size: 58,
-          ),
-        ),
+        _loadIcon(() => MapMarkerHelper.createLocationMarker(size: 58)),
       if (restaurant == null)
-        Future<BitmapDescriptor?>.value(null)
+        Future<BitmapDescriptor?>.value()
       else
         _loadIcon(
           () => MapMarkerHelper.createSvgBadgeMarker(
             assetPath: Assets.icons.statusOrder.path,
-            size: 42,
           ),
         ),
       if (rider == null)
-        Future<BitmapDescriptor?>.value(null)
+        Future<BitmapDescriptor?>.value()
       else
         _loadIcon(
           () => MapMarkerHelper.createProfileMarker(
@@ -63,11 +57,7 @@ class TrackingMapOverlay {
     final restaurantIcon = icons[1];
     final riderIcon = icons[2];
 
-    final client =
-        directionsClient ??
-        (GetIt.I.isRegistered<DirectionsApiClient>()
-            ? GetIt.I<DirectionsApiClient>()
-            : DirectionsApiClient());
+    final client = directionsClient;
 
     final isOutForDelivery =
         TrackingStatus.normalize(tracking.status) ==
@@ -107,7 +97,6 @@ class TrackingMapOverlay {
             markerId: const MarkerId('customer'),
             position: delivery,
             icon: customerIcon,
-            anchor: const Offset(0.5, 1.0),
             zIndexInt: 2,
             infoWindow: InfoWindow(title: tracking.deliveryAddressText),
           ),
@@ -120,7 +109,6 @@ class TrackingMapOverlay {
                 BitmapDescriptor.defaultMarkerWithHue(
                   BitmapDescriptor.hueAzure,
                 ),
-            anchor: const Offset(0.5, 1.0),
             zIndexInt: 3,
             infoWindow: InfoWindow(title: tracking.rider?.name ?? 'Rider'),
           ),
@@ -129,24 +117,22 @@ class TrackingMapOverlay {
             markerId: const MarkerId('restaurant'),
             position: restaurant,
             icon: restaurantIcon,
-            anchor: const Offset(0.5, 1.0),
             infoWindow: InfoWindow(title: tracking.restaurantName),
           ),
       },
-      polylines:
-          points.length < 2
-              ? const {}
-              : {
-                Polyline(
-                  polylineId: const PolylineId('route'),
-                  color: const Color(0xFF2563EB),
-                  width: 5,
-                  points: points,
-                  startCap: Cap.roundCap,
-                  endCap: Cap.roundCap,
-                  jointType: JointType.round,
-                ),
-              },
+      polylines: points.length < 2
+          ? const {}
+          : {
+              Polyline(
+                polylineId: const PolylineId('route'),
+                color: const Color(0xFF2563EB),
+                width: 5,
+                points: points,
+                startCap: Cap.roundCap,
+                endCap: Cap.roundCap,
+                jointType: JointType.round,
+              ),
+            },
     );
   }
 
@@ -167,36 +153,35 @@ abstract final class TrackingMapGeometry {
   static const singlePointZoom = 15.0;
   static const boundsPadding = 72.0;
 
-  static LatLng? restaurantOf(OrderTrackingEntity tracking) =>
+  static LatLng? restaurantOf(OrderTracking tracking) =>
       _validLatLng(tracking.restaurantLatitude, tracking.restaurantLongitude);
 
-  static LatLng? riderOf(OrderTrackingEntity tracking) {
+  static LatLng? riderOf(OrderTracking tracking) {
     final location = tracking.riderLocation;
     if (location == null) return null;
     return _validLatLng(location.latitude, location.longitude);
   }
 
-  static LatLng? deliveryOf(OrderTrackingEntity tracking) =>
+  static LatLng? deliveryOf(OrderTracking tracking) =>
       _validLatLng(tracking.deliveryLatitude, tracking.deliveryLongitude);
 
-  static List<LatLng> routePointsOf(OrderTrackingEntity tracking) {
+  static List<LatLng> routePointsOf(OrderTracking tracking) {
     return [?restaurantOf(tracking), ?riderOf(tracking), ?deliveryOf(tracking)];
   }
 
-  static LatLng initialTargetOf(OrderTrackingEntity tracking) =>
+  static LatLng initialTargetOf(OrderTracking tracking) =>
       riderOf(tracking) ??
       deliveryOf(tracking) ??
       restaurantOf(tracking) ??
       MapLocationDefaults.dhaka;
 
   static CameraUpdate? cameraUpdateOf(
-    OrderTrackingEntity tracking, {
+    OrderTracking tracking, {
     List<LatLng>? routePoints,
   }) {
-    final points =
-        (routePoints != null && routePoints.isNotEmpty)
-            ? routePoints
-            : routePointsOf(tracking);
+    final points = (routePoints != null && routePoints.isNotEmpty)
+        ? routePoints
+        : routePointsOf(tracking);
     if (points.isEmpty) return null;
     if (points.length == 1) {
       return CameraUpdate.newLatLngZoom(points.first, singlePointZoom);

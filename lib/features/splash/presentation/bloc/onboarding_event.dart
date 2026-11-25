@@ -8,9 +8,8 @@ sealed class OnboardingEvent extends Equatable {
 }
 
 final class OnboardingPageChanged extends OnboardingEvent {
-  final int pageIndex;
-
   const OnboardingPageChanged(this.pageIndex);
+  final int pageIndex;
 
   @override
   List<Object?> get props => [pageIndex];

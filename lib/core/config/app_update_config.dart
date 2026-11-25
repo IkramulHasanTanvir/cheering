@@ -6,8 +6,6 @@ class AppUpdateConfig {
 
   static final Upgrader upgrader = Upgrader(
     debugLogging: kDebugMode,
-    // Set debugDisplayAlways to true temporarily if you need to test the dialog in development
-    debugDisplayAlways: false,
     durationUntilAlertAgain: const Duration(days: 1),
   );
 }

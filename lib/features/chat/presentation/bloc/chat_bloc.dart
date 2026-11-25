@@ -1,173 +1,108 @@
+import 'package:bloc_concurrency/bloc_concurrency.dart';
 import 'package:flutter_bloc/flutter_bloc.dart';
 
-import '../../domain/entities/chat_message_entity.dart';
-import '../../domain/entities/order_chat_thread_entity.dart';
-import '../../domain/usecases/get_order_chat_thread_usecase.dart';
-import '../../domain/usecases/send_chat_message_usecase.dart';
-import 'chat_event.dart';
-import 'chat_state.dart';
+import 'package:cheering/core/errors/app_exception.dart';
+import 'package:cheering/features/chat/domain/entities/chat.dart';
+import 'package:cheering/features/chat/domain/repositories/chat_repository.dart';
+import 'package:cheering/features/chat/presentation/bloc/chat_event.dart';
+import 'package:cheering/features/chat/presentation/bloc/chat_state.dart';
 
-class ChatBloc extends Bloc<ChatEvent, ChatState> {
-  final GetOrderChatThreadUseCase _getOrderChatThreadUseCase;
-  final SendChatMessageUseCase _sendChatMessageUseCase;
-
-  ChatBloc(
-    this._getOrderChatThreadUseCase,
-    this._sendChatMessageUseCase,
-  ) : super(const ChatState()) {
-    on<LoadChatThread>(_onLoadChatThread);
-    on<SendMessageEvent>(_onSendMessage);
-    on<PollChatThread>(_onPollChatThread);
+final class ChatBloc extends Bloc<ChatEvent, ChatState> {
+  ChatBloc(this._chat) : super(const ChatState()) {
+    on<ChatSubscriptionEvent>(_onSubscription, transformer: restartable());
+    on<ChatMessageSent>(_onMessageSent, transformer: sequential());
   }
 
-  Future<void> _onLoadChatThread(
-    LoadChatThread event,
+  final ChatRepository _chat;
+
+  Future<void> _onSubscription(
+    ChatSubscriptionEvent event,
     Emitter<ChatState> emit,
   ) async {
-    emit(
-      state.copyWith(
-        status: state.thread == null ? ChatStatus.loading : state.status,
-        orderId: event.orderId,
-        tracking: event.tracking,
-        clearError: true,
-      ),
-    );
-
-    try {
-      await emit.forEach<OrderChatThreadEntity>(
-        _getOrderChatThreadUseCase(event.orderId),
-        onData: (thread) {
-          final pending =
-              state.thread?.messages.where((m) => m.isSending).toList() ?? [];
-          final mergedMessages = [...thread.messages, ...pending];
-          return state.copyWith(
-            status: ChatStatus.success,
-            thread: thread.copyWith(messages: mergedMessages),
-          );
-        },
-        onError: (error, _) => state.copyWith(
-          status: state.thread == null ? ChatStatus.failure : state.status,
-          errorMessage: error.toString(),
-        ),
-      );
-    } catch (e) {
+    if (event is ChatPaused) return; // Cancelling the previous one is enough.
+    if (event case ChatOpened(:final orderId, :final rider)) {
       emit(
         state.copyWith(
-          status: state.thread == null ? ChatStatus.failure : state.status,
-          errorMessage: e.toString(),
+          orderId: orderId,
+          rider: rider,
+          status: state.thread == null ? ChatStatus.loading : state.status,
         ),
       );
     }
+    if (state.orderId.isEmpty) return;
+
+    await emit.forEach<ChatThread>(
+      _chat.watchThread(state.orderId),
+      onData: (thread) => state.copyWith(
+        status: ChatStatus.success,
+        thread: thread.withMessages([...thread.messages, ..._unsent()]),
+      ),
+      onError: (error, _) => state.copyWith(
+        status: state.thread == null ? ChatStatus.failure : state.status,
+        failure: AppException.from(error),
+      ),
+    );
   }
 
-  Future<void> _onPollChatThread(
-    PollChatThread event,
-    Emitter<ChatState> emit,
-  ) async {
-    final orderId = event.orderId.trim();
-    if (orderId.isEmpty) return;
-    if (state.thread != null && !state.thread!.isOpen) return;
+  /// Messages still on their way, or that failed: kept when the server's
+  /// version of the thread arrives.
+  List<ChatMessage> _unsent() => [
+    for (final m in state.thread?.messages ?? const <ChatMessage>[])
+      if (m.isSending || m.isFailed) m,
+  ];
 
-    try {
-      final freshThread = await _getOrderChatThreadUseCase.fetchFresh(orderId);
-      final pending =
-          state.thread?.messages.where((m) => m.isSending).toList() ?? [];
-      final mergedMessages = [...freshThread.messages, ...pending];
-      final updatedThread = freshThread.copyWith(messages: mergedMessages);
-
-      if (updatedThread != state.thread) {
-        emit(state.copyWith(thread: updatedThread));
-      }
-    } catch (_) {
-      // Silent catch: network glitch during background polling should never disrupt user
-    }
-  }
-
-  Future<void> _onSendMessage(
-    SendMessageEvent event,
+  Future<void> _onMessageSent(
+    ChatMessageSent event,
     Emitter<ChatState> emit,
   ) async {
     final body = event.body.trim();
-    if (body.isEmpty) return;
+    final thread = state.thread;
+    if (body.isEmpty || thread == null) return;
 
-    final tempId = 'temp_${DateTime.now().millisecondsSinceEpoch}';
-    final tempMessage = ChatMessageEntity(
-      id: tempId,
-      orderId: event.orderId,
+    final pending = ChatMessage(
+      id: 'pending_${DateTime.now().microsecondsSinceEpoch}',
+      orderId: state.orderId,
       senderRole: 'CUSTOMER',
       senderName: 'You',
       body: body,
       createdAt: DateTime.now(),
-      readAt: null,
       isMine: true,
       isSending: true,
     );
+    // Shown right away; replaced by the server's copy below.
+    emit(
+      state.copyWith(
+        isSending: true,
+        thread: thread.withMessages([...thread.messages, pending]),
+      ),
+    );
 
-    // Optimistic UI: Immediately show user's message in chat thread
-    if (state.thread != null) {
-      final currentMessages =
-          List<ChatMessageEntity>.from(state.thread!.messages)..add(tempMessage);
-      emit(
-        state.copyWith(
-          isSending: true,
-          clearSendError: true,
-          thread: state.thread!.copyWith(messages: currentMessages),
-        ),
+    /// Swaps the pending bubble for the server's message (or marks it
+    /// failed). Skips the swap when a poll already delivered that message.
+    ChatState replacePending(ChatMessage? sent, {AppException? failure}) {
+      final current = state.thread!;
+      final delivered =
+          sent != null && current.messages.any((m) => m.id == sent.id);
+      return state.copyWith(
+        isSending: false,
+        sendFailure: failure,
+        thread: current.withMessages([
+          for (final m in current.messages)
+            if (m.id != pending.id)
+              m
+            else if (sent == null)
+              m.copyWith(isSending: false, isFailed: true)
+            else if (!delivered)
+              sent,
+        ]),
       );
-    } else {
-      emit(state.copyWith(isSending: true, clearSendError: true));
     }
 
     try {
-      final result = await _sendChatMessageUseCase(
-        orderId: event.orderId,
-        body: body,
-      );
-
-      if (state.thread != null) {
-        final currentMessages =
-            List<ChatMessageEntity>.from(state.thread!.messages);
-        final index = currentMessages.indexWhere((m) => m.id == tempId);
-        if (index != -1) {
-          currentMessages[index] = result.message;
-        } else if (!currentMessages.any((m) => m.id == result.message.id)) {
-          currentMessages.add(result.message);
-        }
-        emit(
-          state.copyWith(
-            isSending: false,
-            thread: state.thread!.copyWith(messages: currentMessages),
-          ),
-        );
-      } else {
-        emit(state.copyWith(isSending: false));
-      }
-    } catch (e) {
-      if (state.thread != null) {
-        final currentMessages =
-            List<ChatMessageEntity>.from(state.thread!.messages);
-        final index = currentMessages.indexWhere((m) => m.id == tempId);
-        if (index != -1) {
-          currentMessages[index] = currentMessages[index].copyWith(
-            isSending: false,
-            isFailed: true,
-          );
-        }
-        emit(
-          state.copyWith(
-            isSending: false,
-            sendErrorMessage: e.toString(),
-            thread: state.thread!.copyWith(messages: currentMessages),
-          ),
-        );
-      } else {
-        emit(
-          state.copyWith(
-            isSending: false,
-            sendErrorMessage: e.toString(),
-          ),
-        );
-      }
+      final sent = await _chat.send(state.orderId, body);
+      emit(replacePending(sent));
+    } catch (error) {
+      emit(replacePending(null, failure: AppException.from(error)));
     }
   }
 }

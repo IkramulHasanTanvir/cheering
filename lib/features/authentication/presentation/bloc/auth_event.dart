@@ -1,30 +1,31 @@
-import 'package:equatable/equatable.dart';
+import 'package:cheering/features/authentication/presentation/bloc/auth_state.dart';
 
-sealed class AuthEvent extends Equatable {
+sealed class AuthEvent {
   const AuthEvent();
-
-  @override
-  List<Object?> get props => [];
 }
 
-/// Triggered when user enters email to request registration OTP
-class SendOtpRequested extends AuthEvent {
+/// A request to the server. While one is running, further submissions are
+/// ignored, so a double tap cannot sign in or send a code twice.
+sealed class AuthSubmission extends AuthEvent {
+  const AuthSubmission();
+
+  /// Which button shows a spinner and which result the UI waits for.
+  AuthAction get action;
+}
+
+/// The user entered an email to sign up; send the verification code.
+final class SendOtpRequested extends AuthSubmission {
+  const SendOtpRequested({required this.email, this.role = 'CUSTOMER'});
+
   final String email;
   final String role;
 
-  const SendOtpRequested({required this.email, this.role = 'CUSTOMER'});
-
   @override
-  List<Object?> get props => [email, role];
+  AuthAction get action => AuthAction.sendOtp;
 }
 
-/// Triggered in AboutScreen when completing account creation
-class VerifyOtpRequested extends AuthEvent {
-  final String email;
-  final String code;
-  final String password;
-  final String fullName;
-
+/// The user finished sign-up with the emailed code.
+final class VerifyOtpRequested extends AuthSubmission {
   const VerifyOtpRequested({
     required this.email,
     required this.code,
@@ -32,88 +33,84 @@ class VerifyOtpRequested extends AuthEvent {
     required this.fullName,
   });
 
+  final String email;
+  final String code;
+  final String password;
+  final String fullName;
+
   @override
-  List<Object?> get props => [email, code, password, fullName];
+  AuthAction get action => AuthAction.verifyOtp;
 }
 
-/// Triggered in PasswordScreen when logging in with email and password
-class LoginRequested extends AuthEvent {
+final class LoginRequested extends AuthSubmission {
+  const LoginRequested({required this.email, required this.password});
+
   final String email;
   final String password;
 
-  const LoginRequested({required this.email, required this.password});
+  @override
+  AuthAction get action => AuthAction.login;
+}
+
+final class GoogleLoginRequested extends AuthSubmission {
+  const GoogleLoginRequested();
 
   @override
-  List<Object?> get props => [email, password];
+  AuthAction get action => AuthAction.googleLogin;
 }
 
-/// Triggered when user taps "Continue with Google"
-class GoogleLoginRequested extends AuthEvent {
-  const GoogleLoginRequested();
-}
-
-/// Restore session after device biometric verification
-class BiometricLoginRequested extends AuthEvent {
+final class BiometricLoginRequested extends AuthSubmission {
   const BiometricLoginRequested();
+
+  @override
+  AuthAction get action => AuthAction.biometricLogin;
 }
 
-/// Post-signup: enable Touch ID / Face ID
-class EnableBiometricsRequested extends AuthEvent {
+final class EnableBiometricsRequested extends AuthSubmission {
   const EnableBiometricsRequested();
+
+  @override
+  AuthAction get action => AuthAction.enableBiometrics;
 }
 
-/// Triggered in ForgotScreen to request reset code
-class ForgotPasswordRequested extends AuthEvent {
-  final String email;
-
+final class ForgotPasswordRequested extends AuthSubmission {
   const ForgotPasswordRequested({required this.email});
 
+  final String email;
+
   @override
-  List<Object?> get props => [email];
+  AuthAction get action => AuthAction.forgotPassword;
 }
 
-/// Triggered from [SetPasswordScreen] when resetting a forgotten password
-class ResetPasswordRequested extends AuthEvent {
-  final String email;
-  final String code;
-  final String newPassword;
-
+final class ResetPasswordRequested extends AuthSubmission {
   const ResetPasswordRequested({
     required this.email,
     required this.code,
     required this.newPassword,
   });
 
+  final String email;
+  final String code;
+  final String newPassword;
+
   @override
-  List<Object?> get props => [email, code, newPassword];
+  AuthAction get action => AuthAction.resetPassword;
 }
 
-/// Triggered when user logs out of their account
-class LogoutRequested extends AuthEvent {
-  final bool allDevices;
-
+final class LogoutRequested extends AuthSubmission {
   const LogoutRequested({this.allDevices = false});
 
+  final bool allDevices;
+
   @override
-  List<Object?> get props => [allDevices];
+  AuthAction get action => AuthAction.logout;
 }
 
-/// Triggered when toggling between Sign In and Sign Up mode
-class ToggleAuthMode extends AuthEvent {
+/// The user declined biometric login ("maybe later").
+final class BiometricsDeclined extends AuthEvent {
+  const BiometricsDeclined();
+}
+
+final class ToggleAuthMode extends AuthEvent {
   const ToggleAuthMode();
-}
-
-/// Explicitly set the auth mode (Sign In vs Sign Up)
-class SetAuthMode extends AuthEvent {
-  final bool isSignUp;
-
-  const SetAuthMode({required this.isSignUp});
-
-  @override
-  List<Object?> get props => [isSignUp];
-}
-
-/// Resets error and status state back to initial
-class ResetAuthStatus extends AuthEvent {
-  const ResetAuthStatus();
 }

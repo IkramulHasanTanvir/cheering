@@ -5,8 +5,11 @@ import 'dart:typed_data';
 import 'package:asn1lib/asn1lib.dart';
 import 'package:pointycastle/export.dart';
 
-/// P-256 / ES256 helpers for `/auth/biometrics/*` (SubjectPublicKeyInfo + ECDSA DER).
-class BiometricKeyService {
+/// P-256 / ES256 helpers for `/auth/biometrics/*` (SubjectPublicKeyInfo +
+/// ECDSA DER).
+final class BiometricKeyService {
+  const BiometricKeyService();
+
   static final ECDomainParameters _domain = ECCurve_secp256r1();
 
   ({String publicKeySpkiBase64, String privateKeyPkcs8Base64})

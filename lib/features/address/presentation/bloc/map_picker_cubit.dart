@@ -1,7 +1,7 @@
 import 'package:flutter_bloc/flutter_bloc.dart';
 
-import '../../domain/entities/map_location_entities.dart';
-import 'map_picker_state.dart';
+import 'package:cheering/core/maps/map_location.dart';
+import 'package:cheering/features/address/presentation/bloc/map_picker_state.dart';
 
 /// Drives a single map-picker screen. Scoped to that route, so panning the map
 /// never wakes up the saved-address list or the home header.

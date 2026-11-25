@@ -1,13 +1,9 @@
+import 'package:cheering/core/theme/app_text_theme.dart';
 import 'package:cheering/core/widgets/widgets.dart';
 import 'package:flutter/material.dart';
 import 'package:flutter_screenutil/flutter_screenutil.dart';
 
 class SectionHeaderWidget extends StatelessWidget {
-  final String title;
-  final String? subtitle;
-  final VoidCallback? onTap;
-  final  String? tapLabel;
-
   const SectionHeaderWidget({
     super.key,
     required this.title,
@@ -15,6 +11,10 @@ class SectionHeaderWidget extends StatelessWidget {
     this.onTap,
     this.tapLabel,
   });
+  final String title;
+  final String? subtitle;
+  final VoidCallback? onTap;
+  final String? tapLabel;
 
   @override
   Widget build(BuildContext context) {
@@ -25,17 +25,16 @@ class SectionHeaderWidget extends StatelessWidget {
           crossAxisAlignment: CrossAxisAlignment.start,
           mainAxisSize: MainAxisSize.min,
           children: [
-            CustomText(
-              fontSize: 16.r,
-              fontWeight: FontWeight.w600,
-              text: title,
-            ),
+            Text(title, style: context.textTheme.titleMedium),
             if (subtitle != null)
-              CustomText(
-                top: 4.w,
-                fontSize: 12.r,
-                color: context.colors.textSecondary,
-                text: subtitle!,
+              Padding(
+                padding: EdgeInsets.only(top: 4.w),
+                child: Text(
+                  subtitle!,
+                  style: context.textTheme.bodySmall.withColor(
+                    context.colors.textSecondary,
+                  ),
+                ),
               ),
           ],
         ),
@@ -45,10 +44,11 @@ class SectionHeaderWidget extends StatelessWidget {
             onTap: onTap,
             child: Row(
               children: [
-                CustomText(
-                  color: context.colors.textSecondary,
-                  fontWeight: FontWeight.w600,
-                  text: tapLabel ?? 'See All',
+                Text(
+                  tapLabel ?? 'See All',
+                  style: context.textTheme.titleSmall.withColor(
+                    context.colors.textSecondary,
+                  ),
                 ),
                 SizedBox(width: 4.w),
                 Icon(

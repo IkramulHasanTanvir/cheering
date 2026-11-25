@@ -5,16 +5,15 @@ import 'package:cheering/core/utils/assets/assets.gen.dart';
 import 'package:cheering/core/widgets/widgets.dart';
 
 class CommonDetailsActions extends StatelessWidget {
-  final VoidCallback onShareTap;
-  final VoidCallback onLoveTap;
-  final bool isFavorite;
-
   const CommonDetailsActions({
     super.key,
     required this.onShareTap,
     required this.onLoveTap,
     this.isFavorite = false,
   });
+  final VoidCallback onShareTap;
+  final VoidCallback onLoveTap;
+  final bool isFavorite;
 
   @override
   Widget build(BuildContext context) {
@@ -38,12 +37,17 @@ class CommonDetailsActions extends StatelessWidget {
 }
 
 class CommonActionIcon extends StatelessWidget {
+  const CommonActionIcon({
+    super.key,
+    required this.icon,
+    required this.onTap,
+    this.color,
+    this.iconColor,
+  });
   final String icon;
   final VoidCallback onTap;
   final Color? color;
   final Color? iconColor;
-
-  const CommonActionIcon({super.key, required this.icon, required this.onTap, this.color, this.iconColor});
 
   @override
   Widget build(BuildContext context) {
@@ -58,8 +62,7 @@ class CommonActionIcon extends StatelessWidget {
         height: 24.r,
         width: 24.r,
         colorFilter: ColorFilter.mode(
-          iconColor ??
-          context.colors.textPrimary,
+          iconColor ?? context.colors.textPrimary,
           BlendMode.srcIn,
         ),
       ),

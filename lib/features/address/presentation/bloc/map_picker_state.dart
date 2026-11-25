@@ -1,6 +1,6 @@
 import 'package:equatable/equatable.dart';
 
-import '../../domain/entities/map_location_entities.dart';
+import 'package:cheering/core/maps/map_location.dart';
 
 class MapPickerState extends Equatable {
   const MapPickerState({

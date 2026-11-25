@@ -3,13 +3,6 @@ import 'package:flutter/material.dart';
 enum CustomItemAnimationType { scale, slide, fade }
 
 class CustomItemAnimator extends StatefulWidget {
-  final Widget child;
-  final int? index;
-  final CustomItemAnimationType animationType;
-  final Duration delayBase;
-  final Duration animationDuration;
-  final int maxStaggerIndex;
-
   const CustomItemAnimator({
     super.key,
     required this.child,
@@ -19,6 +12,12 @@ class CustomItemAnimator extends StatefulWidget {
     this.animationDuration = const Duration(milliseconds: 350),
     this.maxStaggerIndex = 10,
   });
+  final Widget child;
+  final int? index;
+  final CustomItemAnimationType animationType;
+  final Duration delayBase;
+  final Duration animationDuration;
+  final int maxStaggerIndex;
 
   @override
   State<CustomItemAnimator> createState() => _CustomItemAnimatorState();

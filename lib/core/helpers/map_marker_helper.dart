@@ -227,7 +227,6 @@ abstract final class MapMarkerHelper {
               rect: photoRect,
               image: image,
               fit: BoxFit.cover,
-              filterQuality: FilterQuality.medium,
             );
           } else {
             // image null hole Icons.person
@@ -236,7 +235,7 @@ abstract final class MapMarkerHelper {
               photoRadius,
               Paint()..color = const Color(0xFFF8FAFC),
             );
-            final icon = Icons.person;
+            const icon = Icons.person;
             final painter = TextPainter(
               text: TextSpan(
                 text: String.fromCharCode(icon.codePoint),

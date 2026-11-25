@@ -1,173 +1,111 @@
 import 'package:bloc_concurrency/bloc_concurrency.dart';
 import 'package:flutter_bloc/flutter_bloc.dart';
 
-import '../../../authentication/domain/entities/user_entity.dart';
+import 'package:cheering/core/errors/app_exception.dart';
+import 'package:cheering/features/authentication/authentication.dart';
+import 'package:cheering/features/profile/domain/repositories/profile_repository.dart';
+import 'package:cheering/features/profile/presentation/bloc/profile_event.dart';
+import 'package:cheering/features/profile/presentation/bloc/profile_state.dart';
 
-import '../../domain/usecases/get_profile_usecase.dart';
-import '../../domain/usecases/update_profile_usecase.dart';
-import '../../domain/usecases/upload_profile_image_usecase.dart';
-import 'profile_event.dart';
-import 'profile_state.dart';
-
-class ProfileBloc extends Bloc<ProfileEvent, ProfileState> {
-  final GetProfileUseCase getProfileUseCase;
-  final UpdateProfileUseCase updateProfileUseCase;
-  final UploadProfileImageUseCase uploadProfileImageUseCase;
-
-  ProfileBloc({
-    required this.getProfileUseCase,
-    required this.updateProfileUseCase,
-    required this.uploadProfileImageUseCase,
-  }) : super(const ProfileState()) {
-    on<LoadProfileRequested>(
-      _onLoadProfileRequested,
-      transformer: restartable(),
-    );
-    on<ProfileSessionCleared>((event, emit) => emit(const ProfileState()));
-    on<UpdateProfileRequested>(_onUpdateProfileRequested);
-    on<UploadProfileImage>(_onUploadProfileImage);
-    on<UpdateUploadProgress>(_onUpdateUploadProgress);
-    on<ResetUpdateProfileStatus>(_onResetUpdateProfileStatus);
-    on<ResetUploadProfileStatus>(_onResetUploadProfileStatus);
-  }
-
-  Future<void> _onLoadProfileRequested(
-    LoadProfileRequested event,
-    Emitter<ProfileState> emit,
-  ) async {
-    if (!state.hasUser) {
-      emit(
-        state.copyWith(
-          status: ProfileStatus.loading,
-          action: ProfileAction.loadProfile,
-          clearError: true,
-        ),
-      );
-    }
-
-    try {
-      await emit.forEach<UserEntity>(
-        getProfileUseCase(),
-        onData: (user) {
-          return state.copyWith(
-            status: ProfileStatus.success,
-            action: ProfileAction.loadProfile,
-            user: user,
-            clearError: true,
-          );
-        },
-        onError: (error, stackTrace) {
-          if (state.hasUser) return state;
-          return state.copyWith(
-            status: ProfileStatus.failure,
-            action: ProfileAction.loadProfile,
-            errorMessage: error.toString(),
-          );
-        },
-      );
-    } catch (e) {
-      if (!state.hasUser) {
-        emit(
-          state.copyWith(
-            status: ProfileStatus.failure,
-            action: ProfileAction.loadProfile,
-            errorMessage: e.toString(),
-          ),
-        );
-      }
-    }
-  }
-
-  Future<void> _onUpdateProfileRequested(
-    UpdateProfileRequested event,
-    Emitter<ProfileState> emit,
-  ) async {
-    emit(
-      state.copyWith(
-        updateProfileStatus: UpdateProfileStatus.loading,
-        clearError: true,
+/// App-wide profile of the signed-in user.
+final class ProfileBloc extends Bloc<ProfileEvent, ProfileState> {
+  ProfileBloc(this._profile) : super(const ProfileState()) {
+    on<ProfileRequested>(_onRequested, transformer: restartable());
+    on<ProfileCleared>((event, emit) => emit(const ProfileState()));
+    on<ProfileSaved>(_onSaved, transformer: droppable());
+    on<AvatarPicked>(_onAvatarPicked, transformer: restartable());
+    on<ProfileSaveReset>(
+      (event, emit) => emit(
+        state.copyWith(updateProfileStatus: UpdateProfileStatus.initial),
       ),
     );
+    on<AvatarUploadReset>(
+      (event, emit) =>
+          emit(state.copyWith(uploadStatus: ProfileUploadStatus.initial)),
+    );
+  }
 
+  final ProfileRepository _profile;
+
+  Future<void> _onRequested(
+    ProfileRequested event,
+    Emitter<ProfileState> emit,
+  ) async {
+    if (!state.hasUser) emit(state.copyWith(status: ProfileStatus.loading));
+    await emit.forEach<User>(
+      _profile.watchProfile(),
+      onData: (user) =>
+          state.copyWith(status: ProfileStatus.success, user: user),
+      // Keep showing the profile we have rather than an error.
+      onError: (error, _) => state.hasUser
+          ? state
+          : state.copyWith(
+              status: ProfileStatus.failure,
+              failure: AppException.from(error),
+            ),
+    );
+  }
+
+  Future<void> _onSaved(ProfileSaved event, Emitter<ProfileState> emit) async {
+    emit(state.copyWith(updateProfileStatus: UpdateProfileStatus.loading));
     try {
-      final updatedUser = await updateProfileUseCase(
+      final user = await _profile.update(
         fullName: event.fullName,
         avatarUrl: event.avatarUrl,
         phone: event.phone,
       );
-
       emit(
         state.copyWith(
           updateProfileStatus: UpdateProfileStatus.success,
-          user: updatedUser,
+          user: user,
         ),
       );
-    } catch (e) {
+    } catch (error) {
       emit(
         state.copyWith(
           updateProfileStatus: UpdateProfileStatus.failure,
-          errorMessage: e.toString(),
+          failure: AppException.from(error),
         ),
       );
     }
   }
 
-  Future<void> _onUploadProfileImage(
-    UploadProfileImage event,
+  Future<void> _onAvatarPicked(
+    AvatarPicked event,
     Emitter<ProfileState> emit,
   ) async {
     emit(
       state.copyWith(
         uploadStatus: ProfileUploadStatus.uploading,
-        uploadProgress: 0.0,
-        clearError: true,
+        uploadProgress: 0,
       ),
     );
-
     try {
-      final publicUrl = await uploadProfileImageUseCase(
+      final url = await _profile.uploadAvatar(
         event.file,
+        // Progress callbacks fire per chunk; only whole-percent changes are
+        // worth a rebuild.
         onProgress: (sent, total) {
-          if (total > 0) {
-            add(UpdateUploadProgress(sent / total));
+          if (total <= 0 || emit.isDone) return;
+          final progress = (sent * 100 ~/ total) / 100;
+          if (progress != state.uploadProgress) {
+            emit(state.copyWith(uploadProgress: progress));
           }
         },
       );
-
       emit(
         state.copyWith(
           uploadStatus: ProfileUploadStatus.success,
-          uploadedImageUrl: publicUrl,
+          uploadedImageUrl: url,
         ),
       );
-    } catch (e) {
+    } catch (error) {
       emit(
         state.copyWith(
           uploadStatus: ProfileUploadStatus.failure,
-          errorMessage: e.toString(),
+          failure: AppException.from(error),
         ),
       );
     }
-  }
-
-  void _onUpdateUploadProgress(
-    UpdateUploadProgress event,
-    Emitter<ProfileState> emit,
-  ) {
-    emit(state.copyWith(uploadProgress: event.progress));
-  }
-
-  void _onResetUpdateProfileStatus(
-    ResetUpdateProfileStatus event,
-    Emitter<ProfileState> emit,
-  ) {
-    emit(state.copyWith(updateProfileStatus: UpdateProfileStatus.initial));
-  }
-
-  void _onResetUploadProfileStatus(
-    ResetUploadProfileStatus event,
-    Emitter<ProfileState> emit,
-  ) {
-    emit(state.copyWith(uploadStatus: ProfileUploadStatus.initial));
   }
 }

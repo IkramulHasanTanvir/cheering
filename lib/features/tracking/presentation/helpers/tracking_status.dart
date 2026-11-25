@@ -1,19 +1,19 @@
+import 'package:cheering/core/l10n/l10n.dart';
 import 'package:cheering/core/utils/assets/assets.gen.dart';
 import 'package:flutter/material.dart';
 import 'package:flutter_screenutil/flutter_screenutil.dart';
 
-import '../../domain/entities/order_tracking_entity.dart';
+import 'package:cheering/features/tracking/domain/entities/order_tracking.dart';
 
 class TrackingStep {
-  final String status;
-  final String title;
-  final Widget icon;
-
   const TrackingStep({
     required this.status,
     required this.title,
     required this.icon,
   });
+  final String status;
+  final String Function(AppLocalizations l10n) title;
+  final Widget icon;
 }
 
 abstract final class TrackingStatus {
@@ -24,25 +24,25 @@ abstract final class TrackingStatus {
   static const delivered = 'DELIVERED';
 
   static final steps = [
-     TrackingStep(
+    TrackingStep(
       status: pending,
-      title: 'Order placed',
+      title: (l) => l.orderPlacedTitle,
       icon: Assets.icons.statusOrder.svg(),
     ),
     TrackingStep(
       status: preparing,
-      title: 'Preparing your order',
+      title: (l) => l.preparingYourOrder,
       icon: Assets.icons.statusPerpating.svg(),
     ),
-     TrackingStep(
+    TrackingStep(
       status: outForDelivery,
-      title: 'Rider picked up order',
-       icon: Assets.icons.statusRider.svg(),
+      title: (l) => l.riderPickedUpOrder,
+      icon: Assets.icons.statusRider.svg(),
     ),
-     TrackingStep(
+    TrackingStep(
       status: delivered,
-      title: 'Delivered',
-      icon: Icon(Icons.check,color: Colors.white,size: 20.w),
+      title: (l) => l.delivered,
+      icon: Icon(Icons.check, color: Colors.white, size: 20.w),
     ),
   ];
 
@@ -73,7 +73,7 @@ abstract final class TrackingStatus {
     }
   }
 
-  static String title(OrderTrackingEntity tracking) {
+  static String title(OrderTracking tracking) {
     if (normalize(tracking.status) == delivered) return 'Delivered';
     if (tracking.rider != null) {
       final minutes = tracking.etaMinutes;
@@ -91,12 +91,10 @@ abstract final class TrackingStatus {
     };
   }
 
-  static String subtitle(OrderTrackingEntity tracking) {
+  static String subtitle(OrderTracking tracking) {
     return switch (normalize(tracking.status)) {
-      pending =>
-        '${tracking.restaurantName} received your order.',
-      preparing =>
-        '${tracking.restaurantName} is preparing your order.',
+      pending => '${tracking.restaurantName} received your order.',
+      preparing => '${tracking.restaurantName} is preparing your order.',
       ready => 'Your order is ready. A rider will pick it up soon.',
       outForDelivery => 'Your order on the way. get ready to enjoy your food',
       delivered => 'Your order has been delivered. Enjoy your food!',
@@ -106,14 +104,10 @@ abstract final class TrackingStatus {
 
   static DateTime? timeForStep(
     String stepStatus,
-    List<TrackingTimelineEntity> timeline,
+    List<TrackingTimelineEntry> timeline,
   ) {
     final aliases = switch (stepStatus) {
-      outForDelivery => const [
-          'OUT_FOR_DELIVERY',
-          'PICKED_UP',
-          'ON_THE_WAY',
-        ],
+      outForDelivery => const ['OUT_FOR_DELIVERY', 'PICKED_UP', 'ON_THE_WAY'],
       _ => [stepStatus],
     };
 

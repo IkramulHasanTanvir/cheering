@@ -1,23 +1,12 @@
+import 'package:cheering/core/theme/app_text_theme.dart';
 import 'package:cheering/core/widgets/widgets.dart';
 import 'package:flutter/material.dart';
 import 'package:flutter/services.dart';
 import 'package:flutter_screenutil/flutter_screenutil.dart';
 
-enum QuantityButtonSize {
-  small,
-  medium,
-  big
-}
+enum QuantityButtonSize { small, medium, big }
 
 class QuantityButton extends StatelessWidget {
-  final int? count;
-  final VoidCallback onIncrement;
-  final VoidCallback onDecrement;
-  final QuantityButtonSize size;
-  final double? iconSize;
-  final double? fontSize;
-  final double? paddingAll;
-
   const QuantityButton({
     super.key,
     required this.count,
@@ -48,6 +37,13 @@ class QuantityButton extends StatelessWidget {
     this.fontSize,
     this.paddingAll,
   }) : size = QuantityButtonSize.big;
+  final int? count;
+  final VoidCallback onIncrement;
+  final VoidCallback onDecrement;
+  final QuantityButtonSize size;
+  final double? iconSize;
+  final double? fontSize;
+  final double? paddingAll;
 
   bool get _hasQuantity => (count ?? 0) > 0;
 
@@ -62,7 +58,10 @@ class QuantityButton extends StatelessWidget {
     }
   }
 
-  static Widget _scaleFadeTransition(Widget child, Animation<double> animation) {
+  static Widget _scaleFadeTransition(
+    Widget child,
+    Animation<double> animation,
+  ) {
     return FadeTransition(
       opacity: animation,
       child: ScaleTransition(scale: animation, child: child),
@@ -76,13 +75,13 @@ class QuantityButton extends StatelessWidget {
       transitionBuilder: _scaleFadeTransition,
       child: _hasQuantity
           ? KeyedSubtree(
-        key: const ValueKey('quantity_control'),
-        child: _buildQuantityControl(context),
-      )
+              key: const ValueKey('quantity_control'),
+              child: _buildQuantityControl(context),
+            )
           : KeyedSubtree(
-        key: const ValueKey('add_button'),
-        child: _buildAddButton(context),
-      ),
+              key: const ValueKey('add_button'),
+              child: _buildAddButton(context),
+            ),
     );
   }
 
@@ -157,10 +156,12 @@ class QuantityButton extends StatelessWidget {
           ),
           Padding(
             padding: EdgeInsets.symmetric(horizontal: horizontalPadding),
-            child: CustomText(
-              text: '$count',
-              fontSize: effectiveFontSize,
-              fontWeight: textFontWeight,
+            child: Text(
+              '$count',
+              style: context.textTheme.titleSmall?.copyWith(
+                fontSize: effectiveFontSize,
+                fontWeight: textFontWeight,
+              ),
             ),
           ),
           CustomContainer(

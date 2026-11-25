@@ -1,13 +1,12 @@
 import 'package:dio/dio.dart';
 import 'package:flutter/foundation.dart';
 import 'package:internet_connection_checker_plus/internet_connection_checker_plus.dart';
-import '../../errors/app_exception.dart';
+import 'package:cheering/core/errors/app_exception.dart';
 
 class ConnectivityInterceptor extends Interceptor {
-  final InternetConnection _checker;
-
   ConnectivityInterceptor({InternetConnection? checker})
     : _checker = checker ?? InternetConnection();
+  final InternetConnection _checker;
 
   @override
   void onRequest(

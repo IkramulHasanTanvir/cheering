@@ -1,4 +1,4 @@
-import '../errors/app_exception.dart';
+import 'package:cheering/core/errors/app_exception.dart';
 
 sealed class ApiResult<T> {
   const ApiResult();
@@ -12,22 +12,28 @@ sealed class ApiResult<T> {
 }
 
 final class Success<T> extends ApiResult<T> {
+  const Success(this.data, {required this.statusCode, this.message});
   final T data;
   final int statusCode;
   final String? message;
-
-  const Success(this.data, {required this.statusCode, this.message});
 }
 
 final class Failure<T> extends ApiResult<T> {
-  final AppException exception;
-
   const Failure(this.exception);
+  final AppException exception;
 }
 
 // ─── Functional Extensions ───────────────────────────────────────────────────
 
 extension ApiResultX<T> on ApiResult<T> {
+  /// Returns the data, or throws the [AppException] on failure.
+  ///
+  /// Replaces `fold(onSuccess: (d) => d, onFailure: (e) => throw e)`.
+  T getOrThrow() => switch (this) {
+    Success<T>(:final data) => data,
+    Failure<T>(:final exception) => throw exception,
+  };
+
   R when<R>({
     required R Function(T data, int statusCode) success,
     required R Function(AppException exception) failure,

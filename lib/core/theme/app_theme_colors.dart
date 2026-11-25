@@ -1,11 +1,51 @@
 import 'package:flutter/material.dart';
 
-import 'palette/dark_color_palette.dart';
-import 'palette/light_color_palette.dart';
+import 'package:cheering/core/theme/palette/dark_color_palette.dart';
+import 'package:cheering/core/theme/palette/light_color_palette.dart';
 
 /// Complete Figma-synchronized Theme Color Extension.
 /// All variable names match Figma design tokens (camelCase format).
 class AppThemeColors extends ThemeExtension<AppThemeColors> {
+  @protected
+  const AppThemeColors.internal({
+    required this.primary,
+    required this.primaryLight,
+    required this.secondary,
+    required this.background,
+    required this.bgSecondary,
+    required this.bgTertiary,
+    required this.bgErrorPrimary,
+    required this.bgErrorSecondary,
+    required this.bgErrorSecondaryHover,
+    required this.bgSuccessPrimary,
+    required this.bgSuccessSecondary,
+    required this.bgWarningSecondary,
+    required this.bgInfoPrimary,
+    required this.scheduledPrimary,
+    required this.scheduledBg,
+    required this.white,
+    required this.black,
+    required this.borderPrimary,
+    required this.borderSecondary,
+    required this.borderTertiary,
+    required this.outline,
+    required this.textPrimary,
+    required this.textSecondary,
+    required this.textTertiary,
+    required this.textPlaceholder,
+    required this.textAccentSolid,
+    required this.error,
+    required this.success,
+    required this.warning,
+    required this.info,
+    required this.blue500,
+    required this.ratingColor,
+    required this.iconPrimary,
+    required this.iconSecondary,
+    required this.iconTertiary,
+    required this.shimmerBase,
+    required this.shimmerHighlight,
+  });
   // ── Brand Colors ───────────────────────────────────────────
   final Color primary;
   final Color primaryLight;
@@ -58,47 +98,6 @@ class AppThemeColors extends ThemeExtension<AppThemeColors> {
   // ── Shimmer Colors ─────────────────────────────────────────
   final Color shimmerBase;
   final Color shimmerHighlight;
-
-  @protected
-  const AppThemeColors.internal({
-    required this.primary,
-    required this.primaryLight,
-    required this.secondary,
-    required this.background,
-    required this.bgSecondary,
-    required this.bgTertiary,
-    required this.bgErrorPrimary,
-    required this.bgErrorSecondary,
-    required this.bgErrorSecondaryHover,
-    required this.bgSuccessPrimary,
-    required this.bgSuccessSecondary,
-    required this.bgWarningSecondary,
-    required this.bgInfoPrimary,
-    required this.scheduledPrimary,
-    required this.scheduledBg,
-    required this.white,
-    required this.black,
-    required this.borderPrimary,
-    required this.borderSecondary,
-    required this.borderTertiary,
-    required this.outline,
-    required this.textPrimary,
-    required this.textSecondary,
-    required this.textTertiary,
-    required this.textPlaceholder,
-    required this.textAccentSolid,
-    required this.error,
-    required this.success,
-    required this.warning,
-    required this.info,
-    required this.blue500,
-    required this.ratingColor,
-    required this.iconPrimary,
-    required this.iconSecondary,
-    required this.iconTertiary,
-    required this.shimmerBase,
-    required this.shimmerHighlight,
-  });
 
   static AppThemeColors get lightTheme => lightColorPalette;
 

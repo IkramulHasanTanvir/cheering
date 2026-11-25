@@ -73,13 +73,12 @@ class _StripedProgressPainterState extends State<StripedProgressPainter>
 }
 
 class _AnimatedStripedProgressPainter extends CustomPainter {
-  final Color stripeColor;
-  final double progress;
-
   const _AnimatedStripedProgressPainter({
     required this.stripeColor,
     required this.progress,
   });
+  final Color stripeColor;
+  final double progress;
 
   @override
   void paint(Canvas canvas, Size size) {

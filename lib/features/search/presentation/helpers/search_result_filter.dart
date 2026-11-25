@@ -1,9 +1,9 @@
-import '../../domain/entities/search_result_entity.dart';
-import '../../domain/entities/search_sort.dart';
+import 'package:cheering/features/search/domain/entities/search_result.dart';
+import 'package:cheering/features/search/domain/entities/search_filters.dart';
 
 abstract final class SearchResultFilter {
-  static SearchResultEntity apply({
-    required SearchResultEntity result,
+  static SearchResult apply({
+    required SearchResult result,
     required SearchFilterSelection filters,
   }) {
     final items = result.items.where((item) {
@@ -29,7 +29,7 @@ abstract final class SearchResultFilter {
       );
     }
 
-    return SearchResultEntity(
+    return SearchResult(
       categories: result.categories,
       restaurants: restaurants,
       items: items,

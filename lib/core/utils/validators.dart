@@ -209,8 +209,9 @@ class FieldValidator {
 
       case ValidatorType.confirmPassword:
         return (value) {
-          if (value == null || value.isEmpty)
+          if (value == null || value.isEmpty) {
             return 'Please confirm your password';
+          }
           final target = matchController?.text ?? matchValue;
           if (value != target) return 'Passwords do not match';
           return null;

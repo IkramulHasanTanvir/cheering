@@ -1,13 +1,16 @@
 import 'package:flutter/services.dart';
 import 'package:flutter_web_auth_2/flutter_web_auth_2.dart';
 
-import '../../../../core/config/api_endpoints.dart';
-import '../../../../core/config/app_config.dart';
-import '../../../../core/errors/app_exception.dart';
-import '../models/login_response_model.dart';
+import 'package:cheering/core/config/api_endpoints.dart';
+import 'package:cheering/core/config/app_config.dart';
+import 'package:cheering/core/errors/app_exception.dart';
+import 'package:cheering/features/authentication/data/codecs/auth_codecs.dart';
 
-class GoogleAuthService {
-  Future<AuthTokensModel> signIn() async {
+/// Google sign-in through the backend's OAuth flow in a browser tab.
+final class GoogleAuthService {
+  const GoogleAuthService();
+
+  Future<AuthTokens> signIn() async {
     try {
       final baseUrl = AppConfig.instance.baseUrl;
       final redirectUri = Uri.encodeComponent(ApiEndpoints.googleRedirectUri);
@@ -33,20 +36,14 @@ class GoogleAuthService {
         );
       }
 
-      return AuthTokensModel(
-        accessToken: accessToken,
-        refreshToken: refreshToken,
-        tokenType: params['token_type'] ?? 'Bearer',
-        expiresIn: int.tryParse(params['expires_in'] ?? '') ?? 1800,
-      );
+      return (accessToken: accessToken, refreshToken: refreshToken);
     } on PlatformException catch (e) {
       if (e.code == 'CANCELED') {
         throw const CancelledException('Google sign-in was cancelled.');
       }
       throw BadRequestException(e.message ?? 'Google sign-in failed.');
     } catch (e) {
-      if (e is AppException) rethrow;
-      throw UnknownException(e.toString());
+      throw AppException.from(e);
     }
   }
 }

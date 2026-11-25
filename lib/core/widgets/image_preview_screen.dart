@@ -2,14 +2,13 @@ import 'package:flutter/material.dart';
 import 'package:photo_view/photo_view.dart';
 
 class ImagePreviewScreen extends StatefulWidget {
-  final ImageProvider imageProvider;
-  final String heroTag;
-
   const ImagePreviewScreen({
     super.key,
     required this.imageProvider,
     required this.heroTag,
   });
+  final ImageProvider imageProvider;
+  final String heroTag;
 
   @override
   State<ImagePreviewScreen> createState() => _ImagePreviewScreenState();
@@ -66,13 +65,17 @@ class _ImagePreviewScreenState extends State<ImagePreviewScreen>
 
   void _onDragUpdate(DragUpdateDetails d) {
     if (!_dragging) return;
-    final newDy = (_dragNotifier.value.dy + d.delta.dy).clamp(0.0, double.infinity);
+    final newDy = (_dragNotifier.value.dy + d.delta.dy).clamp(
+      0.0,
+      double.infinity,
+    );
     _dragNotifier.value = Offset(0, newDy);
   }
 
   void _onDragEnd(DragEndDetails d) {
     if (!_dragging) return;
-    if (_dragNotifier.value.dy >= _threshold || (d.primaryVelocity ?? 0) > 800) {
+    if (_dragNotifier.value.dy >= _threshold ||
+        (d.primaryVelocity ?? 0) > 800) {
       Navigator.of(context).pop();
     } else {
       _doSnapBack();
@@ -80,10 +83,13 @@ class _ImagePreviewScreenState extends State<ImagePreviewScreen>
   }
 
   void _doSnapBack() {
-    _snapAnimation = Tween<Offset>(
-      begin: _dragNotifier.value,
-      end: Offset.zero,
-    ).animate(CurvedAnimation(parent: _snapBackController, curve: Curves.easeOutCubic));
+    _snapAnimation = Tween<Offset>(begin: _dragNotifier.value, end: Offset.zero)
+        .animate(
+          CurvedAnimation(
+            parent: _snapBackController,
+            curve: Curves.easeOutCubic,
+          ),
+        );
 
     _snapBackController
       ..reset()
@@ -105,13 +111,11 @@ class _ImagePreviewScreenState extends State<ImagePreviewScreen>
         child: ValueListenableBuilder<Offset>(
           valueListenable: _dragNotifier,
           builder: (context, dragOffset, child) {
-            final bgOpacity = 1.0 - (dragOffset.dy / (_threshold * 2)).clamp(0.0, 1.0) * 0.7;
+            final bgOpacity =
+                1.0 - (dragOffset.dy / (_threshold * 2)).clamp(0.0, 1.0) * 0.7;
             return ColoredBox(
               color: Colors.black.withValues(alpha: bgOpacity),
-              child: Transform.translate(
-                offset: dragOffset,
-                child: child,
-              ),
+              child: Transform.translate(offset: dragOffset, child: child),
             );
           },
           child: Stack(
@@ -127,13 +131,13 @@ class _ImagePreviewScreenState extends State<ImagePreviewScreen>
                   backgroundDecoration: const BoxDecoration(
                     color: Colors.transparent,
                   ),
-                  loadingBuilder: (_, __) => const Center(
+                  loadingBuilder: (_, _) => const Center(
                     child: CircularProgressIndicator(
                       color: Colors.white54,
                       strokeWidth: 2,
                     ),
                   ),
-                  errorBuilder: (_, __, ___) => const Center(
+                  errorBuilder: (_, _, _) => const Center(
                     child: Icon(
                       Icons.broken_image_outlined,
                       color: Colors.white38,
@@ -149,7 +153,11 @@ class _ImagePreviewScreenState extends State<ImagePreviewScreen>
                   child: Padding(
                     padding: const EdgeInsets.all(8.0),
                     child: IconButton(
-                      icon: const Icon(Icons.close, color: Colors.white, size: 30),
+                      icon: const Icon(
+                        Icons.close,
+                        color: Colors.white,
+                        size: 30,
+                      ),
                       onPressed: () => Navigator.of(context).pop(),
                     ),
                   ),

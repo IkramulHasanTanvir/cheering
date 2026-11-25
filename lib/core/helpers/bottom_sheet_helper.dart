@@ -12,7 +12,7 @@ class BottomSheetHelper {
     showGeneralDialog(
       context: context,
       barrierDismissible: barrierDismissible,
-      barrierLabel: "CustomBottomSheet",
+      barrierLabel: 'CustomBottomSheet',
       barrierColor: barrierColor ?? Colors.black.withValues(alpha: 0.5),
       transitionDuration: transitionDuration,
       pageBuilder: (context, animation, secondaryAnimation) {

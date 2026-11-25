@@ -2,11 +2,6 @@ import 'package:dio/dio.dart';
 import 'package:flutter/foundation.dart';
 
 class ErrorReportingInterceptor extends Interceptor {
-  final void Function(String endpoint, int? statusCode, String? message)?
-  onServerError;
-  final void Function(String endpoint, DioException error)? onAnyError;
-  final bool enableInDebug;
-
   ErrorReportingInterceptor({
     this.onServerError,
     this.onAnyError,
@@ -17,6 +12,10 @@ class ErrorReportingInterceptor extends Interceptor {
       '[ErrorReportingInterceptor] Running in release mode without crash reporter.',
     );
   }
+  final void Function(String endpoint, int? statusCode, String? message)?
+  onServerError;
+  final void Function(String endpoint, DioException error)? onAnyError;
+  final bool enableInDebug;
 
   bool get _isActive => enableInDebug || !kDebugMode;
 

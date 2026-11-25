@@ -5,9 +5,9 @@ import 'package:geocoding/geocoding.dart';
 import 'package:geolocator/geolocator.dart';
 import 'package:google_maps_flutter/google_maps_flutter.dart';
 
-import '../../features/address/domain/entities/map_location_entities.dart';
-import '../utils/placemark_extension.dart';
-import 'places_api_client.dart';
+import 'package:cheering/core/maps/map_location.dart';
+import 'package:cheering/core/utils/placemark_extension.dart';
+import 'package:cheering/core/services/places_api_client.dart';
 
 /// Turns map coordinates into addresses and search queries into places.
 ///

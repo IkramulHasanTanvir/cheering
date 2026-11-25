@@ -49,7 +49,7 @@ class ToastMessageHelper {
                   style: TextStyle(
                     fontFamily: FontFamily.sFPro,
                     fontSize: 14.r,
-                    color: Color(0xFF0F172A),
+                    color: const Color(0xFF0F172A),
                     fontWeight: FontWeight.w500,
                   ),
                 ),

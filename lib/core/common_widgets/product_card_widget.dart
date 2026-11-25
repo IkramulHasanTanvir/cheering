@@ -1,3 +1,4 @@
+import 'package:cheering/core/theme/app_text_theme.dart';
 import 'package:cheering/core/utils/assets/fonts.gen.dart';
 import 'package:cheering/core/widgets/widgets.dart';
 import 'package:flutter/material.dart';
@@ -33,7 +34,7 @@ class ProductCardWidget extends StatelessWidget {
                 fontFamily: FontFamily.sFPro,
               ),
               children: [
-                TextSpan(text: '৳150  '),
+                const TextSpan(text: '৳150  '),
                 TextSpan(
                   text: '৳110',
                   style: TextStyle(
@@ -46,11 +47,13 @@ class ProductCardWidget extends StatelessWidget {
             ),
           ),
 
-          CustomText(
-            text: 'Pizza (4pcs)',
+          Text(
+            'Pizza (4pcs)',
+            style: context.textTheme.bodyMedium.withColor(
+              context.colors.textSecondary,
+            ),
             maxLines: 1,
-            color: context.colors.textSecondary,
-            textOverflow: TextOverflow.ellipsis,
+            overflow: TextOverflow.ellipsis,
           ),
         ],
       ),

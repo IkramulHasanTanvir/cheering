@@ -1,8 +1,22 @@
+import 'package:cheering/core/theme/app_text_theme.dart';
 import 'package:flutter/material.dart';
 import 'package:flutter_screenutil/flutter_screenutil.dart';
 import 'package:cheering/core/widgets/widgets.dart';
 
 class CustomDialog extends StatelessWidget {
+  const CustomDialog({
+    super.key,
+    required this.title,
+    this.buttonLabel = 'Confirm',
+    required this.onTapButton,
+    this.buttonBgColor,
+    this.buttonLabelColor = Colors.white,
+    this.description,
+    this.content,
+    this.titleColor,
+    this.isLoading = false,
+    this.icon,
+  });
   final String title;
   final String? description;
   final String? buttonLabel;
@@ -13,20 +27,6 @@ class CustomDialog extends StatelessWidget {
   final Widget? icon;
   final VoidCallback onTapButton;
   final bool isLoading;
-
-  const CustomDialog({
-    super.key,
-    required this.title,
-    this.buttonLabel = "Confirm",
-    required this.onTapButton,
-    this.buttonBgColor,
-    this.buttonLabelColor = Colors.white,
-    this.description,
-    this.content,
-    this.titleColor,
-    this.isLoading = false,
-    this.icon,
-  });
 
   @override
   Widget build(BuildContext context) {
@@ -45,34 +45,33 @@ class CustomDialog extends StatelessWidget {
               mainAxisSize: MainAxisSize.min,
               children: [
                 if (icon != null) ...[icon!, SizedBox(height: 24.w)],
-                CustomText(
-                  text: title,
-                  fontSize: 20.r,
-                  fontWeight: FontWeight.w600,
+                Text(
+                  title,
+                  style: context.textTheme.titleLarge.semiBold.withColor(
+                    resolvedTitleColor,
+                  ),
                   textAlign: TextAlign.center,
-                  color: resolvedTitleColor,
                 ),
                 //SizedBox(height: 8.w),
                 if (description != null)
-                  CustomText(
-                    top: 8.w,
-                    textAlign: TextAlign.center,
-                    text: description!,
-                    color: context.colors.textTertiary,
+                  Padding(
+                    padding: EdgeInsets.only(top: 8.w),
+                    child: Text(
+                      description!,
+                      style: context.textTheme.bodyMedium.withColor(
+                        context.colors.textTertiary,
+                      ),
+                      textAlign: TextAlign.center,
+                    ),
                   ),
                 if (content != null) ...[SizedBox(height: 24.w), content!],
                 SizedBox(height: 24.w),
                 CustomButton(
                   height: 48.w,
                   fontSize: 16.r,
-                  fontWeight: FontWeight.w500,
                   backgroundColor: resolvedBgColor,
                   foregroundColor: buttonLabelColor,
-                  onPressed: isLoading
-                      ? null
-                      : () {
-                          onTapButton.call();
-                        },
+                  onPressed: isLoading ? null : onTapButton.call,
                   label: buttonLabel!,
                 ),
               ],

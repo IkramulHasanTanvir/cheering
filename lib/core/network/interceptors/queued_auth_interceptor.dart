@@ -1,18 +1,8 @@
 import 'package:dio/dio.dart';
 import 'package:flutter/foundation.dart';
-import '../../errors/app_exception.dart';
+import 'package:cheering/core/errors/app_exception.dart';
 
 class QueuedAuthInterceptor extends QueuedInterceptor {
-  final Dio mainDio;
-  final String? Function() getAccessToken;
-  final String? Function() getRefreshToken;
-  final Future<void> Function(String newAccessToken, String newRefreshToken)
-  onTokenRefreshed;
-  final Future<void> Function() onLogout;
-  final String refreshEndpoint;
-
-  late final Dio _tokenDio;
-
   QueuedAuthInterceptor({
     required this.mainDio,
     required this.getAccessToken,
@@ -33,6 +23,15 @@ class QueuedAuthInterceptor extends QueuedInterceptor {
       ),
     );
   }
+  final Dio mainDio;
+  final String? Function() getAccessToken;
+  final String? Function() getRefreshToken;
+  final Future<void> Function(String newAccessToken, String newRefreshToken)
+  onTokenRefreshed;
+  final Future<void> Function() onLogout;
+  final String refreshEndpoint;
+
+  late final Dio _tokenDio;
 
   @override
   void onRequest(RequestOptions options, RequestInterceptorHandler handler) {

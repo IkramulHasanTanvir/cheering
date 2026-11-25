@@ -4,13 +4,12 @@ import 'package:firebase_core/firebase_core.dart';
 import 'package:firebase_messaging/firebase_messaging.dart';
 import 'package:flutter/widgets.dart';
 import 'package:flutter_local_notifications/flutter_local_notifications.dart';
-import '../../firebase_options.dart';
-import '../config/api_endpoints.dart';
-import '../di/service_locator.dart';
-import '../network/i_api_client.dart';
-import '../router/app_router.dart';
-import '../router/route_paths.dart';
-import '../storage/token_storage.dart';
+import 'package:cheering/firebase_options.dart';
+import 'package:cheering/core/config/api_endpoints.dart';
+import 'package:cheering/core/di/service_locator.dart';
+import 'package:cheering/core/network/i_api_client.dart';
+import 'package:cheering/core/router/route_paths.dart';
+import 'package:cheering/core/storage/token_storage.dart';
 
 @pragma('vm:entry-point')
 Future<void> firebaseMessagingBackgroundHandler(RemoteMessage message) async {
@@ -28,17 +27,17 @@ class NotificationService {
 
   static bool _isInitialized = false;
 
+  /// Opens a location in the app. Set by the app at start-up, so this core
+  /// service does not depend on the router.
+  static void Function(String location)? openLocation;
+
   static Future<void> init() async {
     if (_isInitialized) return;
 
     // 1. Initialize local notifications for foreground display
     const initSettings = InitializationSettings(
       android: AndroidInitializationSettings('@mipmap/ic_launcher'),
-      iOS: DarwinInitializationSettings(
-        requestAlertPermission: true,
-        requestBadgePermission: true,
-        requestSoundPermission: true,
-      ),
+      iOS: DarwinInitializationSettings(),
     );
 
     await _localNotifications.initialize(
@@ -55,7 +54,8 @@ class NotificationService {
     // 2. Android notification channel & permissions
     final androidPlugin = _localNotifications
         .resolvePlatformSpecificImplementation<
-            AndroidFlutterLocalNotificationsPlugin>();
+          AndroidFlutterLocalNotificationsPlugin
+        >();
     if (androidPlugin != null) {
       await androidPlugin.createNotificationChannel(
         const AndroidNotificationChannel(
@@ -69,11 +69,7 @@ class NotificationService {
 
     // 3. Request permissions from Firebase
     final messaging = FirebaseMessaging.instance;
-    await messaging.requestPermission(
-      alert: true,
-      badge: true,
-      sound: true,
-    );
+    await messaging.requestPermission();
 
     await messaging.setForegroundNotificationPresentationOptions(
       alert: true,
@@ -146,9 +142,9 @@ class NotificationService {
 
     void navigate() {
       if (orderId != null && orderId.toString().isNotEmpty) {
-        AppRouter.router.push(RoutePaths.details(orderId.toString()));
+        openLocation?.call(RoutePaths.details(orderId.toString()));
       } else if (route != null && route.toString().isNotEmpty) {
-        AppRouter.router.push(route.toString());
+        openLocation?.call(route.toString());
       }
     }
 
@@ -161,11 +157,12 @@ class NotificationService {
 
   /// Sync FCM token with backend: POST /api/v1/users/me/devices
   static Future<void> syncDeviceToken() async {
-    if (TokenStorage.accessToken == null) return;
-
     try {
+      if (getIt<TokenStorage>().accessToken == null) return;
+
       if (Platform.isIOS) {
-        String? apnsToken = await FirebaseMessaging.instance.getAPNSToken();
+        final String? apnsToken = await FirebaseMessaging.instance
+            .getAPNSToken();
         if (apnsToken == null) {
           await Future.delayed(const Duration(seconds: 2));
         }
@@ -192,9 +189,26 @@ class NotificationService {
       final token = await FirebaseMessaging.instance.getToken();
       if (token == null || token.isEmpty) return;
 
-      await getIt<IApiClient>().delete(
-        ApiEndpoints.deleteDevice(token),
-      );
+      await getIt<IApiClient>().delete(ApiEndpoints.deleteDevice(token));
     } catch (_) {}
   }
+}
+
+/// Registers this device for push notifications with the backend.
+abstract interface class PushTokens {
+  /// Call after signing in.
+  Future<void> register();
+
+  /// Call before signing out, while the session is still valid.
+  Future<void> unregister();
+}
+
+final class FirebasePushTokens implements PushTokens {
+  const FirebasePushTokens();
+
+  @override
+  Future<void> register() => NotificationService.syncDeviceToken();
+
+  @override
+  Future<void> unregister() => NotificationService.removeDeviceToken();
 }

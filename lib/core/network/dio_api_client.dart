@@ -1,22 +1,18 @@
 import 'dart:io';
 import 'package:dio/dio.dart';
-import 'package:dio_cache_interceptor/dio_cache_interceptor.dart';
 import 'package:flutter/foundation.dart';
-import '../config/api_endpoints.dart';
-import '../errors/app_exception.dart';
-import '../utils/mime_utils.dart';
-import 'api_result.dart';
-import 'i_api_client.dart';
-import 'interceptors/connectivity_interceptor.dart';
-import 'interceptors/custom_logger_interceptor.dart';
-import 'interceptors/custom_retry_interceptor.dart';
-import 'interceptors/error_reporting_interceptor.dart';
-import 'interceptors/queued_auth_interceptor.dart';
+import 'package:cheering/core/config/api_endpoints.dart';
+import 'package:cheering/core/errors/app_exception.dart';
+import 'package:cheering/core/utils/mime_utils.dart';
+import 'package:cheering/core/network/api_result.dart';
+import 'package:cheering/core/network/i_api_client.dart';
+import 'package:cheering/core/network/interceptors/connectivity_interceptor.dart';
+import 'package:cheering/core/network/interceptors/custom_logger_interceptor.dart';
+import 'package:cheering/core/network/interceptors/custom_retry_interceptor.dart';
+import 'package:cheering/core/network/interceptors/error_reporting_interceptor.dart';
+import 'package:cheering/core/network/interceptors/queued_auth_interceptor.dart';
 
 class DioApiClient implements IApiClient {
-  final Dio _dio;
-  late final CacheOptions defaultCacheOptions;
-
   DioApiClient({
     required String baseUrl,
     required String? Function() getAccessToken,
@@ -42,16 +38,8 @@ class DioApiClient implements IApiClient {
              'Accept': 'application/json',
              'Content-Type': 'application/json',
            },
-           responseType: ResponseType.json,
          ),
        ) {
-    defaultCacheOptions = CacheOptions(
-      store: MemCacheStore(),
-      policy: CachePolicy.request,
-      maxStale: const Duration(days: 7),
-      priority: CachePriority.normal,
-    );
-
     _dio.interceptors.addAll([
       ConnectivityInterceptor(),
       QueuedAuthInterceptor(
@@ -62,12 +50,7 @@ class DioApiClient implements IApiClient {
         onLogout: onLogout,
         refreshEndpoint: refreshEndpoint,
       ),
-      DioCacheInterceptor(options: defaultCacheOptions),
-      CustomRetryInterceptor(
-        dio: _dio,
-        retries: 2,
-        retryDelays: const [Duration(seconds: 1), Duration(seconds: 2)],
-      ),
+      CustomRetryInterceptor(dio: _dio),
       ErrorReportingInterceptor(
         onServerError: onServerError,
         onAnyError: onAnyError,
@@ -75,6 +58,7 @@ class DioApiClient implements IApiClient {
       if (isDebug) CustomLoggerInterceptor(),
     ]);
   }
+  final Dio _dio;
 
   // ─── Safe Execution Engine ─────────────────────────────────────────────────
 
@@ -498,8 +482,7 @@ class DioApiClient implements IApiClient {
 }
 
 class _IsolatePayload<T> {
+  const _IsolatePayload(this.data, this.parser);
   final dynamic data;
   final T Function(dynamic) parser;
-
-  const _IsolatePayload(this.data, this.parser);
 }

@@ -1,5 +1,5 @@
 import 'package:geocoding/geocoding.dart';
-import '../../../features/address/domain/entities/map_location_entities.dart';
+import 'package:cheering/core/maps/map_location.dart';
 
 extension PlacemarkFormatting on Placemark {
   /// Extracts a clean, human-readable area label.

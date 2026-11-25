@@ -114,4 +114,732 @@ class AppLocalizationsBn extends AppLocalizations {
   @override
   String get onboardingSubtitle3 =>
       'গ্রোসারি কিনুন, ওষুধ অর্ডার করুন, দারুণ সব ডিলস এক্সপ্লোর করুন এবং আপনার প্রয়োজনীয় সবকিছু এক অ্যাপেই পান।';
+
+  @override
+  String get favoritesTitle => 'আমার পছন্দের তালিকা';
+
+  @override
+  String get favoritesEmptyTitle => 'আপনার পছন্দের তালিকা খালি';
+
+  @override
+  String get favoritesEmptyMessage =>
+      'আপনি এখনো পছন্দের তালিকায় কিছু যোগ করেননি';
+
+  @override
+  String get favoritesExploreButton => 'এক্সপ্লোর শুরু করুন';
+
+  @override
+  String get favoritesLoadFailed => 'পছন্দের তালিকা লোড করা যায়নি';
+
+  @override
+  String get aConcernOf => 'একটি প্রতিষ্ঠান: ';
+
+  @override
+  String get privacyPolicy => 'প্রাইভেসি পলিসি';
+
+  @override
+  String get termsConditions => 'শর্তাবলী';
+
+  @override
+  String get ourStory => 'আমাদের গল্প';
+
+  @override
+  String get aboutUs => 'আমাদের সম্পর্কে';
+
+  @override
+  String get saveAddress => 'ঠিকানা সংরক্ষণ';
+
+  @override
+  String get phoneNumber => 'ফোন নম্বর';
+
+  @override
+  String get landmarkHelpsTheRiderFind =>
+      'ল্যান্ডমার্ক (রাইডারকে খুঁজে পেতে সাহায্য করে)';
+
+  @override
+  String get typeYouLocation => 'আপনার লোকেশন লিখুন';
+
+  @override
+  String get area => 'এলাকা';
+
+  @override
+  String get houseRoadBlock => 'বাড়ি / রোড / ব্লক';
+
+  @override
+  String get addAddress => 'ঠিকানা যোগ করুন';
+
+  @override
+  String get savedAddress => 'সংরক্ষিত ঠিকানা';
+
+  @override
+  String get myAddress => 'আমার ঠিকানা';
+
+  @override
+  String get searchYourArea => 'আপনার এলাকা খুঁজুন ...';
+
+  @override
+  String get pleaseSelectYourLocationOn => 'ম্যাপে আপনার লোকেশন বেছে নিন';
+
+  @override
+  String get change => 'পরিবর্তন';
+
+  @override
+  String get tapToAddYourLocation => 'লোকেশন যোগ করতে ট্যাপ করুন';
+
+  @override
+  String get enterManually => 'নিজে লিখুন';
+
+  @override
+  String get useCurrentLocation => 'বর্তমান লোকেশন ব্যবহার করুন';
+
+  @override
+  String get delete => 'মুছে ফেলুন';
+
+  @override
+  String get setAsDefault => 'ডিফল্ট করুন';
+
+  @override
+  String get edit => 'এডিট';
+
+  @override
+  String get deliveryTo => 'ডেলিভারি ঠিকানা';
+
+  @override
+  String get addYourDeliveryAddressFor =>
+      'দ্রুত চেকআউটের জন্য\nআপনার ডেলিভারি ঠিকানা যোগ করুন';
+
+  @override
+  String get noSavedAddress => 'কোনো সংরক্ষিত ঠিকানা নেই';
+
+  @override
+  String get confirmLocation => 'লোকেশন নিশ্চিত করুন';
+
+  @override
+  String get clear => 'মুছুন';
+
+  @override
+  String get noPlacesFoundTryAdding =>
+      'কোনো জায়গা পাওয়া যায়নি। এলাকা ও শহর লিখে দেখুন, যেমন ধানমন্ডি, ঢাকা';
+
+  @override
+  String get other => 'অন্যান্য';
+
+  @override
+  String get work => 'অফিস';
+
+  @override
+  String get saveAs => 'হিসেবে সংরক্ষণ';
+
+  @override
+  String get setAnotherAddressAsDefault =>
+      'এটি মুছার আগে অন্য ঠিকানাকে ডিফল্ট করুন';
+
+  @override
+  String get tapToSave => 'সংরক্ষণ করতে ট্যাপ করুন';
+
+  @override
+  String get defaultLabel => 'ডিফল্ট';
+
+  @override
+  String get confirm => 'নিশ্চিত করুন';
+
+  @override
+  String get yourName => 'আপনার নাম';
+
+  @override
+  String get enterYourNameToFinish =>
+      'অ্যাকাউন্ট তৈরি শেষ করতে আপনার নাম লিখুন।';
+
+  @override
+  String get tellUsAboutYou => 'আপনার সম্পর্কে বলুন';
+
+  @override
+  String get continueWithGoogle => 'Google দিয়ে চালিয়ে যান';
+
+  @override
+  String get or => '   অথবা   ';
+
+  @override
+  String get enterYourEmail => 'আপনার ইমেইল লিখুন';
+
+  @override
+  String get hiWelcomeBack => 'হাই, আবার স্বাগতম! 👋';
+
+  @override
+  String get maybeLater => 'পরে করব';
+
+  @override
+  String get optionalEnableForFasterSign =>
+      'ঐচ্ছিক — দ্রুত লগইনের জন্য চালু করুন, অথবা অ্যাপে যান।';
+
+  @override
+  String get sendResetCode => 'রিসেট কোড পাঠান';
+
+  @override
+  String get enterTheEmailAssociatedWith =>
+      'আপনার অ্যাকাউন্টের ইমেইল দিন, আমরা একটি ভেরিফিকেশন কোড পাঠাব।';
+
+  @override
+  String get forgotPassword => 'পাসওয়ার্ড ভুলে গেছেন? 🔐';
+
+  @override
+  String get didnTReceiveCode => 'কোড পাননি?';
+
+  @override
+  String get confirmSubmit => 'নিশ্চিত করে জমা দিন';
+
+  @override
+  String verificationCodeSent(Object email) {
+    return '$email এ একটি ভেরিফিকেশন কোড পাঠানো হয়েছে';
+  }
+
+  @override
+  String get enterOtp => 'OTP দিন';
+
+  @override
+  String get loginWithPassword => 'পাসওয়ার্ড দিয়ে লগইন';
+
+  @override
+  String get forgotPassword2 => 'পাসওয়ার্ড ভুলে গেছেন?';
+
+  @override
+  String get enterYourPassword => 'আপনার পাসওয়ার্ড লিখুন';
+
+  @override
+  String enterYourPasswordFor(Object email) {
+    return '$email এর পাসওয়ার্ড লিখুন';
+  }
+
+  @override
+  String get resetPassword => 'পাসওয়ার্ড রিসেট';
+
+  @override
+  String get reEnterPassword => 'আবার পাসওয়ার্ড লিখুন';
+
+  @override
+  String get newPassword => 'নতুন পাসওয়ার্ড';
+
+  @override
+  String get enterYourDesiredPasswordIn =>
+      'দুই ঘরেই আপনার নতুন পাসওয়ার্ড লিখুন।';
+
+  @override
+  String get setPassword => 'পাসওয়ার্ড সেট করুন';
+
+  @override
+  String get yourPasswordHasBeenUpdated =>
+      'আপনার পাসওয়ার্ড আপডেট হয়েছে। চালিয়ে যেতে নতুন পাসওয়ার্ড দিয়ে লগইন করুন।';
+
+  @override
+  String get passwordChanged => 'পাসওয়ার্ড পরিবর্তন হয়েছে!';
+
+  @override
+  String get loginSignUp => 'লগইন / সাইন আপ';
+
+  @override
+  String get cancel => 'বাতিল';
+
+  @override
+  String get logInToYourCheering => 'আপনার Cheering অ্যাকাউন্টে লগইন করুন';
+
+  @override
+  String get looksLikeYouHavenT =>
+      'মনে হচ্ছে আপনি এখনো কিছু যোগ করেননি।\nশুরু করতে রেস্টুরেন্ট দেখুন।';
+
+  @override
+  String get yourCartIsEmpty => 'আপনার কার্ট খালি';
+
+  @override
+  String get pickupModeIsNotAvailable => 'পিকআপ অপশন এখনো চালু হয়নি';
+
+  @override
+  String get yourCart => 'আপনার কার্ট';
+
+  @override
+  String get paymentMethod => 'পেমেন্ট পদ্ধতি';
+
+  @override
+  String get placeOrder => 'অর্ডার করুন';
+
+  @override
+  String get checkout => 'চেকআউট';
+
+  @override
+  String get backToHome => 'হোমে ফিরে যান';
+
+  @override
+  String get trackOrder => 'অর্ডার ট্র্যাক করুন';
+
+  @override
+  String get orderId => 'অর্ডার আইডি';
+
+  @override
+  String preparingOrderEta(Object restaurantName, Object eta) {
+    return '$restaurantName আপনার অর্ডার তৈরি করছে।\nআনুমানিক ডেলিভারি ~ $eta মিনিটে।';
+  }
+
+  @override
+  String get orderPlaced => 'অর্ডার সম্পন্ন!';
+
+  @override
+  String modifyCountdown(Object seconds) {
+    return 'পরিবর্তন (00:0$seconds)';
+  }
+
+  @override
+  String get pleaseWaitAMomentWhile =>
+      'আপনার অর্ডার নিশ্চিত করা হচ্ছে, একটু অপেক্ষা করুন। বেশি সময় লাগবে না';
+
+  @override
+  String get placingYourOrder => 'আপনার অর্ডার করা হচ্ছে...';
+
+  @override
+  String get billDetails => 'বিলের বিবরণ';
+
+  @override
+  String get viewDetailsBillings => 'বিলের বিস্তারিত দেখুন';
+
+  @override
+  String get includingFeeTaxes => '(ফি ও ট্যাক্সসহ)\n';
+
+  @override
+  String get total => 'মোট ';
+
+  @override
+  String get addOns => 'অ্যাড-অন';
+
+  @override
+  String get addMoreItems => 'আরও আইটেম যোগ করুন';
+
+  @override
+  String itemsCount(Object itemCount) {
+    return '$itemCountটি আইটেম';
+  }
+
+  @override
+  String etaRange(Object etaMinMinutes, Object etaMaxMinutes) {
+    return '$etaMinMinutes-$etaMaxMinutes মিনিট';
+  }
+
+  @override
+  String get payWhenYourOrderArrives => 'অর্ডার পৌঁছালে টাকা দিন';
+
+  @override
+  String get cashOnDelivery => 'ক্যাশ অন ডেলিভারি';
+
+  @override
+  String get tipGoesRightToThe => 'টিপের ১০০% সরাসরি রাইডার পাবেন।';
+
+  @override
+  String get tipToYourRider => 'রাইডারকে টিপ দিন';
+
+  @override
+  String get noMessagesYet => 'এখনো কোনো মেসেজ নেই';
+
+  @override
+  String get cellularCallIsNotAvailable => 'মোবাইল কল করা যাচ্ছে না';
+
+  @override
+  String get typeAMessage => 'মেসেজ লিখুন ...';
+
+  @override
+  String get weAreWorkingHardTo =>
+      'আপনার জন্য একটি প্রাণবন্ত কমিউনিটি তৈরিতে আমরা কাজ করছি। নতুন আপডেটের জন্য সাথে থাকুন!';
+
+  @override
+  String get comingSoon => 'শীঘ্রই আসছে!';
+
+  @override
+  String get community => 'কমিউনিটি';
+
+  @override
+  String get noRestaurantsFound => 'কোনো রেস্টুরেন্ট পাওয়া যায়নি';
+
+  @override
+  String get searchForRestaurant => 'রেস্টুরেন্ট খুঁজুন...';
+
+  @override
+  String get noMenuAvailable => 'কোনো মেনু নেই';
+
+  @override
+  String get restaurantIsCurrentlyClosed => 'রেস্টুরেন্ট এখন বন্ধ';
+
+  @override
+  String get close => 'বন্ধ';
+
+  @override
+  String get category => 'ক্যাটাগরি';
+
+  @override
+  String get allRestaurants => 'সব রেস্টুরেন্ট';
+
+  @override
+  String get discoverWhatEveryoneSEating => 'সবাই কী খাচ্ছে দেখুন';
+
+  @override
+  String get bites => 'বাইটস 🔥';
+
+  @override
+  String prepTime(Object avgPrepTimeMins) {
+    return ' $avgPrepTimeMins মিনিট';
+  }
+
+  @override
+  String get closedForNow => 'এখন\nবন্ধ';
+
+  @override
+  String get thisRestaurantIsCurrentlyClosed => 'এই রেস্টুরেন্ট এখন বন্ধ।';
+
+  @override
+  String get topRestaurants => 'সেরা রেস্টুরেন্ট';
+
+  @override
+  String get foodNear => 'কাছের খাবার 🔥';
+
+  @override
+  String get todaySDeals => 'আজকের অফার';
+
+  @override
+  String get topSellers => 'সর্বাধিক বিক্রিত';
+
+  @override
+  String get viewCart => 'কার্ট দেখুন';
+
+  @override
+  String get chooseVariant => 'ভ্যারিয়েন্ট বেছে নিন';
+
+  @override
+  String added(Object count) {
+    return '$countটি যোগ হয়েছে';
+  }
+
+  @override
+  String distanceDot(Object distance) {
+    return '  •  $distance কিমি';
+  }
+
+  @override
+  String get view => 'দেখুন';
+
+  @override
+  String get searchMenu => 'মেনুতে খুঁজুন';
+
+  @override
+  String distanceLine(Object distanceKm) {
+    return ' $distanceKm কিমি\n';
+  }
+
+  @override
+  String get fastest => 'সবচেয়ে দ্রুত';
+
+  @override
+  String get rating => 'রেটিং ৪+';
+
+  @override
+  String get under => '৳৩০০ এর নিচে';
+
+  @override
+  String prepTimePadded(Object avgPrepTimeMins) {
+    return ' $avgPrepTimeMins মিনিট  ';
+  }
+
+  @override
+  String ratingCountLabel(Object ratingCount) {
+    return '($ratingCount রিভিউ) · ';
+  }
+
+  @override
+  String get closedForNow2 => 'এখন বন্ধ';
+
+  @override
+  String viewCartTotal(Object total) {
+    return 'কার্ট দেখুন · ৳$total';
+  }
+
+  @override
+  String get trackOrder2 => 'অর্ডার ট্র্যাক করুন';
+
+  @override
+  String get orderAgain => 'আবার অর্ডার করুন';
+
+  @override
+  String get rateOrder => 'অর্ডার রেট করুন';
+
+  @override
+  String orderIn(Object scheduledFor) {
+    return '$scheduledFor এ অর্ডার';
+  }
+
+  @override
+  String get unableToLoadOrder => 'অর্ডার লোড করা যায়নি';
+
+  @override
+  String get orderDetails => 'অর্ডারের বিবরণ';
+
+  @override
+  String get looksLikeYouHavenT2 =>
+      'মনে হচ্ছে আপনার এখনো কোনো অর্ডার নেই।\nক্যাটাগরি দেখে এখনই অর্ডার করুন।';
+
+  @override
+  String get noOrderYet => 'এখনো কোনো অর্ডার নেই';
+
+  @override
+  String get order => 'অর্ডার';
+
+  @override
+  String get submitReview => 'রিভিউ জমা দিন';
+
+  @override
+  String get rateYourOrder => 'আপনার অর্ডার রেট করুন';
+
+  @override
+  String get thankYouYourReviewHas => 'ধন্যবাদ! আপনার রিভিউ জমা হয়েছে।';
+
+  @override
+  String get deliveredTo => 'ডেলিভারি দেওয়া হয়েছে';
+
+  @override
+  String scheduledAt(Object scheduledFor) {
+    return '$scheduledFor এ নির্ধারিত';
+  }
+
+  @override
+  String get yourOrdersWillAppearHere => 'অর্ডার করলে এখানে দেখা যাবে।';
+
+  @override
+  String get tellUsWhatYouLiked =>
+      'কী ভালো লেগেছে বা কী আরও ভালো হতে পারত বলুন...';
+
+  @override
+  String get leaveACommentOptional => 'মন্তব্য লিখুন (ঐচ্ছিক)';
+
+  @override
+  String get rateRestaurant => 'রেস্টুরেন্ট রেট করুন';
+
+  @override
+  String get whatWentWell => 'কী ভালো হয়েছে?';
+
+  @override
+  String get yourFeedbackHelpsOtherCustomers =>
+      'আপনার মতামত অন্য গ্রাহক ও রেস্টুরেন্টকে সাহায্য করে';
+
+  @override
+  String howWas(Object restaurantName) {
+    return '$restaurantName কেমন ছিল?';
+  }
+
+  @override
+  String deliveredInMins(Object deliveryMinutes) {
+    return '$deliveryMinutes মিনিটে ডেলিভারি হয়েছে';
+  }
+
+  @override
+  String get rateYourRider => 'রাইডারকে রেট করুন';
+
+  @override
+  String get saveChanges => 'পরিবর্তন সংরক্ষণ';
+
+  @override
+  String get fullName => 'পুরো নাম';
+
+  @override
+  String get accountSettings => 'অ্যাকাউন্ট সেটিংস';
+
+  @override
+  String get youWillNeedToLogin => 'অ্যাকাউন্টে ঢুকতে আবার লগইন করতে হবে';
+
+  @override
+  String get areYouSureWantTo => 'আপনি কি নিশ্চিত\nলগআউট করতে চান?';
+
+  @override
+  String get logout => 'লগআউট';
+
+  @override
+  String get aboutUs2 => 'আমাদের সম্পর্কে';
+
+  @override
+  String get helpCenter => 'হেল্প সেন্টার';
+
+  @override
+  String get support => 'সাপোর্ট';
+
+  @override
+  String get address => 'ঠিকানা';
+
+  @override
+  String get editProfile => 'প্রোফাইল এডিট';
+
+  @override
+  String get myAccount => 'আমার অ্যাকাউন্ট';
+
+  @override
+  String get profile => 'প্রোফাইল';
+
+  @override
+  String get loginSignUp2 => 'লগইন / সাইন আপ';
+
+  @override
+  String get signInToAccessYour =>
+      'অর্ডার, সেটিংস, রিওয়ার্ড ও বিশেষ সুবিধা পেতে লগইন করুন';
+
+  @override
+  String get welcomeToCheering => 'Cheering এ স্বাগতম';
+
+  @override
+  String get noResultsFound => 'কোনো ফলাফল পাওয়া যায়নি';
+
+  @override
+  String get searchFood => 'খাবার খুঁজুন';
+
+  @override
+  String get sort => 'সাজান';
+
+  @override
+  String get reset => 'রিসেট';
+
+  @override
+  String get filterSort => 'ফিল্টার ও সাজান';
+
+  @override
+  String get recentSearches => 'সাম্প্রতিক সার্চ';
+
+  @override
+  String get dishes => 'খাবার';
+
+  @override
+  String get restaurants => 'রেস্টুরেন্ট';
+
+  @override
+  String get topPicsForYou => 'আপনার জন্য সেরা বাছাই';
+
+  @override
+  String get allStores => 'সব স্টোর';
+
+  @override
+  String get searchForProductOrBrands => 'পণ্য বা ব্র্যান্ড খুঁজুন...';
+
+  @override
+  String get grocery => 'গ্রোসারি';
+
+  @override
+  String get searchForHelp => 'সাহায্য খুঁজুন';
+
+  @override
+  String get youCanToggleStoreStatus =>
+      'স্টোর সেটিংস বা ড্যাশবোর্ড থেকে স্টোরের অবস্থা পরিবর্তন করতে পারবেন।';
+
+  @override
+  String get howDoIPauseMy => 'আমি কীভাবে আমার স্টোর বন্ধ রাখব?';
+
+  @override
+  String get yourRatingIsAnAverage =>
+      'গত ৯০ দিনের গ্রাহক রিভিউয়ের গড় থেকে আপনার রেটিং হিসাব হয়।';
+
+  @override
+  String get howIsMyRatingCalculated => 'আমার রেটিং কীভাবে হিসাব হয়?';
+
+  @override
+  String get payoutsAreProcessedInstantlyTo =>
+      'মোবাইল ওয়ালেটে পেমেন্ট সাথে সাথে যায়, ব্যাংকে ১–২ কর্মদিবসের মধ্যে।';
+
+  @override
+  String get whenDoPayoutsArrive => 'পেমেন্ট কখন আসে?';
+
+  @override
+  String get youCanReachOurSupport =>
+      'অ্যাপের “যোগাযোগ করুন” অপশন থেকে আমাদের সাপোর্ট টিমের সাথে যোগাযোগ করতে পারবেন।';
+
+  @override
+  String get howDoRefundsWork => 'রিফান্ড কীভাবে কাজ করে?';
+
+  @override
+  String get youCanAddOrEdit =>
+      'নিচের নেভিগেশনের মেনু ট্যাব থেকে সরাসরি আইটেম যোগ বা এডিট করতে পারবেন।';
+
+  @override
+  String get howDoIUpdateMy => 'আমি কীভাবে মেনু আপডেট করব?';
+
+  @override
+  String get delivered => 'ডেলিভারি হয়েছে';
+
+  @override
+  String get riderPickedUpOrder => 'রাইডার অর্ডার নিয়েছেন';
+
+  @override
+  String get preparingYourOrder => 'আপনার অর্ডার তৈরি হচ্ছে';
+
+  @override
+  String get orderPlacedTitle => 'অর্ডার করা হয়েছে';
+
+  @override
+  String get details => 'বিস্তারিত';
+
+  @override
+  String get myOrder => 'আমার অর্ডার';
+
+  @override
+  String orderIdLabel(Object id) {
+    return 'আইডি $id';
+  }
+
+  @override
+  String get trackRider => 'রাইডার ট্র্যাক করুন';
+
+  @override
+  String get store => 'স্টোর';
+
+  @override
+  String get food => 'খাবার';
+
+  @override
+  String get noOptionsAvailable => 'কোনো অপশন নেই';
+
+  @override
+  String get additionalNotes => 'অতিরিক্ত নোট';
+
+  @override
+  String get enterStoreName => 'স্টোরের নাম লিখুন';
+
+  @override
+  String get storeName => 'স্টোরের নাম *';
+
+  @override
+  String get cropImage => 'ছবি ক্রপ করুন';
+
+  @override
+  String errorPickingFile(Object e) {
+    return 'ফাইল বাছাই করা যায়নি: $e';
+  }
+
+  @override
+  String get anyFile => 'যেকোনো ফাইল';
+
+  @override
+  String get documents => 'ডকুমেন্টস';
+
+  @override
+  String get selectFileType => 'ফাইলের ধরন বেছে নিন';
+
+  @override
+  String get gallery => 'গ্যালারি';
+
+  @override
+  String get camera => 'ক্যামেরা';
+
+  @override
+  String get selectPhoto => 'ছবি বেছে নিন';
+
+  @override
+  String get selectRestaurantRating => 'রেস্টুরেন্টের জন্য একটি রেটিং দিন';
+
+  @override
+  String get selectRiderRating => 'রাইডারের জন্য একটি রেটিং দিন';
+
+  @override
+  String get errorTimeout => 'সংযোগের সময় শেষ। আবার চেষ্টা করুন।';
+
+  @override
+  String cartItemCount(int count) {
+    return '$countটি আইটেম';
+  }
 }

@@ -153,7 +153,6 @@ class CustomPinCodeTextField extends StatelessWidget {
         autofocus: autoFocus,
         enabled: enabled,
         readOnly: readOnly,
-        keyboardType: TextInputType.number,
         inputFormatters: [FilteringTextInputFormatter.digitsOnly],
         hapticFeedbackType: hapticFeedbackType,
         obscureText: obscureText,
@@ -167,7 +166,6 @@ class CustomPinCodeTextField extends StatelessWidget {
         onChanged: onChanged,
         onCompleted: onCompleted,
         onSubmitted: onSubmitted,
-        showCursor: true,
         cursor: Center(
           child: Container(
             width: 2.w,

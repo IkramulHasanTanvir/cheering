@@ -5,15 +5,15 @@ import 'package:video_player/video_player.dart';
 /// Centralized manager & pool for [VideoPlayerController] instances used in Reels and Bites.
 ///
 /// Features:
-/// - Reuses already initialized controllers between BitesCard and ReelsViewerScreen (0ms loading).
+/// - Reuses already initialized controllers between BitesCard and ReelsViewerPage (0ms loading).
 /// - Deduplicates simultaneous initialization requests.
 /// - Bounded LRU cache (default max 4) to prevent memory bloating.
 /// - Background preloading for adjacent reels.
 class ReelsVideoControllerManager {
+  ReelsVideoControllerManager._internal();
   static final ReelsVideoControllerManager _instance =
       ReelsVideoControllerManager._internal();
   static ReelsVideoControllerManager get instance => _instance;
-  ReelsVideoControllerManager._internal();
 
   static const int _maxCachedControllers = 4;
 
@@ -98,9 +98,7 @@ class ReelsVideoControllerManager {
 
     final controller = VideoPlayerController.networkUrl(
       Uri.parse(url),
-      videoPlayerOptions: VideoPlayerOptions(
-        mixWithOthers: mixWithOthers,
-      ),
+      videoPlayerOptions: VideoPlayerOptions(mixWithOthers: mixWithOthers),
     );
 
     try {
@@ -130,7 +128,10 @@ class ReelsVideoControllerManager {
   }
 
   void _evictOldIfNeeded() {
-    while (_controllers.length >= _maxCachedControllers && _lruKeys.isNotEmpty) {
+    // Count initialisations in flight too: each one holds a hardware decoder,
+    // and phones only have a few.
+    while (_controllers.length + _inFlight.length >= _maxCachedControllers &&
+        _lruKeys.isNotEmpty) {
       final oldestUrl = _lruKeys.removeAt(0);
       final controller = _controllers.remove(oldestUrl);
       try {
@@ -149,12 +150,7 @@ class ReelsVideoControllerManager {
       return;
     }
     try {
-      await getOrCreateController(
-        trimmed,
-        isMuted: true,
-        isLooping: true,
-        autoPlay: false,
-      );
+      await getOrCreateController(trimmed, autoPlay: false);
     } catch (_) {}
   }
 

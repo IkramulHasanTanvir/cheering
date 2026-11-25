@@ -1,16 +1,10 @@
+import 'package:cheering/core/l10n/l10n.dart';
 import 'package:flutter/material.dart';
 import 'package:flutter_screenutil/flutter_screenutil.dart';
 import 'package:cheering/core/theme/app_theme_colors.dart';
 import 'package:cheering/core/utils/assets/fonts.gen.dart';
 
 class CustomMenuContainer extends StatefulWidget {
-  final Widget child;
-  final List<String> items;
-  final ValueChanged<String> onSelected;
-  final double? dropdownWidth;
-  final double dropdownMaxHeight;
-  final double dropdownBorderRadius;
-
   const CustomMenuContainer({
     super.key,
     required this.child,
@@ -20,6 +14,12 @@ class CustomMenuContainer extends StatefulWidget {
     this.dropdownMaxHeight = 250,
     this.dropdownBorderRadius = 10,
   });
+  final Widget child;
+  final List<String> items;
+  final ValueChanged<String> onSelected;
+  final double? dropdownWidth;
+  final double dropdownMaxHeight;
+  final double dropdownBorderRadius;
 
   @override
   State<CustomMenuContainer> createState() => _CustomMenuContainerState();
@@ -101,10 +101,7 @@ class _CustomMenuContainerState extends State<CustomMenuContainer> {
   Widget build(BuildContext context) {
     return CompositedTransformTarget(
       link: _layerLink,
-      child: GestureDetector(
-        onTap: _toggleMenu,
-        child: widget.child,
-      ),
+      child: GestureDetector(onTap: _toggleMenu, child: widget.child),
     );
   }
 }
@@ -149,7 +146,7 @@ class _MenuContent extends StatelessWidget {
             ? Padding(
                 padding: EdgeInsets.all(16.r),
                 child: Text(
-                  'No options available',
+                  context.l10n.noOptionsAvailable,
                   style: TextStyle(
                     color: colors.textPlaceholder,
                     fontSize: 14.sp,
@@ -172,7 +169,10 @@ class _MenuContent extends StatelessWidget {
                   return InkWell(
                     onTap: () => onSelected(item),
                     child: Padding(
-                      padding: EdgeInsets.symmetric(horizontal: 14.w, vertical: 12.w),
+                      padding: EdgeInsets.symmetric(
+                        horizontal: 14.w,
+                        vertical: 12.w,
+                      ),
                       child: Text(
                         item,
                         maxLines: 1,

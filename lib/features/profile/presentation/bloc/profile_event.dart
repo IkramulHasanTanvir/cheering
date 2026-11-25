@@ -1,63 +1,42 @@
 import 'dart:io';
 
-import 'package:equatable/equatable.dart';
-
-sealed class ProfileEvent extends Equatable {
+sealed class ProfileEvent {
   const ProfileEvent();
-
-  @override
-  List<Object?> get props => [];
 }
 
-/// Triggered to fetch the current authenticated user profile (GET /users/me).
-class LoadProfileRequested extends ProfileEvent {
-  const LoadProfileRequested();
+/// Load (or refresh) the signed-in user's profile.
+final class ProfileRequested extends ProfileEvent {
+  const ProfileRequested();
 }
 
-/// Clears in-memory profile after logout or forced local session clear.
-class ProfileSessionCleared extends ProfileEvent {
-  const ProfileSessionCleared();
+/// The session ended; forget the previous user's profile.
+final class ProfileCleared extends ProfileEvent {
+  const ProfileCleared();
 }
 
-/// Triggered when updating profile fields (PUT /users/me/profile).
-class UpdateProfileRequested extends ProfileEvent {
+/// The user saved the account settings form.
+final class ProfileSaved extends ProfileEvent {
+  const ProfileSaved({required this.fullName, this.avatarUrl, this.phone});
+
   final String fullName;
   final String? avatarUrl;
   final String? phone;
-
-  const UpdateProfileRequested({
-    required this.fullName,
-    this.avatarUrl,
-    this.phone,
-  });
-
-  @override
-  List<Object?> get props => [fullName, avatarUrl, phone];
 }
 
-/// Uploads a new avatar to R2; URL is stored until [UpdateProfileRequested].
-class UploadProfileImage extends ProfileEvent {
+/// The user picked and cropped a new avatar; upload it. The URL is used on
+/// the next [ProfileSaved].
+final class AvatarPicked extends ProfileEvent {
+  const AvatarPicked(this.file);
+
   final File file;
-
-  const UploadProfileImage(this.file);
-
-  @override
-  List<Object?> get props => [file];
 }
 
-class UpdateUploadProgress extends ProfileEvent {
-  final double progress;
-
-  const UpdateUploadProgress(this.progress);
-
-  @override
-  List<Object?> get props => [progress];
+/// The UI showed the save result.
+final class ProfileSaveReset extends ProfileEvent {
+  const ProfileSaveReset();
 }
 
-class ResetUpdateProfileStatus extends ProfileEvent {
-  const ResetUpdateProfileStatus();
-}
-
-class ResetUploadProfileStatus extends ProfileEvent {
-  const ResetUploadProfileStatus();
+/// The UI showed the upload result.
+final class AvatarUploadReset extends ProfileEvent {
+  const AvatarUploadReset();
 }

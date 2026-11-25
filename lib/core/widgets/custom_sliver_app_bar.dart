@@ -181,7 +181,7 @@ class CustomSliverAppBar extends StatelessWidget {
     // Pre-build scroll-independent widgets
     final expandedTitle = _buildTitleWidget(foreground);
     final collapsedTitleWidget = _buildCollapsedTitleWidget(foreground);
-    final titleSpacingWithLeading = 0.0;
+    const titleSpacingWithLeading = 0.0;
     final titleSpacingWithout = 16.w;
 
     final resolvedShape = borderColor != null
@@ -191,10 +191,7 @@ class CustomSliverAppBar extends StatelessWidget {
         : null;
 
     final resolvedFlexibleSpace = flexibleContent != null
-        ? FlexibleSpaceBar(
-            collapseMode: CollapseMode.parallax,
-            background: flexibleContent,
-          )
+        ? FlexibleSpaceBar(background: flexibleContent)
         : null;
 
     return SliverLayoutBuilder(

@@ -1,21 +1,18 @@
 import 'package:flutter_test/flutter_test.dart';
-import 'package:cheering/features/food/domain/entities/reel_entity.dart';
-import 'package:cheering/features/food/domain/entities/reel_query_params.dart';
-import 'package:cheering/features/food/domain/entities/restaurant_entity.dart';
-import 'package:cheering/features/food/domain/repositories/i_food_repository.dart';
-import 'package:cheering/features/food/domain/usecases/get_reels_usecase.dart';
-import 'package:cheering/features/food/presentation/blocs/reels/reels_bloc.dart';
-import 'package:cheering/features/food/presentation/blocs/reels/reels_event.dart';
-import 'package:cheering/features/food/presentation/blocs/reels/reels_state.dart';
-import 'package:cheering/core/services/active_location_service.dart';
+import 'package:cheering/features/food/domain/entities/reel.dart';
+import 'package:cheering/features/food/domain/entities/reels_query.dart';
+import 'package:cheering/features/food/domain/entities/restaurant.dart';
+import 'package:cheering/features/food/domain/repositories/food_repository.dart';
+import 'package:cheering/features/food/presentation/bloc/reels_bloc.dart';
+import 'package:cheering/features/food/presentation/bloc/reels_event.dart';
+import 'package:cheering/features/food/presentation/bloc/reels_state.dart';
 
-class FakeFoodRepository implements IFoodRepository {
-  final List<ReelsResponseEntity> responses;
-
+class FakeFoodRepository implements FoodRepository {
   FakeFoodRepository(this.responses);
+  final List<ReelsPage> responses;
 
   @override
-  Stream<ReelsResponseEntity> getReels(ReelQueryParams params) {
+  Stream<ReelsPage> watchReels(ReelsQuery query) {
     return Stream.fromIterable(responses);
   }
 
@@ -23,16 +20,8 @@ class FakeFoodRepository implements IFoodRepository {
   dynamic noSuchMethod(Invocation invocation) => super.noSuchMethod(invocation);
 }
 
-class FakeActiveLocationService implements ActiveLocationService {
-  @override
-  Null get activeAddress => null;
-
-  @override
-  dynamic noSuchMethod(Invocation invocation) => super.noSuchMethod(invocation);
-}
-
 void main() {
-  const dummyRestaurant = RestaurantEntity(
+  const dummyRestaurant = Restaurant(
     id: '1',
     name: 'Test Rest',
     slug: 'test-rest',
@@ -46,7 +35,7 @@ void main() {
     isFavorite: false,
   );
 
-  final dummyReel = ReelEntity(
+  final dummyReel = Reel(
     id: 'r1',
     videoUrl: 'https://example.com/video.mp4',
     durationSeconds: 15,
@@ -54,7 +43,7 @@ void main() {
     createdAt: DateTime.now(),
   );
 
-  const dummyMeta = ReelsPaginationMetaEntity(
+  const dummyMeta = ReelsPageInfo(
     total: 1,
     limit: 20,
     offset: 0,
@@ -64,14 +53,13 @@ void main() {
 
   test('ReelsBloc loads reels and updates state to success', () async {
     final fakeRepo = FakeFoodRepository([
-      ReelsResponseEntity(reels: [dummyReel], meta: dummyMeta),
+      ReelsPage(reels: [dummyReel], meta: dummyMeta),
     ]);
-    final useCase = GetReelsUseCase(fakeRepo, FakeActiveLocationService());
-    final bloc = ReelsBloc(useCase);
+    final bloc = ReelsBloc(fakeRepo);
 
     expect(bloc.state.status, ReelsStatus.initial);
 
-    bloc.add(const LoadReels());
+    bloc.add(const ReelsRequested());
 
     await expectLater(
       bloc.stream,

@@ -1,16 +1,6 @@
 enum Environment { dev, staging, prod }
 
 class AppConfig {
-  static AppConfig? _instance;
-  static AppConfig get instance {
-    _instance ??= AppConfig.initialize();
-    return _instance!;
-  }
-
-  final Environment environment;
-  final String baseUrl;
-  final String googleMapsKey;
-
   const AppConfig._({
     required this.environment,
     required this.baseUrl,
@@ -41,6 +31,15 @@ class AppConfig {
     _instance = config;
     return config;
   }
+  static AppConfig? _instance;
+  static AppConfig get instance {
+    _instance ??= AppConfig.initialize();
+    return _instance!;
+  }
+
+  final Environment environment;
+  final String baseUrl;
+  final String googleMapsKey;
 
   bool get isDev => environment == Environment.dev;
   bool get isStaging => environment == Environment.staging;

@@ -1,6 +1,6 @@
 import 'dart:io';
 import 'package:dio/dio.dart';
-import 'api_result.dart';
+import 'package:cheering/core/network/api_result.dart';
 
 abstract class IApiClient {
   Future<ApiResult<T>> get<T>(

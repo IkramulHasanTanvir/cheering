@@ -1,9 +1,18 @@
 sealed class AppException implements Exception {
+  const AppException(this.message, {this.details, this.statusCode});
+
+  /// Wraps any thrown object so blocs can store one error type.
+  ///
+  /// ```dart
+  /// } catch (e) {
+  ///   emit(state.copyWith(failure: AppException.from(e)));
+  /// }
+  /// ```
+  static AppException from(Object error) =>
+      error is AppException ? error : UnknownException(error.toString());
   final String message;
   final String? details;
   final int? statusCode;
-
-  const AppException(this.message, {this.details, this.statusCode});
 
   @override
   String toString() => message;
@@ -54,14 +63,13 @@ class BadRequestException extends AppException {
 /// Note: [ValidationException] cannot be `const` because it dynamically evaluates
 /// `errors.first` from a runtime `List<String>`.
 class ValidationException extends AppException {
-  final List<String> errors;
-
   ValidationException(this.errors, [String? details])
     : super(
         errors.isNotEmpty ? errors.first : 'Validation failed.',
         details: details,
         statusCode: 422,
       );
+  final List<String> errors;
 }
 
 class TooManyRequestsException extends AppException {

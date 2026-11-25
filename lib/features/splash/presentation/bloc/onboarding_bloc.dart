@@ -1,6 +1,6 @@
 import 'package:flutter_bloc/flutter_bloc.dart';
-import 'onboarding_event.dart';
-import 'onboarding_state.dart';
+import 'package:cheering/features/splash/presentation/bloc/onboarding_event.dart';
+import 'package:cheering/features/splash/presentation/bloc/onboarding_state.dart';
 
 class OnboardingBloc extends Bloc<OnboardingEvent, OnboardingState> {
   OnboardingBloc() : super(const OnboardingState()) {

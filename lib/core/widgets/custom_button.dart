@@ -1,8 +1,8 @@
+import 'package:cheering/core/theme/app_text_theme.dart';
 import 'package:cheering/core/theme/app_theme_colors.dart';
 import 'package:cheering/core/utils/assets/fonts.gen.dart';
 import 'package:flutter/material.dart';
 import 'package:flutter_screenutil/flutter_screenutil.dart';
-import 'custom_text.dart';
 
 /// Ultra-smooth, theme-reactive, production-grade CustomButton.
 /// - Native fluid ripple & touch feedback (Material + InkWell).
@@ -154,7 +154,6 @@ class CustomButton extends StatelessWidget {
                           key: const ValueKey('button_content'),
                           mainAxisSize: MainAxisSize.min,
                           mainAxisAlignment: MainAxisAlignment.center,
-                          crossAxisAlignment: CrossAxisAlignment.center,
                           children: [
                             // Prefix Icon
                             if (prefixIcon != null) ...[
@@ -167,14 +166,19 @@ class CustomButton extends StatelessWidget {
                               title!,
                             ] else if (_effectiveText != null) ...[
                               Flexible(
-                                child: CustomText(
-                                  text: _effectiveText!,
-                                  color: effectiveFg,
-                                  fontName: fontName ?? FontFamily.sFPro,
-                                  fontWeight: fontWeight,
-                                  fontSize: fontSize ?? 16.r,
+                                child: Text(
+                                  _effectiveText!,
+                                  style: context.textTheme.titleSmall
+                                      .withColor(effectiveFg)
+                                      ?.copyWith(
+                                        fontSize: fontSize ?? 16.r,
+                                        fontWeight: fontWeight,
+                                        fontFamily:
+                                            fontName ?? FontFamily.sFPro,
+                                      ),
                                   textAlign: TextAlign.center,
                                   maxLines: 1,
+                                  overflow: TextOverflow.ellipsis,
                                 ),
                               ),
                             ],

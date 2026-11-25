@@ -1,46 +1,44 @@
 import 'package:flutter/material.dart';
-import '../utils/assets/fonts.gen.dart';
-import 'app_theme_colors.dart';
 
-/// Minimalist, high-performance AppTheme.
-/// All text and input styling is encapsulated within Custom widgets.
-class AppTheme {
-  AppTheme._();
+import 'package:cheering/core/utils/assets/fonts.gen.dart';
+import 'package:cheering/core/theme/app_text_theme.dart';
+import 'package:cheering/core/theme/app_theme_colors.dart';
 
-  static ThemeData light() {
-    final colors = AppThemeColors.lightTheme;
+/// Builds the app's [ThemeData].
+///
+/// Colors live in [AppThemeColors] (a [ThemeExtension]) and typography in
+/// [AppTextTheme]. Widgets read them with `context.colors` and
+/// `context.textTheme`.
+abstract final class AppTheme {
+  static ThemeData light() =>
+      _build(AppThemeColors.lightTheme, Brightness.light);
+
+  static ThemeData dark() => _build(AppThemeColors.darkTheme, Brightness.dark);
+
+  static ThemeData _build(AppThemeColors colors, Brightness brightness) {
+    final scheme = brightness == Brightness.light
+        ? ColorScheme.light(
+            primary: colors.primary,
+            surface: colors.background,
+            onSurface: colors.textPrimary,
+            error: colors.error,
+            outline: colors.outline,
+          )
+        : ColorScheme.dark(
+            primary: colors.primary,
+            surface: colors.background,
+            onSurface: colors.textPrimary,
+            error: colors.error,
+            outline: colors.outline,
+          );
 
     return ThemeData(
       useMaterial3: true,
-      brightness: Brightness.light,
+      brightness: brightness,
       fontFamily: FontFamily.sFPro,
       scaffoldBackgroundColor: colors.background,
-      colorScheme: ColorScheme.light(
-        primary: colors.primary,
-        surface: colors.background,
-        onSurface: colors.textPrimary,
-        error: colors.error,
-        outline: colors.outline,
-      ),
-      extensions: [colors],
-    );
-  }
-
-  static ThemeData dark() {
-    final colors = AppThemeColors.darkTheme;
-
-    return ThemeData(
-      useMaterial3: true,
-      brightness: Brightness.dark,
-      fontFamily: FontFamily.sFPro,
-      scaffoldBackgroundColor: colors.background,
-      colorScheme: ColorScheme.dark(
-        primary: colors.primary,
-        surface: colors.background,
-        onSurface: colors.textPrimary,
-        error: colors.error,
-        outline: colors.outline,
-      ),
+      colorScheme: scheme,
+      textTheme: AppTextTheme.build(colors),
       extensions: [colors],
     );
   }

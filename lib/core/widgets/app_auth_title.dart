@@ -1,3 +1,4 @@
+import 'package:cheering/core/theme/app_text_theme.dart';
 import 'package:flutter/material.dart';
 import 'package:cheering/core/widgets/widgets.dart';
 import 'package:flutter_screenutil/flutter_screenutil.dart';
@@ -14,25 +15,28 @@ class AppAuthTitle extends StatelessWidget {
       padding: EdgeInsets.symmetric(horizontal: 32.w),
       child: Column(
         mainAxisSize: MainAxisSize.min,
-        crossAxisAlignment: CrossAxisAlignment.center,
         children: [
           //SizedBox(height: 20.w),
-          CustomText(
-            text: title,
-            fontSize: 24.r,
-            fontWeight: FontWeight.w600,
+          Text(
+            title,
+            style: context.textTheme.headlineSmall.semiBold.withColor(
+              context.colors.textPrimary,
+            ),
             textAlign: TextAlign.center,
-            color: context.colors.textPrimary,
             maxLines: 1,
+            overflow: TextOverflow.ellipsis,
           ),
-          CustomText(
-            text: subtitle,
-            fontSize: 14.r,
-            fontWeight: FontWeight.w400,
-            textAlign: TextAlign.center,
-            maxLines: 2,
-            color: context.colors.textSecondary,
-            top: 8.w,
+          Padding(
+            padding: EdgeInsets.only(top: 8.w),
+            child: Text(
+              subtitle,
+              style: context.textTheme.bodyMedium.withColor(
+                context.colors.textSecondary,
+              ),
+              textAlign: TextAlign.center,
+              maxLines: 2,
+              overflow: TextOverflow.ellipsis,
+            ),
           ),
         ],
       ),

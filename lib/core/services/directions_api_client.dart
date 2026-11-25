@@ -4,7 +4,7 @@ import 'package:dio/dio.dart';
 import 'package:flutter/foundation.dart';
 import 'package:google_maps_flutter/google_maps_flutter.dart';
 
-import '../config/app_config.dart';
+import 'package:cheering/core/config/app_config.dart';
 
 /// Google Directions API client over HTTP to fetch road routes.
 class DirectionsApiClient {

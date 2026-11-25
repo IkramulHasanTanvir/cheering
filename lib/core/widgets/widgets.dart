@@ -7,7 +7,6 @@ export 'custom_dialog.dart';
 export 'empty_state.dart';
 export 'custom_network_image.dart';
 export 'custom_pin_code_text_field.dart';
-export 'custom_text.dart';
 export 'custom_text_field.dart';
 export 'custom_sliver_app_bar.dart';
 export 'sliver_scaffold.dart';

@@ -1,79 +1,65 @@
-import 'package:equatable/equatable.dart';
+import 'package:cheering/features/address/domain/entities/address.dart';
 
-import '../../domain/entities/address_entity.dart';
-import '../../domain/entities/address_params.dart';
-
-abstract class AddressEvent extends Equatable {
+sealed class AddressEvent {
   const AddressEvent();
-
-  @override
-  List<Object?> get props => [];
 }
 
-class LoadAddressesRequested extends AddressEvent {
-  const LoadAddressesRequested();
+/// The saved addresses should be (re)loaded.
+final class AddressesRequested extends AddressEvent {
+  const AddressesRequested();
 }
 
-/// A refresh is a reload, so it shares `LoadAddressesRequested`'s handler and
-/// its restartable transformer instead of racing against it.
-class RefreshAddressesRequested extends LoadAddressesRequested {
-  const RefreshAddressesRequested();
+/// Find the device's location for the "current location" row.
+final class CurrentLocationRequested extends AddressEvent {
+  const CurrentLocationRequested();
 }
 
-class DeleteAddressRequested extends AddressEvent {
-  const DeleteAddressRequested(this.id);
+/// The user picked a spot on the map to use as their current location.
+final class CurrentLocationPicked extends AddressEvent {
+  const CurrentLocationPicked(this.address);
+
+  final Address address;
+}
+
+/// The user chose which address to deliver to.
+final class ActiveAddressSelected extends AddressEvent {
+  const ActiveAddressSelected(this.id);
 
   final String id;
-
-  @override
-  List<Object?> get props => [id];
 }
 
-class SetDefaultAddressRequested extends AddressEvent {
-  const SetDefaultAddressRequested(this.id);
-
-  final String id;
-
-  @override
-  List<Object?> get props => [id];
+/// The UI consumed the last save/delete result.
+final class AddressMutationReset extends AddressEvent {
+  const AddressMutationReset();
 }
 
-class SaveAddressRequested extends AddressEvent {
-  const SaveAddressRequested({required this.params, this.addressId});
+/// The session ended; forget the previous user's addresses.
+final class AddressesCleared extends AddressEvent {
+  const AddressesCleared();
+}
 
-  final AddressParams params;
+/// A change on the server. Changes run one after another, in order.
+sealed class AddressMutation extends AddressEvent {
+  const AddressMutation();
+}
+
+final class AddressSaved extends AddressMutation {
+  const AddressSaved({required this.draft, this.addressId});
+
+  final AddressDraft draft;
+
+  /// `null` creates a new address.
   final String? addressId;
-
-  @override
-  List<Object?> get props => [params, addressId];
 }
 
-class ResetAddressMutationStatus extends AddressEvent {
-  const ResetAddressMutationStatus();
-}
-
-class InitializeAddressScreenData extends AddressEvent {
-  const InitializeAddressScreenData();
-}
-
-class UpdateLocalCurrentLocation extends AddressEvent {
-  const UpdateLocalCurrentLocation(this.address);
-
-  final AddressEntity address;
-
-  @override
-  List<Object?> get props => [address];
-}
-
-class UpdateActiveDefaultId extends AddressEvent {
-  const UpdateActiveDefaultId(this.id);
+final class AddressDeleted extends AddressMutation {
+  const AddressDeleted(this.id);
 
   final String id;
-
-  @override
-  List<Object?> get props => [id];
 }
 
-class ClearAddressesEvent extends AddressEvent {
-  const ClearAddressesEvent();
+final class DefaultAddressChanged extends AddressMutation {
+  const DefaultAddressChanged(this.id);
+
+  final String id;
 }

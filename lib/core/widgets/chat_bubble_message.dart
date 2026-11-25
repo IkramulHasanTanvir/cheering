@@ -4,13 +4,6 @@ import 'package:flutter_screenutil/flutter_screenutil.dart';
 import 'package:cheering/core/theme/app_theme_colors.dart';
 
 class ChatBubbleMessage extends StatelessWidget {
-  final String time;
-  final String? text;
-  final List<String>? images;
-  final bool isSeen;
-  final bool isMe;
-  final String status;
-
   const ChatBubbleMessage({
     super.key,
     required this.time,
@@ -20,10 +13,18 @@ class ChatBubbleMessage extends StatelessWidget {
     this.isSeen = false,
     this.status = 'offline',
   });
+  final String time;
+  final String? text;
+  final List<String>? images;
+  final bool isSeen;
+  final bool isMe;
+  final String status;
 
   @override
   Widget build(BuildContext context) {
-    final bubbleColor = isMe ? context.colors.primary : context.colors.background;
+    final bubbleColor = isMe
+        ? context.colors.primary
+        : context.colors.background;
     final textColor = isMe ? context.colors.white : context.colors.textPrimary;
     final timeColor = isMe
         ? context.colors.white.withValues(alpha: 0.7)
@@ -42,19 +43,21 @@ class ChatBubbleMessage extends StatelessWidget {
               topRight: Radius.circular(16.r),
               bottomLeft: Radius.circular(isMe ? 16.r : 0),
               bottomRight: Radius.circular(isMe ? 0 : 16.r),
-            )
+            ),
           ),
           child: Column(
-            crossAxisAlignment:
-                isMe ? CrossAxisAlignment.end : CrossAxisAlignment.start,
+            crossAxisAlignment: isMe
+                ? CrossAxisAlignment.end
+                : CrossAxisAlignment.start,
             mainAxisSize: MainAxisSize.min,
             children: [
               _buildMessageContent(textColor),
               SizedBox(height: 4.h),
               Row(
                 mainAxisSize: MainAxisSize.min,
-                mainAxisAlignment:
-                    isMe ? MainAxisAlignment.end : MainAxisAlignment.start,
+                mainAxisAlignment: isMe
+                    ? MainAxisAlignment.end
+                    : MainAxisAlignment.start,
                 children: [
                   Text(
                     time,
@@ -80,17 +83,9 @@ class ChatBubbleMessage extends StatelessWidget {
                         color: timeColor,
                       )
                     else if (isSeen)
-                      Icon(
-                        Icons.done_all,
-                        size: 12.r,
-                        color: timeColor,
-                      )
+                      Icon(Icons.done_all, size: 12.r, color: timeColor)
                     else
-                      Icon(
-                        Icons.check,
-                        size: 12.r,
-                        color: timeColor,
-                      ),
+                      Icon(Icons.check, size: 12.r, color: timeColor),
                   ],
                 ],
               ),

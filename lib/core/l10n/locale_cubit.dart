@@ -1,23 +1,22 @@
 import 'package:flutter/material.dart';
 import 'package:flutter_bloc/flutter_bloc.dart';
-import '../storage/locale_storage.dart';
 
-class LocaleCubit extends Cubit<Locale> {
-  LocaleCubit() : super(LocaleStorage.getLocale());
+import 'package:cheering/core/storage/app_preferences.dart';
 
-  void updateLocale(Locale locale) {
-    LocaleStorage.saveLocale(locale);
+/// The user's chosen app language, persisted in [AppPreferences].
+final class LocaleCubit extends Cubit<Locale> {
+  LocaleCubit(this._preferences) : super(_preferences.locale);
+
+  final AppPreferences _preferences;
+
+  Future<void> updateLocale(Locale locale) async {
     emit(locale);
+    await _preferences.setLocale(locale);
   }
 
-  String get currentLanguageName {
-    return state.languageCode == 'bn' ? 'Bangla' : 'English';
-  }
+  String get currentLanguageName =>
+      state.languageCode == 'bn' ? 'Bangla' : 'English';
 
-  void updateLocaleFromName(String languageName) {
-    final newLocale = languageName == 'Bangla'
-        ? const Locale('bn')
-        : const Locale('en');
-    updateLocale(newLocale);
-  }
+  Future<void> updateLocaleFromName(String languageName) =>
+      updateLocale(Locale(languageName == 'Bangla' ? 'bn' : 'en'));
 }

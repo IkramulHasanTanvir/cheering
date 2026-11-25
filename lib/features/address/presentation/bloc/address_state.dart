@@ -1,6 +1,8 @@
 import 'package:equatable/equatable.dart';
+import 'package:flutter/foundation.dart';
 
-import '../../domain/entities/address_entity.dart';
+import 'package:cheering/core/errors/app_exception.dart';
+import 'package:cheering/features/address/domain/entities/address.dart';
 
 enum AddressStatus { initial, loading, success, failure }
 
@@ -11,12 +13,13 @@ enum AddressMutationStatus { initial, loading, success, failure }
 /// The map picker and the add/edit form keep their own state in
 /// `MapPickerCubit` / `AddressFormCubit`, so nothing here churns while the user
 /// pans a map or types in a form field.
-class AddressState extends Equatable {
+@immutable
+final class AddressState extends Equatable {
   const AddressState({
     this.status = AddressStatus.initial,
     this.mutationStatus = AddressMutationStatus.initial,
     this.addresses = const [],
-    this.errorMessage,
+    this.failure,
     this.currentLocationAddress,
     this.isFetchingLocation = true,
     this.activeDefaultId,
@@ -24,10 +27,9 @@ class AddressState extends Equatable {
 
   final AddressStatus status;
   final AddressMutationStatus mutationStatus;
-  final List<AddressEntity> addresses;
-  final String? errorMessage;
-
-  final AddressEntity? currentLocationAddress;
+  final List<Address> addresses;
+  final AppException? failure;
+  final Address? currentLocationAddress;
   final bool isFetchingLocation;
   final String? activeDefaultId;
 
@@ -36,53 +38,36 @@ class AddressState extends Equatable {
   bool get isSaving => mutationStatus == AddressMutationStatus.loading;
 
   /// The current-location row followed by the saved addresses.
-  List<AddressEntity> get displayAddresses {
-    final list = <AddressEntity>[];
+  List<Address> get displayAddresses => [?currentLocationAddress, ...addresses];
 
-    final current = currentLocationAddress;
-    if (current != null) {
-      list.add(current);
-    }
-    list.addAll(addresses);
-
-    return list;
-  }
-
-  AddressEntity? get activeAddress {
-    for (final address in displayAddresses) {
-      if (address.id == activeDefaultId) return address;
-    }
-    return null;
-  }
+  Address? get activeAddress =>
+      displayAddresses.where((a) => a.id == activeDefaultId).firstOrNull;
 
   AddressState copyWith({
     AddressStatus? status,
     AddressMutationStatus? mutationStatus,
-    List<AddressEntity>? addresses,
-    String? errorMessage,
-    bool clearError = false,
-    AddressEntity? currentLocationAddress,
+    List<Address>? addresses,
+    AppException? failure,
+    Address? currentLocationAddress,
     bool? isFetchingLocation,
     String? activeDefaultId,
-  }) {
-    return AddressState(
-      status: status ?? this.status,
-      mutationStatus: mutationStatus ?? this.mutationStatus,
-      addresses: addresses ?? this.addresses,
-      errorMessage: clearError ? null : errorMessage ?? this.errorMessage,
-      currentLocationAddress:
-          currentLocationAddress ?? this.currentLocationAddress,
-      isFetchingLocation: isFetchingLocation ?? this.isFetchingLocation,
-      activeDefaultId: activeDefaultId ?? this.activeDefaultId,
-    );
-  }
+  }) => AddressState(
+    status: status ?? this.status,
+    mutationStatus: mutationStatus ?? this.mutationStatus,
+    addresses: addresses ?? this.addresses,
+    failure: failure ?? this.failure,
+    currentLocationAddress:
+        currentLocationAddress ?? this.currentLocationAddress,
+    isFetchingLocation: isFetchingLocation ?? this.isFetchingLocation,
+    activeDefaultId: activeDefaultId ?? this.activeDefaultId,
+  );
 
   @override
   List<Object?> get props => [
     status,
     mutationStatus,
     addresses,
-    errorMessage,
+    failure,
     currentLocationAddress,
     isFetchingLocation,
     activeDefaultId,

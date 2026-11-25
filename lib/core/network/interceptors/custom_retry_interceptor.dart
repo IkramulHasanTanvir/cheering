@@ -1,15 +1,14 @@
 import 'package:dio/dio.dart';
 
 class CustomRetryInterceptor extends Interceptor {
-  final Dio dio;
-  final int retries;
-  final List<Duration> retryDelays;
-
   CustomRetryInterceptor({
     required this.dio,
     this.retries = 2,
     this.retryDelays = const [Duration(seconds: 1), Duration(seconds: 2)],
   });
+  final Dio dio;
+  final int retries;
+  final List<Duration> retryDelays;
 
   @override
   Future<void> onError(

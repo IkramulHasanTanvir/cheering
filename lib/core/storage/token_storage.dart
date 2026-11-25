@@ -1,45 +1,55 @@
 import 'package:flutter/foundation.dart';
 import 'package:flutter_secure_storage/flutter_secure_storage.dart';
 
-class TokenStorage {
-  static const _storage = FlutterSecureStorage();
+/// Access and refresh tokens, kept in the platform keystore and mirrored in
+/// memory so the network layer can read them synchronously.
+final class TokenStorage {
+  TokenStorage._(this._storage, this._accessToken, this._refreshToken);
 
-  static const _keyAccess = 'access_token';
-  static const _keyRefresh = 'refresh_token';
+  static const _accessKey = 'access_token';
+  static const _refreshKey = 'refresh_token';
 
-  static String? _cachedAccessToken;
-  static String? _cachedRefreshToken;
+  final FlutterSecureStorage _storage;
+  String? _accessToken;
+  String? _refreshToken;
 
-  static Future<void> init() async {
-    // On Android the Keystore-backed read can throw (e.g. BAD_DECRYPT after a
-    // restore or an OEM keystore reset). Never let that take down main().
+  /// Loads stored tokens. A keystore that cannot be read (e.g. Android
+  /// BAD_DECRYPT after a restore) is treated as "signed out" instead of
+  /// crashing start-up.
+  static Future<TokenStorage> open([
+    FlutterSecureStorage storage = const FlutterSecureStorage(),
+  ]) async {
     try {
-      _cachedAccessToken = await _storage.read(key: _keyAccess);
-      _cachedRefreshToken = await _storage.read(key: _keyRefresh);
+      return TokenStorage._(
+        storage,
+        await storage.read(key: _accessKey),
+        await storage.read(key: _refreshKey),
+      );
     } catch (e) {
-      debugPrint('[TokenStorage] read failed, treating session as empty: $e');
-      _cachedAccessToken = null;
-      _cachedRefreshToken = null;
+      debugPrint('[TokenStorage] read failed, starting signed out: $e');
+      return TokenStorage._(storage, null, null);
     }
   }
 
-  static Future<void> saveTokens({
+  String? get accessToken => _accessToken;
+  String? get refreshToken => _refreshToken;
+
+  bool get hasSession => _refreshToken?.isNotEmpty ?? false;
+
+  Future<void> save({
     required String accessToken,
     required String refreshToken,
   }) async {
-    _cachedAccessToken = accessToken;
-    _cachedRefreshToken = refreshToken;
-    await _storage.write(key: _keyAccess, value: accessToken);
-    await _storage.write(key: _keyRefresh, value: refreshToken);
+    _accessToken = accessToken;
+    _refreshToken = refreshToken;
+    await _storage.write(key: _accessKey, value: accessToken);
+    await _storage.write(key: _refreshKey, value: refreshToken);
   }
 
-  static String? get accessToken => _cachedAccessToken;
-  static String? get refreshToken => _cachedRefreshToken;
-
-  static Future<void> clearTokens() async {
-    _cachedAccessToken = null;
-    _cachedRefreshToken = null;
-    await _storage.delete(key: _keyAccess);
-    await _storage.delete(key: _keyRefresh);
+  Future<void> clear() async {
+    _accessToken = null;
+    _refreshToken = null;
+    await _storage.delete(key: _accessKey);
+    await _storage.delete(key: _refreshKey);
   }
 }

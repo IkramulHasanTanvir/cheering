@@ -2,219 +2,153 @@ import 'package:bloc_concurrency/bloc_concurrency.dart';
 import 'package:flutter/foundation.dart';
 import 'package:flutter_bloc/flutter_bloc.dart';
 
-import '../../../../core/services/active_location_service.dart';
-import '../../../../core/services/current_location_service.dart';
-import '../../../../core/services/map_location_service.dart';
-import '../../domain/entities/address_entity.dart';
-import '../../domain/entities/map_location_entities.dart';
-import '../../domain/usecases/create_address_usecase.dart';
-import '../../domain/usecases/delete_address_usecase.dart';
-import '../../domain/usecases/get_addresses_usecase.dart';
-import '../../domain/usecases/set_default_address_usecase.dart';
-import '../../domain/usecases/update_address_usecase.dart';
-import 'address_event.dart';
-import 'address_state.dart';
+import 'package:cheering/core/errors/app_exception.dart';
+import 'package:cheering/core/maps/map_location.dart';
+import 'package:cheering/core/services/current_location_service.dart';
+import 'package:cheering/core/services/map_location_service.dart';
+import 'package:cheering/features/address/domain/entities/active_address.dart';
+import 'package:cheering/features/address/domain/entities/address.dart';
+import 'package:cheering/features/address/domain/repositories/address_repository.dart';
+import 'package:cheering/features/address/presentation/bloc/address_event.dart';
+import 'package:cheering/features/address/presentation/bloc/address_state.dart';
 
-class AddressBloc extends Bloc<AddressEvent, AddressState> {
+/// Saved addresses, the current-location row, and which one is active.
+///
+/// App-wide. Keeps [ActiveAddress] in sync so other features know where to
+/// deliver.
+final class AddressBloc extends Bloc<AddressEvent, AddressState> {
   AddressBloc({
-    required this._getAddressesUseCase,
-    required this._createAddressUseCase,
-    required this._updateAddressUseCase,
-    required this._deleteAddressUseCase,
-    required this._setDefaultAddressUseCase,
-    required this._activeLocationService,
-    required this._currentLocationService,
-    required this._mapLocationService,
+    required this._repository,
+    required this._activeAddress,
+    required this._currentLocation,
+    required this._mapLocation,
   }) : super(const AddressState()) {
-    // RefreshAddressesRequested extends LoadAddressesRequested, so both share
-    // one restartable stream and a refresh cancels a load still in flight.
-    on<LoadAddressesRequested>(_onLoadAddresses, transformer: restartable());
-    on<DeleteAddressRequested>(_onDeleteAddress);
-    on<SetDefaultAddressRequested>(_onSetDefaultAddress);
-    on<SaveAddressRequested>(_onSaveAddress);
-    on<ResetAddressMutationStatus>(_onResetMutationStatus);
-    on<InitializeAddressScreenData>(_onInitializeAddressScreenData);
-    on<UpdateLocalCurrentLocation>(_onUpdateLocalCurrentLocation);
-    on<UpdateActiveDefaultId>(_onUpdateActiveDefaultId);
-    on<ClearAddressesEvent>(_onClearAddresses);
+    on<AddressesRequested>(_onRequested, transformer: restartable());
+    on<AddressMutation>(_onMutation, transformer: sequential());
+    on<CurrentLocationRequested>(_onCurrentLocationRequested);
+    on<CurrentLocationPicked>(
+      (event, emit) => emit(
+        state.copyWith(
+          activeDefaultId: Address.currentLocationId,
+          currentLocationAddress: event.address,
+        ),
+      ),
+    );
+    on<ActiveAddressSelected>(
+      (event, emit) => emit(state.copyWith(activeDefaultId: event.id)),
+    );
+    on<AddressMutationReset>(
+      (event, emit) =>
+          emit(state.copyWith(mutationStatus: AddressMutationStatus.initial)),
+    );
+    on<AddressesCleared>(_onCleared);
   }
 
   /// A cached GPS fix this recent is good enough for the current-location row;
   /// a cold fix can take several seconds.
   static const Duration _locationCacheAge = Duration(minutes: 5);
 
-  final GetAddressesUseCase _getAddressesUseCase;
-  final CreateAddressUseCase _createAddressUseCase;
-  final UpdateAddressUseCase _updateAddressUseCase;
-  final DeleteAddressUseCase _deleteAddressUseCase;
-  final SetDefaultAddressUseCase _setDefaultAddressUseCase;
-  final ActiveLocationService _activeLocationService;
-  final CurrentLocationService _currentLocationService;
-  final MapLocationService _mapLocationService;
+  final AddressRepository _repository;
+  final ActiveAddress _activeAddress;
+  final CurrentLocationService _currentLocation;
+  final MapLocationService _mapLocation;
 
-  Future<void> _onLoadAddresses(
-    LoadAddressesRequested event,
+  Future<void> _onRequested(
+    AddressesRequested event,
     Emitter<AddressState> emit,
   ) async {
     if (state.addresses.isEmpty) {
-      emit(state.copyWith(status: AddressStatus.loading, clearError: true));
+      emit(state.copyWith(status: AddressStatus.loading));
     }
 
-    try {
-      await emit.forEach<List<AddressEntity>>(
-        _getAddressesUseCase(),
-        onData: (addresses) {
-          final defaultId =
-              addresses.where((a) => a.isDefault).firstOrNull?.id;
-
-          return state.copyWith(
-            status: AddressStatus.success,
-            addresses: addresses,
-            activeDefaultId:
-                defaultId ??
-                state.activeDefaultId ??
-                AddressEntity.currentLocationId,
-            clearError: true,
-          );
-        },
-        // Keep showing what we already have rather than replacing it with an
-        // error the user can't act on.
-        onError: (error, stackTrace) => state.addresses.isNotEmpty
-            ? state
-            : state.copyWith(
-                status: AddressStatus.failure,
-                errorMessage: error.toString(),
-              ),
-      );
-    } catch (e) {
-      // Reached only if opening the stream itself throws; errors on the stream
-      // go through onError above.
-      if (state.addresses.isEmpty) {
-        emit(
-          state.copyWith(
-            status: AddressStatus.failure,
-            errorMessage: e.toString(),
-          ),
-        );
-      }
-    }
+    await emit.forEach<List<Address>>(
+      _repository.watchAddresses(),
+      onData: (addresses) => state.copyWith(
+        status: AddressStatus.success,
+        addresses: addresses,
+        activeDefaultId:
+            addresses.where((a) => a.isDefault).firstOrNull?.id ??
+            state.activeDefaultId ??
+            Address.currentLocationId,
+      ),
+      // Keep showing what we already have rather than replacing it with an
+      // error the user can't act on.
+      onError: (error, _) => state.addresses.isNotEmpty
+          ? state
+          : state.copyWith(
+              status: AddressStatus.failure,
+              failure: AppException.from(error),
+            ),
+    );
   }
 
-  Future<void> _onDeleteAddress(
-    DeleteAddressRequested event,
-    Emitter<AddressState> emit,
-  ) {
-    return _runMutation(emit, () => _deleteAddressUseCase(event.id));
-  }
-
-  Future<void> _onSetDefaultAddress(
-    SetDefaultAddressRequested event,
-    Emitter<AddressState> emit,
-  ) {
-    emit(state.copyWith(activeDefaultId: event.id));
-    return _runMutation(emit, () => _setDefaultAddressUseCase(event.id));
-  }
-
-  Future<void> _onSaveAddress(
-    SaveAddressRequested event,
+  Future<void> _onMutation(
+    AddressMutation event,
     Emitter<AddressState> emit,
   ) async {
-    emit(
-      state.copyWith(
-        mutationStatus: AddressMutationStatus.loading,
-        clearError: true,
-      ),
-    );
+    if (event case DefaultAddressChanged(:final id)) {
+      // Switch the selection right away; the server confirms below.
+      emit(state.copyWith(activeDefaultId: id));
+    }
+    emit(state.copyWith(mutationStatus: AddressMutationStatus.loading));
+
     try {
-      final id = event.addressId;
-      if (id != null) {
-        await _updateAddressUseCase(id, event.params);
-      } else {
-        final newAddress = await _createAddressUseCase(event.params);
-        add(UpdateActiveDefaultId(newAddress.id));
+      switch (event) {
+        case AddressSaved(:final draft, addressId: final id?):
+          await _repository.update(id, draft);
+        case AddressSaved(:final draft):
+          final created = await _repository.create(draft);
+          emit(state.copyWith(activeDefaultId: created.id));
+        case AddressDeleted(:final id):
+          await _repository.delete(id);
+        case DefaultAddressChanged(:final id):
+          await _repository.setDefault(id);
       }
-      add(const RefreshAddressesRequested());
       emit(state.copyWith(mutationStatus: AddressMutationStatus.success));
-    } catch (e) {
+      add(const AddressesRequested());
+    } catch (error) {
       emit(
         state.copyWith(
           mutationStatus: AddressMutationStatus.failure,
-          errorMessage: e.toString(),
+          failure: AppException.from(error),
         ),
       );
     }
   }
 
-  Future<void> _runMutation(
-    Emitter<AddressState> emit,
-    Future<void> Function() action,
-  ) async {
-    emit(
-      state.copyWith(
-        mutationStatus: AddressMutationStatus.loading,
-        clearError: true,
-      ),
-    );
-    try {
-      await action();
-      add(const RefreshAddressesRequested());
-      emit(state.copyWith(mutationStatus: AddressMutationStatus.success));
-    } catch (e) {
-      emit(
-        state.copyWith(
-          mutationStatus: AddressMutationStatus.failure,
-          errorMessage: e.toString(),
-        ),
-      );
-    }
-  }
-
-  void _onResetMutationStatus(
-    ResetAddressMutationStatus event,
-    Emitter<AddressState> emit,
-  ) {
-    emit(
-      state.copyWith(
-        mutationStatus: AddressMutationStatus.initial,
-        clearError: true,
-      ),
-    );
-  }
-
-  Future<void> _onInitializeAddressScreenData(
-    InitializeAddressScreenData event,
+  Future<void> _onCurrentLocationRequested(
+    CurrentLocationRequested event,
     Emitter<AddressState> emit,
   ) async {
     final activeId =
-        _activeLocationService.activeAddress?.id ??
+        _activeAddress.address?.id ??
         state.addresses.where((a) => a.isDefault).firstOrNull?.id ??
-        AddressEntity.currentLocationId;
+        Address.currentLocationId;
     emit(state.copyWith(activeDefaultId: activeId, isFetchingLocation: true));
 
     // Resolve first, then read `state`. Dart evaluates the receiver before the
     // arguments, so inlining the await would copy a snapshot taken before the
     // GPS wait and wipe any addresses that loaded during it.
-    final currentLocation = await _resolveCurrentLocation(activeId);
-
+    final current = await _resolveCurrentLocation(
+      isDefault: activeId == Address.currentLocationId,
+    );
     emit(
       state.copyWith(
-        currentLocationAddress: currentLocation,
+        currentLocationAddress: current,
         isFetchingLocation: false,
       ),
     );
   }
 
-  Future<AddressEntity> _resolveCurrentLocation(String activeId) async {
-    final isDefault = activeId == AddressEntity.currentLocationId;
-
+  Future<Address> _resolveCurrentLocation({required bool isDefault}) async {
     try {
-      final result = await _currentLocationService.fetchCurrentLocation(
+      final result = await _currentLocation.fetchCurrentLocation(
         maxCacheAge: _locationCacheAge,
       );
       final latLng = result.latLng;
       if (latLng == null) return _unresolvedCurrentLocation(isDefault);
 
-      final outcome = await _mapLocationService.reverseGeocode(
+      final outcome = await _mapLocation.reverseGeocode(
         latLng,
         ignoreDistanceCheck: true,
       );
@@ -227,9 +161,8 @@ class AddressBloc extends Bloc<AddressEvent, AddressState> {
 
       // The coordinates are real even when the address lookup fails, so keep
       // them — the row stays usable instead of dropping to the placeholder.
-      return AddressEntity(
-        id: AddressEntity.currentLocationId,
-        type: AddressType.other,
+      return Address(
+        id: Address.currentLocationId,
         label: snapshot?.area ?? 'Current Location',
         streetAddress: snapshot?.address ?? MapLocationDefaults.unknownLabel,
         latitude: latLng.latitude,
@@ -242,50 +175,24 @@ class AddressBloc extends Bloc<AddressEvent, AddressState> {
     }
   }
 
-  AddressEntity _unresolvedCurrentLocation(bool isDefault) {
-    return AddressEntity(
-      id: AddressEntity.currentLocationId,
-      type: AddressType.other,
-      label: 'Current Location',
-      streetAddress: 'Tap to pick location',
-      latitude: 0.0,
-      longitude: 0.0,
-      isDefault: isDefault,
-    );
-  }
+  static Address _unresolvedCurrentLocation(bool isDefault) => Address(
+    id: Address.currentLocationId,
+    label: 'Current Location',
+    streetAddress: 'Tap to pick location',
+    latitude: 0,
+    longitude: 0,
+    isDefault: isDefault,
+  );
 
-  void _onUpdateLocalCurrentLocation(
-    UpdateLocalCurrentLocation event,
-    Emitter<AddressState> emit,
-  ) {
-    emit(
-      state.copyWith(
-        activeDefaultId: AddressEntity.currentLocationId,
-        currentLocationAddress: event.address,
-      ),
-    );
-  }
-
-  void _onUpdateActiveDefaultId(
-    UpdateActiveDefaultId event,
-    Emitter<AddressState> emit,
-  ) {
-    emit(state.copyWith(activeDefaultId: event.id));
-  }
-
-  Future<void> _onClearAddresses(
-    ClearAddressesEvent event,
-    Emitter<AddressState> emit,
-  ) async {
+  void _onCleared(AddressesCleared event, Emitter<AddressState> emit) {
+    _activeAddress.clear();
     emit(const AddressState());
-    await _getAddressesUseCase.clearCache();
-    add(const InitializeAddressScreenData());
+    add(const CurrentLocationRequested());
   }
 
   @override
   void onChange(Change<AddressState> change) {
     super.onChange(change);
-
     final previous = change.currentState;
     final next = change.nextState;
     final selectionChanged =
@@ -294,13 +201,12 @@ class AddressBloc extends Bloc<AddressEvent, AddressState> {
         previous.addresses != next.addresses;
     if (!selectionChanged) return;
 
-    final active = next.activeAddress;
-    if (active != null) _activeLocationService.setActiveAddress(active);
+    if (next.activeAddress case final active?) _activeAddress.set(active);
   }
 
   @override
   Future<void> close() {
-    _mapLocationService.dispose();
+    _mapLocation.dispose();
     return super.close();
   }
 }
