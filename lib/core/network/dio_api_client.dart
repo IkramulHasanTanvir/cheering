@@ -423,10 +423,26 @@ class DioApiClient implements IApiClient {
         error.message,
       ),
       429 => TooManyRequestsException(error.message),
-      500 => ServerException('Internal server error (500)', 500, error.message),
-      _ => ServerException(message, statusCode, error.message),
+      500 => ServerException(
+        'Internal server error (500)',
+        500,
+        error.message,
+        _parseErrorCode(resData),
+      ),
+      _ => ServerException(
+        message,
+        statusCode,
+        error.message,
+        _parseErrorCode(resData),
+      ),
     };
   }
+
+  /// `error.code` of the `{"error": {"code": …}}` envelope, if any.
+  String? _parseErrorCode(dynamic data) => switch (data) {
+    {'error': {'code': final String code}} => code,
+    _ => null,
+  };
 
   String _parseErrorMessage(dynamic data) {
     if (data is! Map<String, dynamic>) {

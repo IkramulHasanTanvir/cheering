@@ -18,8 +18,7 @@ class DeliveryTitleWidget extends StatelessWidget {
   Widget build(BuildContext context) {
     return Row(
       children: [
-        _buildCircularIconButton(
-          context: context,
+        _CircleIconButton(
           icon: Assets.icons.foodLocation.svg(),
           backgroundColor: context.colors.white.withValues(alpha: 0.15),
           onTap: () {
@@ -41,7 +40,7 @@ class DeliveryTitleWidget extends StatelessWidget {
               BlocSelector<AddressBloc, AddressState, String>(
                 selector: (state) =>
                     state.activeAddress?.formattedAddress ??
-                    'Getting location...',
+                    context.l10n.gettingLocation,
                 builder: (context, addressText) {
                   return Padding(
                     padding: EdgeInsets.only(top: 2.w),
@@ -59,8 +58,7 @@ class DeliveryTitleWidget extends StatelessWidget {
             ],
           ),
         ),
-        _buildCircularIconButton(
-          context: context,
+        _CircleIconButton(
           icon: Assets.icons.foodLove.svg(),
           backgroundColor: context.colors.white.withValues(alpha: 0.15),
           onTap: () {
@@ -68,8 +66,7 @@ class DeliveryTitleWidget extends StatelessWidget {
           },
         ),
         SizedBox(width: 12.w),
-        _buildCircularIconButton(
-          context: context,
+        _CircleIconButton(
           icon: Assets.icons.cart.svg(),
           backgroundColor: context.colors.white,
           onTap: () {
@@ -79,13 +76,21 @@ class DeliveryTitleWidget extends StatelessWidget {
       ],
     );
   }
+}
 
-  Widget _buildCircularIconButton({
-    required BuildContext context,
-    required Widget icon,
-    required Color backgroundColor,
-    required VoidCallback onTap,
-  }) {
+class _CircleIconButton extends StatelessWidget {
+  const _CircleIconButton({
+    required this.icon,
+    required this.backgroundColor,
+    required this.onTap,
+  });
+
+  final Widget icon;
+  final Color backgroundColor;
+  final VoidCallback onTap;
+
+  @override
+  Widget build(BuildContext context) {
     return CustomContainer(
       onTap: onTap,
       shape: BoxShape.circle,

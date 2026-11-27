@@ -1,4 +1,4 @@
-import 'package:cheering/core/utils/assets/fonts.gen.dart';
+import 'package:cheering/core/theme/app_text_theme.dart';
 import 'package:flutter/material.dart';
 import 'package:flutter_screenutil/flutter_screenutil.dart';
 import 'package:cheering/core/theme/app_theme_colors.dart';
@@ -51,7 +51,12 @@ class ChatBubbleMessage extends StatelessWidget {
                 : CrossAxisAlignment.start,
             mainAxisSize: MainAxisSize.min,
             children: [
-              _buildMessageContent(textColor),
+              _MessageContent(
+                text: text,
+                images: images,
+                isMe: isMe,
+                color: textColor,
+              ),
               SizedBox(height: 4.h),
               Row(
                 mainAxisSize: MainAxisSize.min,
@@ -61,12 +66,7 @@ class ChatBubbleMessage extends StatelessWidget {
                 children: [
                   Text(
                     time,
-                    style: TextStyle(
-                      fontSize: 14.w,
-                      fontWeight: FontWeight.w400,
-                      fontFamily: FontFamily.sFPro,
-                      color: timeColor,
-                    ),
+                    style: context.textTheme.bodyMedium.withColor(timeColor),
                   ),
                   if (isMe) ...[
                     SizedBox(width: 4.w),
@@ -95,25 +95,38 @@ class ChatBubbleMessage extends StatelessWidget {
       ),
     );
   }
+}
 
-  Widget _buildMessageContent(Color textColor) {
-    if (text?.isNotEmpty == true) {
+/// The text, or a row of images, inside a bubble.
+class _MessageContent extends StatelessWidget {
+  const _MessageContent({
+    required this.text,
+    required this.images,
+    required this.isMe,
+    required this.color,
+  });
+
+  final String? text;
+  final List<String>? images;
+  final bool isMe;
+  final Color color;
+
+  @override
+  Widget build(BuildContext context) {
+    final text = this.text;
+    final images = this.images;
+    if (text != null && text.isNotEmpty) {
       return Text(
-        text!,
+        text,
         textAlign: isMe ? TextAlign.right : TextAlign.left,
-        style: TextStyle(
-          fontSize: 16.w,
-          fontWeight: FontWeight.w400,
-          fontFamily: FontFamily.sFPro,
-          color: textColor,
-        ),
+        style: context.textTheme.bodyLarge.withColor(color),
       );
-    } else if (images != null && images!.isNotEmpty) {
+    } else if (images != null && images.isNotEmpty) {
       return SingleChildScrollView(
         scrollDirection: Axis.horizontal,
         child: Row(
           mainAxisSize: MainAxisSize.min,
-          children: images!.map((url) {
+          children: images.map((url) {
             return Padding(
               padding: EdgeInsets.only(right: 6.w),
               child: ClipRRect(

@@ -49,7 +49,7 @@ class TrackingRiderCard extends StatelessWidget {
               children: [
                 Text(
                   currentRider.name,
-                  style: context.textTheme.titleSmall?.copyWith(fontSize: 16.w),
+                  style: context.textTheme.titleMedium,
                   maxLines: 1,
                   overflow: TextOverflow.ellipsis,
                 ),
@@ -58,9 +58,8 @@ class TrackingRiderCard extends StatelessWidget {
                   maxLines: 1,
                   overflow: TextOverflow.ellipsis,
                   text: TextSpan(
-                    style: TextStyle(
-                      fontSize: 12.r,
-                      color: context.colors.textTertiary,
+                    style: context.textTheme.bodySmall.withColor(
+                      context.colors.textTertiary,
                     ),
                     children: [
                       WidgetSpan(

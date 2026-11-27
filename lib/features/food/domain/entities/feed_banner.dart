@@ -1,6 +1,8 @@
 import 'package:equatable/equatable.dart';
+import 'package:meta/meta.dart';
 
-class FeedBanner extends Equatable {
+@immutable
+final class FeedBanner extends Equatable {
   const FeedBanner({
     required this.id,
     required this.title,

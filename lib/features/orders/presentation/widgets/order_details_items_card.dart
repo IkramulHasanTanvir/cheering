@@ -85,7 +85,7 @@ class OrderDetailsItemsCard extends StatelessWidget {
             child: Padding(
               padding: EdgeInsets.only(top: 6.w),
               child: Text(
-                _orderMeta(),
+                _orderMeta(context.l10n),
                 style: context.textTheme.bodySmall.withColor(
                   context.colors.textSecondary,
                 ),
@@ -93,21 +93,46 @@ class OrderDetailsItemsCard extends StatelessWidget {
             ),
           ),
           SizedBox(height: 16.w),
-          ListView.separated(
-            shrinkWrap: true,
-            padding: EdgeInsets.zero,
-            physics: const NeverScrollableScrollPhysics(),
-            itemCount: order.items.length,
-            separatorBuilder: (_, _) => SizedBox(height: 16.w),
-            itemBuilder: (context, index) =>
-                _itemRowWidget(context, order.items[index]),
+          Column(
+            spacing: 16.w,
+            crossAxisAlignment: CrossAxisAlignment.stretch,
+            children: List.generate(
+              order.items.length,
+              (index) => _ItemRow(item: order.items[index]),
+            ),
           ),
         ],
       ),
     );
   }
 
-  Widget _itemRowWidget(BuildContext context, OrderItem item) {
+  String _orderMeta(AppLocalizations l10n) {
+    final id = order.orderNumber > 0 ? '#${order.orderNumber}' : '';
+    final date = _placedLabel(order.placedAt, l10n);
+    if (id.isEmpty) return date;
+    if (date.isEmpty) return l10n.orderNumberLabel(id);
+    return '${l10n.orderNumberLabel(id)} • $date';
+  }
+
+  String _placedLabel(DateTime? date, AppLocalizations l10n) {
+    if (date == null) return '';
+    final now = DateTime.now();
+    final isToday =
+        date.year == now.year && date.month == now.month && date.day == now.day;
+    final time = AppDateFormatter.formatTime(date);
+    return isToday
+        ? l10n.todayAt(time)
+        : '${AppDateFormatter.formatDayMonth(date)}, $time';
+  }
+}
+
+class _ItemRow extends StatelessWidget {
+  const _ItemRow({required this.item});
+
+  final OrderItem item;
+
+  @override
+  Widget build(BuildContext context) {
     final extras = [
       if (item.variantName != null && item.variantName!.isNotEmpty)
         item.variantName!,
@@ -158,24 +183,5 @@ class OrderDetailsItemsCard extends StatelessWidget {
         ),
       ],
     );
-  }
-
-  String _orderMeta() {
-    final id = order.orderNumber > 0 ? '#${order.orderNumber}' : '';
-    final date = _placedLabel(order.placedAt);
-    if (id.isEmpty) return date;
-    if (date.isEmpty) return 'Order $id';
-    return 'Order $id • $date';
-  }
-
-  String _placedLabel(DateTime? date) {
-    if (date == null) return '';
-    final now = DateTime.now();
-    final isToday =
-        date.year == now.year && date.month == now.month && date.day == now.day;
-    final time = AppDateFormatter.formatTime(date);
-    return isToday
-        ? 'Today, $time'
-        : '${AppDateFormatter.formatDayMonth(date)}, $time';
   }
 }

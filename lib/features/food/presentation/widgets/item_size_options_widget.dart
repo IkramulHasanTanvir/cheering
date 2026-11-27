@@ -41,7 +41,11 @@ class ItemSizeOptionsWidget extends StatelessWidget {
               (i) => Column(
                 mainAxisSize: MainAxisSize.min,
                 children: [
-                  _buildTile(context, i),
+                  _VariantTile(
+                    variant: variants[i],
+                    isSelected: selectedIndex == i,
+                    onTap: () => onChanged(i),
+                  ),
                   if (i < variants.length - 1)
                     Divider(height: 1, color: context.colors.borderSecondary),
                 ],
@@ -52,14 +56,24 @@ class ItemSizeOptionsWidget extends StatelessWidget {
       ],
     );
   }
+}
 
-  Widget _buildTile(BuildContext context, int index) {
-    final variant = variants[index];
-    final isSelected = selectedIndex == index;
+class _VariantTile extends StatelessWidget {
+  const _VariantTile({
+    required this.variant,
+    required this.isSelected,
+    required this.onTap,
+  });
 
+  final MenuVariant variant;
+  final bool isSelected;
+  final VoidCallback onTap;
+
+  @override
+  Widget build(BuildContext context) {
     return GestureDetector(
       behavior: HitTestBehavior.opaque,
-      onTap: () => onChanged(index),
+      onTap: onTap,
       child: Padding(
         padding: EdgeInsets.symmetric(horizontal: 14.w, vertical: 12.w),
         child: Row(

@@ -14,7 +14,7 @@ class OrderPlacedPage extends StatelessWidget {
 
   @override
   Widget build(BuildContext context) {
-    final restaurantName = args?.restaurantName ?? 'Restaurant';
+    final restaurantName = args?.restaurantName ?? context.l10n.restaurant;
     final minutes = args?.estimatedDeliveryMinutes ?? 0;
     final orderId = args?.orderId ?? '—';
     final eta = minutes > 0 ? '$minutes-${minutes + 5}' : '25-35';

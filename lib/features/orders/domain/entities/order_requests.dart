@@ -16,14 +16,6 @@ final class OrdersQuery extends Equatable {
   final int offset;
   final String? sort;
 
-  /// Request (and cache key) parameters.
-  Map<String, Object?> toMap() => {
-    'limit': limit,
-    'offset': offset,
-    if (statusFilter case final s? when s.isNotEmpty) 'status_filter': s,
-    if (sort case final s? when s.isNotEmpty) 'sort': s,
-  };
-
   @override
   List<Object?> get props => [statusFilter, limit, offset, sort];
 }

@@ -46,10 +46,10 @@ class ChatAppBar extends StatelessWidget {
               mainAxisAlignment: MainAxisAlignment.center,
               children: [
                 Text(
-                  rider?.name ?? 'Rider',
-                  style: context.textTheme.titleSmall
-                      .withColor(context.colors.textPrimary)
-                      ?.copyWith(fontSize: 16.sp),
+                  rider?.name ?? context.l10n.rider,
+                  style: context.textTheme.titleMedium.withColor(
+                    context.colors.textPrimary,
+                  ),
                   maxLines: 1,
                   overflow: TextOverflow.ellipsis,
                 ),
@@ -65,26 +65,30 @@ class ChatAppBar extends StatelessWidget {
                     SizedBox(width: 3.w),
                     Text(
                       rider?.ratingAvg?.toStringAsFixed(1) ?? '4.9',
-                      style: context.textTheme.labelLarge
-                          .withColor(context.colors.textSecondary)
-                          ?.copyWith(fontSize: 12.sp),
+                      style: context.textTheme.labelMedium.withColor(
+                        context.colors.textSecondary,
+                      ),
                     ),
                     Padding(
                       padding: EdgeInsets.symmetric(horizontal: 5.w),
                       child: Text(
                         '•',
-                        style: context.textTheme.bodyMedium
-                            .withColor(context.colors.textTertiary)
-                            ?.copyWith(fontSize: 12.sp),
+                        style: context.textTheme.bodySmall.withColor(
+                          context.colors.textTertiary,
+                        ),
                       ),
                     ),
                     Text(
                       rider != null && rider!.id.length >= 6
-                          ? 'ID ${rider!.id.substring(rider!.id.length - 6).toUpperCase()}'
-                          : 'RIDER',
-                      style: context.textTheme.bodyMedium
-                          .withColor(context.colors.textTertiary)
-                          ?.copyWith(fontSize: 12.sp),
+                          ? context.l10n.orderIdLabel(
+                              rider!.id
+                                  .substring(rider!.id.length - 6)
+                                  .toUpperCase(),
+                            )
+                          : context.l10n.rider.toUpperCase(),
+                      style: context.textTheme.bodySmall.withColor(
+                        context.colors.textTertiary,
+                      ),
                     ),
                   ],
                 ),

@@ -5,6 +5,11 @@ import 'package:flutter_screenutil/flutter_screenutil.dart';
 import 'package:cheering/core/theme/app_theme_colors.dart';
 import 'package:cheering/core/widgets/custom_sliver_app_bar.dart';
 
+/// Marks a widget in [SliverScaffold.bodyList] that builds a sliver (for
+/// example a `BlocBuilder` returning a `SliverList`), so it is not wrapped in
+/// a `SliverToBoxAdapter`.
+mixin BuildsSliver on Widget {}
+
 class SliverScaffold extends StatefulWidget {
   const SliverScaffold({
     super.key,
@@ -115,7 +120,9 @@ class _SliverScaffoldState extends State<SliverScaffold> {
   );
 
   static bool _isSliver(Widget w) =>
+      w is BuildsSliver ||
       w is SliverToBoxAdapter ||
+      w is SliverMainAxisGroup ||
       w is SliverList ||
       w is SliverGrid ||
       w is SliverPadding ||

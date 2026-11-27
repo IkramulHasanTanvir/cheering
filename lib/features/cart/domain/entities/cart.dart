@@ -1,7 +1,7 @@
 import 'package:equatable/equatable.dart';
 import 'package:meta/meta.dart';
 
-import 'package:cheering/features/food/food.dart';
+import 'package:cheering/features/food/food_domain.dart';
 
 /// The user's cart. A cart holds items from one restaurant at a time.
 @immutable

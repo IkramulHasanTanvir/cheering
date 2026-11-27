@@ -53,35 +53,30 @@ class ExploreRestaurantsPage extends StatelessWidget {
               const HRestaurantCardShimmer(count: 6),
             ],
             RestaurantListStatus.failure => [
-              EmptyState(message: state.failure?.message ?? 'Failed to load'),
+              EmptyState(
+                message:
+                    state.failure?.localized(context.l10n) ??
+                    context.l10n.errorGeneric,
+              ),
             ],
             RestaurantListStatus.success when state.restaurants.isEmpty => [
               EmptyState(message: context.l10n.noRestaurantsFound),
             ],
             RestaurantListStatus.success => [
-              Column(
-                crossAxisAlignment: CrossAxisAlignment.start,
-                children: [
-                  SizedBox(height: 26.w),
-                  ListView.separated(
-                    physics: const NeverScrollableScrollPhysics(),
-                    shrinkWrap: true,
-                    padding: EdgeInsets.zero,
-                    itemCount: state.restaurants.length,
-                    separatorBuilder: (context, index) => SizedBox(height: 4.w),
-                    itemBuilder: (context, index) {
-                      return CustomItemAnimator(
-                        index: index,
-                        animationType: CustomItemAnimationType.slide,
-                        child: HRestaurantCardWidget(
-                          restaurant: state.restaurants[index],
-                        ),
-                      );
-                    },
+              SizedBox(height: 26.w),
+              // A sliver: only the cards on screen are built.
+              SliverList.separated(
+                itemCount: state.restaurants.length,
+                separatorBuilder: (context, index) => SizedBox(height: 4.w),
+                itemBuilder: (context, index) => CustomItemAnimator(
+                  index: index,
+                  animationType: CustomItemAnimationType.slide,
+                  child: HRestaurantCardWidget(
+                    restaurant: state.restaurants[index],
                   ),
-                  SizedBox(height: 120.w),
-                ],
+                ),
               ),
+              SizedBox(height: 120.w),
             ],
           },
         );

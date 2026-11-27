@@ -1,13 +1,10 @@
-import 'package:cheering/core/l10n/l10n.dart';
 import 'package:cheering/core/theme/app_text_theme.dart';
 import 'package:cheering/core/common_widgets/common_details_actions.dart';
 import 'package:cheering/core/utils/assets/assets.gen.dart';
-import 'package:cheering/core/widgets/custom_text_field.dart';
+import 'package:cheering/core/widgets/widgets.dart';
 import 'package:flutter/material.dart';
 import 'package:flutter_screenutil/flutter_screenutil.dart';
 import 'package:go_router/go_router.dart';
-
-import 'package:cheering/core/theme/app_theme_colors.dart';
 
 class ManualAddressMapSearchBar extends StatelessWidget {
   const ManualAddressMapSearchBar({
@@ -45,15 +42,13 @@ class ManualAddressMapSearchBar extends StatelessWidget {
                 ),
                 SizedBox(width: 12.w),
                 Expanded(
-                  child: CustomTextField(
+                  child: AppTextField(
                     maxLines: 1,
-                    validator: (_) => null,
-                    borderRadius: 99,
+                    validatorType: null,
                     controller: controller,
                     focusNode: focusNode,
                     hintText: context.l10n.searchYourArea,
                     prefixIcon: Assets.icons.search.svg(),
-                    fillColor: context.colors.background,
                     suffixIcon: IconButton(
                       onPressed: onClear,
                       icon: Text(
@@ -62,6 +57,10 @@ class ManualAddressMapSearchBar extends StatelessWidget {
                           context.colors.primary,
                         ),
                       ),
+                    ),
+                    style: FieldStyle(
+                      borderRadius: 99.r,
+                      fillColor: context.colors.background,
                     ),
                   ),
                 ),

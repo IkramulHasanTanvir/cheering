@@ -45,7 +45,7 @@ class SectionHeaderWidget extends StatelessWidget {
             child: Row(
               children: [
                 Text(
-                  tapLabel ?? 'See All',
+                  tapLabel ?? context.l10n.seeAll,
                   style: context.textTheme.titleSmall.withColor(
                     context.colors.textSecondary,
                   ),

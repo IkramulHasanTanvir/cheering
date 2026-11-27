@@ -47,10 +47,16 @@ final class CheckoutPaymentMethodChanged extends CheckoutEvent {
   final String paymentMethod;
 }
 
-/// The user confirmed the order. Extra submissions while one is running are
-/// ignored.
+/// The user confirmed the order: placed directly for cash, or started as an
+/// online payment. Extra submissions while one is running are ignored.
 final class CheckoutOrderSubmitted extends CheckoutEvent {
   const CheckoutOrderSubmitted({this.specialInstructions});
 
   final String? specialInstructions;
+}
+
+/// The customer left EPS's payment page, paid or not. Asks the server how
+/// the payment went.
+final class CheckoutPaymentReturned extends CheckoutEvent {
+  const CheckoutPaymentReturned();
 }

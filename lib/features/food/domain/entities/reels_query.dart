@@ -1,6 +1,8 @@
 import 'package:equatable/equatable.dart';
+import 'package:meta/meta.dart';
 
-class ReelsQuery extends Equatable {
+@immutable
+final class ReelsQuery extends Equatable {
   const ReelsQuery({
     this.lat,
     this.lng,
@@ -32,15 +34,6 @@ class ReelsQuery extends Equatable {
       offset: offset ?? this.offset,
       sort: sort ?? this.sort,
     );
-  }
-
-  Map<String, dynamic> toMap() {
-    final map = <String, dynamic>{'limit': limit, 'offset': offset};
-    if (lat != null && lat != 0) map['lat'] = lat;
-    if (lng != null && lng != 0) map['lng'] = lng;
-    if (restaurantId != null) map['restaurant_id'] = restaurantId;
-    if (sort != null) map['sort'] = sort;
-    return map;
   }
 
   @override

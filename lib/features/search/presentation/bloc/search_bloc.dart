@@ -1,3 +1,4 @@
+import 'package:bloc_concurrency/bloc_concurrency.dart';
 import 'package:flutter_bloc/flutter_bloc.dart';
 import 'package:rxdart/rxdart.dart';
 
@@ -16,7 +17,7 @@ final class SearchBloc extends Bloc<SearchEvent, SearchState> {
     on<RecentSearchesCleared>((event, emit) async {
       await _preferences.clearRecentSearches();
       emit(state.copyWith(recentSearches: const []));
-    });
+    }, transformer: droppable());
     on<SearchQueryEvent>(
       _onQueryEvent,
       transformer: _latestWithDebouncedTyping,

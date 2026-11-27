@@ -42,6 +42,25 @@ for f in $features; do
   report "[$f] domain must not depend on Flutter, infrastructure, data or presentation" \
     "$(imports "$dir/domain" | /usr/bin/grep -E "package:flutter/|package:(dio|hive|hive_flutter|get_it)/|/data/|/presentation/|$PKG/core/(network|cache|storage|services|di|router)/")"
 
+  # 1b. Another feature's types reach a domain only through its domain
+  #     barrel, and a data layer only through its domain or data barrel.
+  #     The full barrel also exports widgets, routes and DI, which would
+  #     pull Flutter and presentation into these layers.
+  report "[$f] domain may use other features only through <name>_domain.dart" \
+    "$(imports "$dir/domain" | /usr/bin/grep -E "$PKG/features/" | /usr/bin/grep -vE "$PKG/features/$f/" | /usr/bin/grep -vE "$PKG/features/([a-z_]+)/\1_domain\.dart'")"
+  report "[$f] data may use other features only through <name>_domain.dart or <name>_data.dart" \
+    "$(imports "$dir/data" | /usr/bin/grep -E "$PKG/features/" | /usr/bin/grep -vE "$PKG/features/$f/" | /usr/bin/grep -vE "$PKG/features/([a-z_]+)/\1_(domain|data)\.dart'")"
+
+  # 1c. Layer barrels export only their layer.
+  if [ -f "$dir/${f}_domain.dart" ]; then
+    report "[$f] ${f}_domain.dart may export only domain/ files" \
+      "$(/usr/bin/grep -nE "^export '" "$dir/${f}_domain.dart" | /usr/bin/grep -vE "^[0-9]+:export 'domain/")"
+  fi
+  if [ -f "$dir/${f}_data.dart" ]; then
+    report "[$f] ${f}_data.dart may export only domain/, data/ and ${f}_domain.dart" \
+      "$(/usr/bin/grep -nE "^export '" "$dir/${f}_data.dart" | /usr/bin/grep -vE "^[0-9]+:export '(domain/|data/|${f}_domain\.dart')")"
+  fi
+
   # 2. Presentation talks to the domain only.
   report "[$f] presentation must not import a data layer" \
     "$(imports "$dir/presentation" | /usr/bin/grep -E "/data/")"
@@ -51,12 +70,14 @@ for f in $features; do
     "$(/usr/bin/grep -rnE "getIt|GetIt\.I" "$dir/presentation" --include='*.dart' 2>/dev/null || true)"
 
   # 4. Other features are used only through their public barrel file.
-  report "[$f] other features must be imported through their barrel (features/<name>/<name>.dart)" \
-    "$(imports "$dir" | /usr/bin/grep -E "$PKG/features/" | /usr/bin/grep -vE "$PKG/features/$f/" | /usr/bin/grep -vE "$PKG/features/([a-z_]+)/\1\.dart'")"
+  report "[$f] other features must be imported through a barrel (<name>.dart, <name>_domain.dart, <name>_data.dart)" \
+    "$(imports "$dir" | /usr/bin/grep -E "$PKG/features/" | /usr/bin/grep -vE "$PKG/features/$f/" | /usr/bin/grep -vE "$PKG/features/([a-z_]+)/\1(_domain|_data)?\.dart'")"
 done
 
 # 5. Core is feature-agnostic, and nothing below lib/app depends on it.
 if [ "$#" -eq 0 ]; then
+  report "shared must not depend on features" \
+    "$(imports lib/shared | /usr/bin/grep -E "$PKG/features/")"
   report "core must not depend on features" \
     "$(imports lib/core | /usr/bin/grep -E "$PKG/features/")"
   report "core and features must not depend on lib/app (the composition root)" \

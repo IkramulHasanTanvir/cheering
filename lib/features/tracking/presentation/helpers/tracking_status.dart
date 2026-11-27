@@ -73,32 +73,32 @@ abstract final class TrackingStatus {
     }
   }
 
-  static String title(OrderTracking tracking) {
-    if (normalize(tracking.status) == delivered) return 'Delivered';
+  static String title(OrderTracking tracking, AppLocalizations l10n) {
+    if (normalize(tracking.status) == delivered) return l10n.delivered;
     if (tracking.rider != null) {
       final minutes = tracking.etaMinutes;
       if (minutes != null && minutes > 0) {
-        return 'Arriving in soon please wait';
+        return l10n.arrivingSoon;
       }
-      return 'On the way';
+      return l10n.onTheWay;
     }
     return switch (normalize(tracking.status)) {
-      pending => 'Order placed',
-      preparing => 'Preparing your order',
-      ready => 'Your order is ready',
-      outForDelivery => 'On the way',
-      _ => 'Order update',
+      pending => l10n.orderPlacedTitle,
+      preparing => l10n.preparingYourOrder,
+      ready => l10n.yourOrderIsReady,
+      outForDelivery => l10n.onTheWay,
+      _ => l10n.orderUpdate,
     };
   }
 
-  static String subtitle(OrderTracking tracking) {
+  static String subtitle(OrderTracking tracking, AppLocalizations l10n) {
     return switch (normalize(tracking.status)) {
-      pending => '${tracking.restaurantName} received your order.',
-      preparing => '${tracking.restaurantName} is preparing your order.',
-      ready => 'Your order is ready. A rider will pick it up soon.',
-      outForDelivery => 'Your order on the way. get ready to enjoy your food',
-      delivered => 'Your order has been delivered. Enjoy your food!',
-      _ => 'We are updating your order.',
+      pending => l10n.restaurantReceivedOrder(tracking.restaurantName),
+      preparing => l10n.restaurantPreparingOrder(tracking.restaurantName),
+      ready => l10n.trackingReadyMessage,
+      outForDelivery => l10n.trackingOnTheWayMessage,
+      delivered => l10n.trackingDeliveredMessage,
+      _ => l10n.trackingUpdatingMessage,
     };
   }
 

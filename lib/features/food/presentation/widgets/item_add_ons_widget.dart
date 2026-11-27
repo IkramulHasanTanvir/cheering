@@ -34,23 +34,37 @@ class ItemAddOnsWidget extends StatelessWidget {
           verticalMargin: 12.w,
           color: context.colors.background,
           child: Column(
-            children: List.generate(
-              addOns.length,
-              (i) => _buildAddOnTile(context, i),
-            ),
+            children: [
+              for (final addOn in addOns)
+                _AddOnTile(
+                  addOn: addOn,
+                  isSelected: selectedAddOns.any((a) => a.id == addOn.id),
+                  onTap: () => onToggle(addOn),
+                ),
+            ],
           ),
         ),
       ],
     );
   }
+}
 
-  Widget _buildAddOnTile(BuildContext context, int index) {
-    final addOn = addOns[index];
-    final isSelected = selectedAddOns.any((a) => a.id == addOn.id);
+class _AddOnTile extends StatelessWidget {
+  const _AddOnTile({
+    required this.addOn,
+    required this.isSelected,
+    required this.onTap,
+  });
 
+  final MenuAddOn addOn;
+  final bool isSelected;
+  final VoidCallback onTap;
+
+  @override
+  Widget build(BuildContext context) {
     return GestureDetector(
       behavior: HitTestBehavior.opaque,
-      onTap: () => onToggle(addOn),
+      onTap: onTap,
       child: Padding(
         padding: EdgeInsets.only(bottom: 16.w),
         child: Row(

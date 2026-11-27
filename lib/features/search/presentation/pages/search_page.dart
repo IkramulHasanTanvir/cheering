@@ -79,11 +79,8 @@ class _SearchPageState extends State<SearchPage> {
                 children: [
                   Padding(
                     padding: EdgeInsets.fromLTRB(16.w, 0, 16.w, 8.w),
-                    child: CustomTextField(
-                      contentPaddingVertical: 12.w,
-                      fillColor: context.colors.bgSecondary,
+                    child: AppTextField(
                       controller: _controller,
-                      borderColor: Colors.transparent,
                       autofocus: true,
                       validatorType: null,
                       maxLines: 1,
@@ -94,10 +91,15 @@ class _SearchPageState extends State<SearchPage> {
                         onTap: _openFilterSheet,
                         child: Assets.icons.filtter.svg(),
                       ),
-                      borderRadius: 99.r,
                       hintText: 'Pizza, burger, biryani...',
                       onChanged: _onQueryChanged,
                       onFieldSubmitted: _search,
+                      style: FieldStyle(
+                        verticalPadding: 12.w,
+                        fillColor: context.colors.bgSecondary,
+                        borderColor: Colors.transparent,
+                        borderRadius: 99.r,
+                      ),
                     ),
                   ),
                   SearchFilterBar(
@@ -122,7 +124,11 @@ class _SearchPageState extends State<SearchPage> {
             ],
             SearchStatus.loading => [const HRestaurantCardShimmer(count: 6)],
             SearchStatus.failure => [
-              EmptyState(message: state.failure?.message ?? 'Search failed'),
+              EmptyState(
+                message:
+                    state.failure?.localized(context.l10n) ??
+                    context.l10n.errorGeneric,
+              ),
             ],
             SearchStatus.success when result == null || result.isEmpty => [
               EmptyState(message: context.l10n.noResultsFound),

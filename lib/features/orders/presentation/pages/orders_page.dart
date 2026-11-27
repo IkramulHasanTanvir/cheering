@@ -44,7 +44,9 @@ class OrdersPage extends StatelessWidget {
             OrderListStatus.failure => [
               EmptyState(
                 icon: Assets.images.orderEmpty.image(width: 76.w, height: 76.w),
-                message: state.failure?.message ?? 'No orders',
+                message:
+                    state.failure?.localized(context.l10n) ??
+                    context.l10n.errorGeneric,
               ),
             ],
             OrderListStatus.success when state.orders.isEmpty => [

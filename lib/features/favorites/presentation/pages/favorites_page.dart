@@ -35,7 +35,7 @@ class _FavoritesPageState extends State<FavoritesPage> {
           current.toggleFailure != null &&
           current.toggleFailure != previous.toggleFailure,
       listener: (context, state) =>
-          ToastMessageHelper.show(state.toggleFailure!.message),
+          ToastMessageHelper.show(state.toggleFailure!.localized(context.l10n)),
       child: BlocBuilder<FavoritesBloc, FavoritesState>(
         builder: (context, state) => SliverScaffold(
           onRefresh: () async =>
@@ -49,7 +49,7 @@ class _FavoritesPageState extends State<FavoritesPage> {
             FavoritesState(status: FavoritesStatus.failure) => [
               _FavoritesMessage(
                 title:
-                    state.loadFailure?.message ??
+                    state.loadFailure?.localized(context.l10n) ??
                     context.l10n.favoritesLoadFailed,
               ),
             ],

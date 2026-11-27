@@ -408,5 +408,202 @@
         "type": "int"
       }
     }
+  },
+  "rider": "Rider",
+  "restaurant": "Restaurant",
+  "selectDeliveryAddress": "Select Delivery Address",
+  "applyPromo": "Apply Promo",
+  "loginRequired": "Login Required",
+  "loginRequiredSubtitle": "Please log in or sign up to continue.",
+  "locationServiceDisabled": "Location services are disabled on your device.",
+  "locationPermissionDenied": "Location permissions are denied.",
+  "locationPermissionDeniedForever": "Location permissions are permanently denied.",
+  "locationUnavailable": "Unable to get your current location.",
+  "totalItems": "Total Items",
+  "minOrderAmount": "Min Order Amount",
+  "itemTotal": "Item total",
+  "subtotal": "Subtotal",
+  "deliveryFee": "Delivery fee",
+  "free": "Free",
+  "deliveryDiscount": "Delivery discount",
+  "priorityFee": "Priority fee",
+  "tax": "Tax",
+  "platformFee": "Platform fee",
+  "riderTip": "Rider tip",
+  "discount": "Discount",
+  "grandTotal": "Grand Total",
+  "shareRestaurant": "Check out {name} on Cheering!\n{link}",
+  "distanceKm": "{distance}Km",
+  "gettingLocation": "Getting location...",
+  "@shareRestaurant": {
+    "placeholders": {
+      "name": {
+        "type": "String"
+      },
+      "link": {
+        "type": "String"
+      }
+    }
+  },
+  "@distanceKm": {
+    "placeholders": {
+      "distance": {
+        "type": "Object"
+      }
+    }
+  },
+  "packagingFee": "Packaging fee",
+  "piecesCount": "{count} pcs",
+  "orderNumberLabel": "Order {id}",
+  "todayAt": "Today, {time}",
+  "@piecesCount": {
+    "placeholders": {
+      "count": {
+        "type": "Object"
+      }
+    }
+  },
+  "@orderNumberLabel": {
+    "placeholders": {
+      "id": {
+        "type": "Object"
+      }
+    }
+  },
+  "@todayAt": {
+    "placeholders": {
+      "time": {
+        "type": "Object"
+      }
+    }
+  },
+  "sortBy": "Sort by",
+  "priceRange": "Price range",
+  "dietary": "Dietary",
+  "emailSubtitleSignUp": "Enter your email to receive a verification code",
+  "emailSubtitleSignIn": "Enter your email and password to sign in",
+  "sendVerificationCode": "Send Verification Code",
+  "continueWithEmail": "Continue with Email",
+  "alreadyHaveAccount": "Already have an account? ",
+  "dontHaveAccount": "Don't have an account? ",
+  "resendIn": "Resend in ({seconds}s)",
+  "@resendIn": {
+    "placeholders": {
+      "seconds": {
+        "type": "int"
+      }
+    }
+  },
+  "resendCode": "Resend Code",
+  "loginNow": "Login Now",
+  "proceedToCheckout": "Proceed to checkout",
+  "delivery": "Delivery",
+  "pickup": "Pickup",
+  "tip": "Tip",
+  "notNow": "Not now",
+  "deliveryAddress": "Delivery Address",
+  "placing": "Placing...",
+  "looksGood": "Looks Good",
+  "watch": "Watch",
+  "open": "Open",
+  "closed": "Closed",
+  "freeDelivery": "Free Delivery",
+  "currentLocation": "Current Location",
+  "appVersion": "Version {version}",
+  "@appVersion": {
+    "placeholders": {
+      "version": {
+        "type": "String"
+      }
+    }
+  },
+  "statusPending": "Pending",
+  "statusPreparing": "Preparing",
+  "statusReady": "Ready",
+  "statusPickedUp": "Picked up",
+  "statusCancelled": "Cancelled",
+  "tagGreatTaste": "Great taste",
+  "tagFastDelivery": "Fast delivery",
+  "tagGoodPackaging": "Good packaging",
+  "tagAccurateOrder": "Accurate order",
+  "tagFriendlyRider": "Friendly rider",
+  "tabAll": "All",
+  "tabOngoing": "Ongoing",
+  "onTheWay": "On the way",
+  "arrivingSoon": "Arriving soon, please wait",
+  "yourOrderIsReady": "Your order is ready",
+  "orderUpdate": "Order update",
+  "trackingReadyMessage": "Your order is ready. A rider will pick it up soon.",
+  "trackingOnTheWayMessage": "Your order is on the way. Get ready to enjoy your food!",
+  "trackingDeliveredMessage": "Your order has been delivered. Enjoy your food!",
+  "trackingUpdatingMessage": "We are updating your order.",
+  "restaurantReceivedOrder": "{restaurant} received your order.",
+  "@restaurantReceivedOrder": {
+    "placeholders": {
+      "restaurant": {
+        "type": "String"
+      }
+    }
+  },
+  "restaurantPreparingOrder": "{restaurant} is preparing your order.",
+  "@restaurantPreparingOrder": {
+    "placeholders": {
+      "restaurant": {
+        "type": "String"
+      }
+    }
+  },
+  "sortRelevance": "Relevance",
+  "sortPriceLowToHigh": "Price: low to high",
+  "sortRating": "Rating",
+  "sortDeliveryTime": "Delivery time",
+  "priceUnder200": "Under ৳200",
+  "dietHealthy": "Healthy",
+  "dietVegetarian": "Vegetarian",
+  "dietSpicy": "Spicy",
+  "showResults": "Show results",
+  "showResultCount": "{count, plural, =1{Show 1 result} other{Show {count} results}}",
+  "@showResultCount": {
+    "placeholders": {
+      "count": {
+        "type": "int"
+      }
+    }
+  },
+  "seeAll": "See All",
+  "noDataFound": "No data found",
+  "browseFood": "Browse Food",
+  "payOnline": "Pay online",
+  "payOnlineSubtitle": "bKash, Nagad, Rocket or card",
+  "payWithEps": "Secure online payment by EPS",
+  "payment": "Payment",
+  "confirmingPayment": "Confirming your payment...",
+  "confirmingPaymentSubtitle": "Please wait while we confirm your payment with EPS",
+  "paymentFailed": "Payment failed",
+  "paymentFailedReason": "Payment failed: {reason}",
+  "paymentCancelled": "Payment cancelled",
+  "paymentExpired": "Payment expired. Please try again",
+  "paymentPendingUpdateShortly": "We'll update your order shortly",
+  "addPhoneToPayOnline": "Add a phone number to your address to pay online",
+  "addPhone": "Add phone",
+  "paymentUnavailable": "Online payment isn't available right now. You can pay with cash on delivery",
+  "paymentGatewayError": "Payment service didn't respond. Try again. Nothing was charged",
+  "@paymentFailedReason": {
+    "placeholders": {
+      "reason": {
+        "type": "String"
+      }
+    }
+  },
+  "paymentResumedOrderPlaced": "Your online payment went through. Order {orderNumber} is placed",
+  "paymentPaid": "Paid",
+  "paymentRefunded": "Refunded",
+  "refundHandledByTeam": "Your refund is being handled by our team",
+  "@paymentResumedOrderPlaced": {
+    "placeholders": {
+      "orderNumber": {
+        "type": "String"
+      }
+    }
   }
 }

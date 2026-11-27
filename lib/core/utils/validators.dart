@@ -1,6 +1,6 @@
 import 'package:flutter/material.dart';
 
-/// Centralized validation class for CustomTextField.
+/// Centralized validation for AppTextField and AppPasswordField.
 ///
 /// Usage:
 /// ```dart

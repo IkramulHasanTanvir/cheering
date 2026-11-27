@@ -25,7 +25,10 @@ final class AddressBloc extends Bloc<AddressEvent, AddressState> {
   }) : super(const AddressState()) {
     on<AddressesRequested>(_onRequested, transformer: restartable());
     on<AddressMutation>(_onMutation, transformer: sequential());
-    on<CurrentLocationRequested>(_onCurrentLocationRequested);
+    on<CurrentLocationRequested>(
+      _onCurrentLocationRequested,
+      transformer: droppable(),
+    );
     on<CurrentLocationPicked>(
       (event, emit) => emit(
         state.copyWith(

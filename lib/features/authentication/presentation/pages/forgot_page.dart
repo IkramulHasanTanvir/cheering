@@ -44,7 +44,8 @@ class _ForgotPageState extends State<ForgotPage> {
         switch ((state.status, state.action)) {
           case (AuthStatus.failure, AuthAction.forgotPassword):
             ToastMessageHelper.show(
-              state.failure?.message ?? 'Failed to send reset code.',
+              state.failure?.localized(context.l10n) ??
+                  context.l10n.errorGeneric,
             );
           case (AuthStatus.success, AuthAction.forgotPassword):
             context.push(
@@ -72,7 +73,7 @@ class _ForgotPageState extends State<ForgotPage> {
           SizedBox(height: 16.w),
           Form(
             key: _formKey,
-            child: CustomTextField(
+            child: AppTextField(
               controller: _emailController,
               keyboardType: TextInputType.emailAddress,
               labelText: context.l10n.enterYourEmail,

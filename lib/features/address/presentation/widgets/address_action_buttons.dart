@@ -18,8 +18,7 @@ class AddressActionButtons extends StatelessWidget {
     return Row(
       children: [
         Expanded(
-          child: _buildActionCard(
-            context: context,
+          child: _ActionCard(
             icon: Assets.icons.currentLocation.svg(),
             label: context.l10n.useCurrentLocation,
             onTap: onTapCurrentLocation,
@@ -27,8 +26,7 @@ class AddressActionButtons extends StatelessWidget {
         ),
         SizedBox(width: 12.w),
         Expanded(
-          child: _buildActionCard(
-            context: context,
+          child: _ActionCard(
             icon: Assets.icons.manualLocation.svg(),
             label: context.l10n.enterManually,
             onTap: onTapEnterManually,
@@ -37,13 +35,21 @@ class AddressActionButtons extends StatelessWidget {
       ],
     );
   }
+}
 
-  Widget _buildActionCard({
-    required BuildContext context,
-    required Widget icon,
-    required String label,
-    required VoidCallback onTap,
-  }) {
+class _ActionCard extends StatelessWidget {
+  const _ActionCard({
+    required this.icon,
+    required this.label,
+    required this.onTap,
+  });
+
+  final Widget icon;
+  final String label;
+  final VoidCallback onTap;
+
+  @override
+  Widget build(BuildContext context) {
     return CustomContainer(
       color: context.colors.background,
       radiusAll: 12.r,

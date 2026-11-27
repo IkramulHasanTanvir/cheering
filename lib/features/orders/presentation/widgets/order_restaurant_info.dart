@@ -1,6 +1,7 @@
 import 'package:cheering/core/theme/app_text_theme.dart';
 import 'package:cheering/core/utils/app_date_formatter.dart';
 import 'package:cheering/core/widgets/widgets.dart';
+import 'package:cheering/features/cart/cart.dart';
 import 'package:cheering/features/orders/domain/entities/order.dart';
 import 'package:cheering/features/orders/presentation/helpers/order_status.dart';
 import 'package:flutter/material.dart';
@@ -13,9 +14,9 @@ class OrderRestaurantInfo extends StatelessWidget {
 
   @override
   Widget build(BuildContext context) {
+    final scheduledFor = order.scheduledFor;
     final isScheduled =
-        order.scheduledFor != null &&
-        order.scheduledFor!.isAfter(DateTime.now());
+        scheduledFor != null && scheduledFor.isAfter(DateTime.now());
     return Row(
       crossAxisAlignment: CrossAxisAlignment.start,
       children: [
@@ -42,10 +43,10 @@ class OrderRestaurantInfo extends StatelessWidget {
                 children: [
                   Expanded(
                     child: isScheduled
-                        ? _buildScheduledSubtitle(context)
-                        : _buildNormalSubtitle(context),
+                        ? _ScheduledSubtitle(order: order, at: scheduledFor)
+                        : _PlacedSubtitle(order: order),
                   ),
-                  if (!isScheduled) _buildStatusBadge(context),
+                  if (!isScheduled) _StatusBadge(status: order.status),
                 ],
               ),
             ],
@@ -54,15 +55,24 @@ class OrderRestaurantInfo extends StatelessWidget {
       ],
     );
   }
+}
 
-  Widget _buildScheduledSubtitle(BuildContext context) {
-    final itemLabel = order.itemCount == 1 ? 'Item' : 'Items';
+/// "2 items • COD" and a "Scheduled at …" chip.
+class _ScheduledSubtitle extends StatelessWidget {
+  const _ScheduledSubtitle({required this.order, required this.at});
+
+  final Order order;
+  final DateTime at;
+
+  @override
+  Widget build(BuildContext context) {
     return Column(
       crossAxisAlignment: CrossAxisAlignment.start,
       children: [
         SizedBox(height: 4.w),
         Text(
-          '${order.itemCount} $itemLabel • ${order.paymentMethod}',
+          '${context.l10n.cartItemCount(order.itemCount)} • '
+          '${_paymentTitle(context, order)}',
           style: context.textTheme.bodyMedium.withColor(
             context.colors.textTertiary,
           ),
@@ -76,9 +86,7 @@ class OrderRestaurantInfo extends StatelessWidget {
           color: context.colors.scheduledBg,
           radiusAll: 36.r,
           child: Text(
-            context.l10n.scheduledAt(
-              AppDateFormatter.formatTime(order.scheduledFor!),
-            ),
+            context.l10n.scheduledAt(AppDateFormatter.formatTime(at)),
             style: context.textTheme.labelMedium.withColor(
               context.colors.scheduledPrimary,
             ),
@@ -89,43 +97,57 @@ class OrderRestaurantInfo extends StatelessWidget {
       ],
     );
   }
+}
 
-  Widget _buildNormalSubtitle(BuildContext context) {
-    final itemLabel = order.itemCount == 1 ? 'Item' : 'Items';
-    final date = order.placedAt != null
-        ? '${AppDateFormatter.formatDayMonth(order.placedAt!)}, ${AppDateFormatter.formatTime(order.placedAt!)}'
-        : '';
-    return RichText(
+/// "2 items • COD" and when the order was placed.
+class _PlacedSubtitle extends StatelessWidget {
+  const _PlacedSubtitle({required this.order});
+
+  final Order order;
+
+  @override
+  Widget build(BuildContext context) {
+    final placedAt = order.placedAt;
+    final date = placedAt == null
+        ? ''
+        : '${AppDateFormatter.formatDayMonth(placedAt)}, '
+              '${AppDateFormatter.formatTime(placedAt)}';
+    return Text(
+      '${context.l10n.cartItemCount(order.itemCount)} • '
+      '${_paymentTitle(context, order)}\n$date',
       maxLines: 2,
       overflow: TextOverflow.ellipsis,
-      text: TextSpan(
-        style: TextStyle(
-          height: 1.88,
-          fontSize: 14.r,
-          color: context.colors.textTertiary,
-        ),
-        children: [
-          TextSpan(text: '${order.itemCount} $itemLabel • '),
-          TextSpan(text: '${order.paymentMethod}\n'),
-          TextSpan(text: date),
-        ],
-      ),
+      style: context.textTheme.bodyMedium
+          .withColor(context.colors.textTertiary)
+          ?.copyWith(height: 1.88),
     );
   }
+}
 
-  Widget _buildStatusBadge(BuildContext context) {
-    final (statusLabel, statusColor) = OrderStatus.badge(context, order.status);
+class _StatusBadge extends StatelessWidget {
+  const _StatusBadge({required this.status});
+
+  final String status;
+
+  @override
+  Widget build(BuildContext context) {
+    final (label, color) = OrderStatus.badge(context, status);
     return CustomContainer(
       paddingHorizontal: 12.w,
       paddingVertical: 4.w,
-      color: statusColor.withValues(alpha: 0.1),
+      color: color.withValues(alpha: 0.1),
       radiusAll: 36.r,
       child: Text(
-        statusLabel,
-        style: context.textTheme.labelMedium.withColor(statusColor),
+        label,
+        style: context.textTheme.labelMedium.withColor(color),
         maxLines: 1,
         overflow: TextOverflow.ellipsis,
       ),
     );
   }
 }
+
+/// "Cash on delivery" / "Pay online" instead of the backend's `COD` / `EPS`.
+String _paymentTitle(BuildContext context, Order order) =>
+    PaymentMethodItem.byValue(order.paymentMethod)?.title(context.l10n) ??
+    order.paymentMethod;

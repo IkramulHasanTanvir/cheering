@@ -1,6 +1,6 @@
+import 'package:cheering/core/theme/app_text_theme.dart';
 import 'package:cheering/core/l10n/l10n.dart';
 import 'package:cheering/core/theme/app_theme_colors.dart';
-import 'package:cheering/core/utils/assets/fonts.gen.dart';
 import 'package:cheering/app/shell/widgets/nav_items.dart';
 import 'package:flutter/material.dart';
 import 'package:flutter_screenutil/flutter_screenutil.dart';
@@ -116,12 +116,9 @@ class _BottomNavItemState extends State<BottomNavItem>
                       widget.navItem.badgeCount > 99
                           ? '99+'
                           : '${widget.navItem.badgeCount}',
-                      style: TextStyle(
-                        fontFamily: FontFamily.sFPro,
-                        color: Colors.white,
-                        fontSize: 9.r,
-                        fontWeight: FontWeight.bold,
-                      ),
+                      style: context.textTheme.titleSmall.bold
+                          .withColor(Colors.white)
+                          ?.copyWith(fontSize: 9.r),
                       textAlign: TextAlign.center,
                     ),
                   ),
@@ -153,9 +150,7 @@ class _BottomNavItemState extends State<BottomNavItem>
           AnimatedDefaultTextStyle(
             duration: const Duration(milliseconds: 200),
             curve: Curves.easeOut,
-            style: TextStyle(
-              fontFamily: FontFamily.sFPro,
-              fontSize: 11.r,
+            style: context.textTheme.labelSmall!.copyWith(
               fontWeight: widget.isSelected ? FontWeight.w600 : FontWeight.w400,
               color: itemColor,
             ),

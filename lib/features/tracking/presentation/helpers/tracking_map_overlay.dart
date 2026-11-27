@@ -23,6 +23,8 @@ class TrackingMapOverlay {
   static Future<TrackingMapOverlay> build({
     required OrderTracking tracking,
     required DirectionsApiClient directionsClient,
+    required String riderLabel,
+    required Color routeColor,
   }) async {
     final restaurant = TrackingMapGeometry.restaurantOf(tracking);
     final rider = TrackingMapGeometry.riderOf(tracking);
@@ -110,7 +112,7 @@ class TrackingMapOverlay {
                   BitmapDescriptor.hueAzure,
                 ),
             zIndexInt: 3,
-            infoWindow: InfoWindow(title: tracking.rider?.name ?? 'Rider'),
+            infoWindow: InfoWindow(title: tracking.rider?.name ?? riderLabel),
           ),
         if (restaurant != null && restaurantIcon != null)
           Marker(
@@ -125,7 +127,7 @@ class TrackingMapOverlay {
           : {
               Polyline(
                 polylineId: const PolylineId('route'),
-                color: const Color(0xFF2563EB),
+                color: routeColor,
                 width: 5,
                 points: points,
                 startCap: Cap.roundCap,

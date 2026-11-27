@@ -1,6 +1,6 @@
 import 'dart:io';
 
-import 'package:cheering/features/authentication/authentication.dart';
+import 'package:cheering/features/authentication/authentication_domain.dart';
 
 /// The signed-in user's profile.
 abstract interface class ProfileRepository {

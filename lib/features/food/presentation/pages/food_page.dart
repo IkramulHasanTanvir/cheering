@@ -58,15 +58,17 @@ class FoodPage extends StatelessWidget {
                 preferredSize: Size.fromHeight(58.w),
                 child: Padding(
                   padding: EdgeInsets.fromLTRB(16.w, 0, 16.w, 6.w),
-                  child: CustomTextField(
+                  child: AppTextField(
                     onTap: () => context.push(RoutePaths.search),
                     readOnly: true,
                     prefixIcon: Assets.icons.search.svg(),
                     suffixIcon: Assets.icons.filtter.svg(),
-                    borderRadius: 99.r,
-                    fillColor: context.colors.background,
-                    borderColor: context.colors.borderSecondary,
                     hintText: context.l10n.searchForRestaurant,
+                    style: FieldStyle(
+                      borderRadius: 99.r,
+                      fillColor: context.colors.background,
+                      borderColor: context.colors.borderSecondary,
+                    ),
                   ),
                 ),
               ),
@@ -75,10 +77,18 @@ class FoodPage extends StatelessWidget {
               HomeFeedStatus.initial ||
               HomeFeedStatus.loading => [const HomeFeedLoadingWidget()],
               HomeFeedStatus.failure => [
-                EmptyState(message: state.failure?.message ?? ''),
+                EmptyState(
+                  message:
+                      state.failure?.localized(context.l10n) ??
+                      context.l10n.errorGeneric,
+                ),
               ],
               HomeFeedStatus.success when state.feed == null => [
-                EmptyState(message: state.failure?.message ?? ''),
+                EmptyState(
+                  message:
+                      state.failure?.localized(context.l10n) ??
+                      context.l10n.errorGeneric,
+                ),
               ],
               HomeFeedStatus.success => [
                 // SizedBox(height: 16.w),

@@ -10,7 +10,10 @@ import 'package:cheering/features/cart/presentation/bloc/checkout_state.dart';
 import 'package:cheering/features/cart/presentation/widgets/bill_details_card.dart';
 import 'package:cheering/features/cart/presentation/widgets/cart_bottom_bar_widget.dart';
 import 'package:cheering/features/cart/presentation/widgets/delivery_or_tip_section.dart';
+import 'package:cheering/features/cart/presentation/widgets/online_payment_notice.dart';
 import 'package:cheering/features/cart/presentation/widgets/payment_methods_card.dart';
+import 'package:cheering/features/payments/payments.dart';
+import 'package:cheering/features/profile/profile.dart';
 import 'package:flutter/material.dart';
 import 'package:flutter_bloc/flutter_bloc.dart';
 import 'package:flutter_screenutil/flutter_screenutil.dart';
@@ -48,6 +51,7 @@ class _CheckoutPageState extends State<CheckoutPage> {
       },
       child: BlocBuilder<CheckoutBloc, CheckoutState>(
         builder: (context, state) {
+          final needsPhone = state.paysOnline && !_hasPhone(context);
           return SliverScaffold(
             isNavWrap: false,
             backgroundColor: context.colors.bgSecondary,
@@ -56,7 +60,9 @@ class _CheckoutPageState extends State<CheckoutPage> {
               title: context.l10n.checkout,
             ),
             bottomNavigationBar: CartBottomBarWidget(
-              errorText: state.loadFailure?.message,
+              errorText:
+                  state.loadFailure?.localized(context.l10n) ??
+                  (needsPhone ? context.l10n.addPhoneToPayOnline : null),
               totalPrice: state.summary?.grandTotal ?? 0,
               buttonText: context.l10n.placeOrder,
               onPressed: () {
@@ -92,6 +98,12 @@ class _CheckoutPageState extends State<CheckoutPage> {
                   CheckoutPaymentMethodChanged(value),
                 ),
               ),
+              SizedBox(height: 12.w),
+              if (needsPhone) ...[
+                const OnlinePaymentPhoneNotice(),
+                SizedBox(height: 12.w),
+              ],
+              const EpsBanner(),
               SizedBox(height: 20.w),
               DeliveryOrTipSection(
                 deliveryOptions: state.summary?.deliveryOptions ?? [],
@@ -130,5 +142,14 @@ class _CheckoutPageState extends State<CheckoutPage> {
         },
       ),
     );
+  }
+
+  /// Online payment needs a phone: the delivery address's, or the account's.
+  bool _hasPhone(BuildContext context) {
+    bool present(String? phone) => phone != null && phone.trim().isNotEmpty;
+    return present(
+          context.watch<AddressBloc>().state.activeAddress?.contactPhone,
+        ) ||
+        present(context.watch<ProfileBloc>().state.user?.phone);
   }
 }

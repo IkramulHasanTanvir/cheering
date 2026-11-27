@@ -6,14 +6,7 @@ enum CurrentLocationFailure {
   serviceDisabled,
   permissionDenied,
   permissionDeniedForever,
-  unavailable;
-
-  String get message => switch (this) {
-    serviceDisabled => 'Location services are disabled on your device.',
-    permissionDenied => 'Location permissions are denied.',
-    permissionDeniedForever => 'Location permissions are permanently denied.',
-    unavailable => 'Unable to get your current location.',
-  };
+  unavailable,
 }
 
 class CurrentLocationResult {

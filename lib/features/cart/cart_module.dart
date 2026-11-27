@@ -8,6 +8,7 @@ import 'package:cheering/features/cart/domain/repositories/cart_repository.dart'
 import 'package:cheering/features/cart/presentation/bloc/cart_bloc.dart';
 import 'package:cheering/features/cart/presentation/bloc/checkout_bloc.dart';
 import 'package:cheering/features/orders/orders.dart';
+import 'package:cheering/features/payments/payments.dart';
 
 /// Registers the cart and checkout feature.
 void registerCartModule(GetIt getIt) {
@@ -22,6 +23,10 @@ void registerCartModule(GetIt getIt) {
     // App-wide: provided at the root with BlocProvider.value.
     ..registerLazySingleton(() => CartBloc(getIt<CartRepository>()))
     ..registerLazySingleton(
-      () => CheckoutBloc(getIt<CartRepository>(), getIt<OrdersRepository>()),
+      () => CheckoutBloc(
+        getIt<CartRepository>(),
+        getIt<OrdersRepository>(),
+        getIt<PaymentsRepository>(),
+      ),
     );
 }

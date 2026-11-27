@@ -1,4 +1,4 @@
-import 'package:cheering/features/food/food.dart';
+import 'package:cheering/features/food/food_domain.dart';
 
 /// The signed-in user's favorite restaurants.
 abstract interface class FavoritesRepository {

@@ -2,6 +2,7 @@ import 'dart:async';
 
 import 'package:flutter/foundation.dart';
 
+import 'package:cheering/app/session/pending_payment_resumer.dart';
 import 'package:cheering/core/cache/cache_service.dart';
 import 'package:cheering/core/router/app_router_notifier.dart';
 import 'package:cheering/core/services/notification_service.dart';
@@ -9,6 +10,7 @@ import 'package:cheering/core/services/current_location_service.dart';
 import 'package:cheering/features/address/address.dart';
 import 'package:cheering/features/cart/cart.dart';
 import 'package:cheering/features/favorites/favorites.dart';
+import 'package:cheering/features/payments/payments.dart';
 import 'package:cheering/features/profile/profile.dart';
 
 /// The one place that reacts to the user signing in or out.
@@ -26,6 +28,7 @@ final class SessionManager {
     required this._address,
     required this._favorites,
     required this._pushTokens,
+    required this._pendingPayment,
   });
 
   final AppRouterNotifier _auth;
@@ -35,6 +38,7 @@ final class SessionManager {
   final AddressBloc _address;
   final FavoritesBloc _favorites;
   final PushTokens _pushTokens;
+  final PendingPaymentResumer _pendingPayment;
 
   bool _wasSignedIn = false;
 
@@ -62,6 +66,15 @@ final class SessionManager {
     }
     _cart.add(const CartRequested());
     _address.add(const AddressesRequested());
+    unawaited(_resumePendingPayment());
+  }
+
+  /// A payment finished while the app was closed may have emptied the cart.
+  Future<void> _resumePendingPayment() async {
+    final payment = await _pendingPayment.resume();
+    if (payment?.status == PaymentStatus.paid) {
+      _cart.add(const CartRequested());
+    }
   }
 
   Future<void> _onSignedOut() async {
@@ -70,6 +83,7 @@ final class SessionManager {
     _address.add(const AddressesCleared());
     _favorites.add(const FavoritesCleared());
     CurrentLocationService.clearCache();
+    await _pendingPayment.forget();
     await _cache.clear();
   }
 }

@@ -66,7 +66,7 @@ class SuperDealsCard extends StatelessWidget {
               paddingVertical: 4.w,
               paddingHorizontal: 8.w,
               child: Text(
-                r.isOpen ? 'Open' : 'Closed',
+                r.isOpen ? context.l10n.open : context.l10n.closed,
                 style: context.textTheme.labelMedium.semiBold.withColor(
                   context.colors.primary,
                 ),
@@ -118,9 +118,8 @@ class SuperDealsCard extends StatelessWidget {
                   maxLines: 1,
                   overflow: TextOverflow.ellipsis,
                   text: TextSpan(
-                    style: TextStyle(
-                      color: context.colors.white.withValues(alpha: 0.8),
-                      fontSize: 12.r,
+                    style: context.textTheme.bodySmall.withColor(
+                      context.colors.white.withValues(alpha: 0.8),
                     ),
                     children: [
                       WidgetSpan(
@@ -145,8 +144,8 @@ class SuperDealsCard extends StatelessWidget {
                       ),
                       TextSpan(
                         text: isFreeDelivery
-                            ? ' Free (${r.distanceKm.toStringAsFixed(1)}Km) '
-                            : ' ৳${r.deliveryFee.toStringAsFixed(0)} (${r.distanceKm.toStringAsFixed(1)}Km) ',
+                            ? ' ${context.l10n.free} (${context.l10n.distanceKm(r.distanceKm.toStringAsFixed(1))}) '
+                            : ' ৳${r.deliveryFee.toStringAsFixed(0)} (${context.l10n.distanceKm(r.distanceKm.toStringAsFixed(1))}) ',
                         style: isFreeDelivery
                             ? TextStyle(
                                 color: context.colors.success,

@@ -49,7 +49,7 @@ class PromoCodeCard extends StatelessWidget {
             SizedBox(width: 10.w),
             Expanded(
               child: Text(
-                selectedPromo?.displayDiscount ?? 'Apply Promo',
+                selectedPromo?.displayDiscount ?? context.l10n.applyPromo,
                 style: context.textTheme.titleSmall.withColor(
                   isCardEnabled
                       ? context.colors.textPrimary

@@ -23,8 +23,7 @@ class RestaurantTagsRow extends StatelessWidget {
       child: Row(
         children: [
           if (!isOpen) ...[
-            _buildTag(
-              context: context,
+            _Tag(
               icon: Icons.access_time_filled,
               text: context.l10n.closedForNow2,
               color: context.colors.error,
@@ -38,8 +37,7 @@ class RestaurantTagsRow extends StatelessWidget {
                   .map((e) => e.displayDiscount)
                   .toList(),
               onSelected: (selectedPromo) {},
-              child: _buildTag(
-                context: context,
+              child: _Tag(
                 icon: Icons.local_offer_outlined,
                 text: restaurant!.promotions!.first.displayDiscount,
                 color: context.colors.primary,
@@ -50,14 +48,23 @@ class RestaurantTagsRow extends StatelessWidget {
       ).horizontal(16.w),
     );
   }
+}
 
-  Widget _buildTag({
-    required BuildContext context,
-    required IconData icon,
-    required String text,
-    required Color color,
-    required Color bgColor,
-  }) {
+class _Tag extends StatelessWidget {
+  const _Tag({
+    required this.icon,
+    required this.text,
+    required this.color,
+    required this.bgColor,
+  });
+
+  final IconData icon;
+  final String text;
+  final Color color;
+  final Color bgColor;
+
+  @override
+  Widget build(BuildContext context) {
     return Container(
       padding: EdgeInsets.symmetric(horizontal: 12.w, vertical: 8.w),
       decoration: BoxDecoration(

@@ -28,7 +28,7 @@ class RestaurantFlexibleBackground extends StatelessWidget {
           top: 190.w,
           right: 0,
           left: 0,
-          child: _buildRestaurantDetailsHeader(context),
+          child: _DetailsHeader(restaurant: restaurant),
         ),
         Positioned(
           top: kToolbarHeight,
@@ -75,7 +75,7 @@ class RestaurantFlexibleBackground extends StatelessWidget {
         : null;
     final storeLink =
         'https://cheeringshop.online/store-details/${restaurant!.id}';
-    final shareText = 'Check out ${restaurant!.name} on Cheering!\n$storeLink';
+    final shareText = context.l10n.shareRestaurant(restaurant!.name, storeLink);
 
     SharePlus.instance.share(
       ShareParams(
@@ -85,8 +85,15 @@ class RestaurantFlexibleBackground extends StatelessWidget {
       ),
     );
   }
+}
 
-  Widget _buildRestaurantDetailsHeader(BuildContext context) {
+class _DetailsHeader extends StatelessWidget {
+  const _DetailsHeader({required this.restaurant});
+
+  final Restaurant? restaurant;
+
+  @override
+  Widget build(BuildContext context) {
     final isFreeDelivery = (restaurant?.deliveryFee ?? 1) <= 0;
 
     return CustomContainer(
@@ -116,9 +123,8 @@ class RestaurantFlexibleBackground extends StatelessWidget {
             maxLines: 1,
             overflow: TextOverflow.ellipsis,
             text: TextSpan(
-              style: TextStyle(
-                fontSize: 12.r,
-                color: context.colors.textSecondary,
+              style: context.textTheme.bodySmall.withColor(
+                context.colors.textSecondary,
               ),
               children: [
                 WidgetSpan(
@@ -162,9 +168,9 @@ class RestaurantFlexibleBackground extends StatelessWidget {
                   ),
                 ),
                 TextSpan(
-                  text: isFreeDelivery
-                      ? '  Free · ${restaurant?.distanceKm ?? 0.0}Km'
-                      : '  ৳${restaurant?.deliveryFee.toStringAsFixed(0) ?? 0} · ${restaurant?.distanceKm ?? 0.0}Km',
+                  text:
+                      '  ${isFreeDelivery ? context.l10n.free : '৳${restaurant?.deliveryFee.toStringAsFixed(0) ?? 0}'}'
+                      ' · ${context.l10n.distanceKm(restaurant?.distanceKm ?? 0.0)}',
                   style: isFreeDelivery
                       ? TextStyle(
                           color: context.colors.success,

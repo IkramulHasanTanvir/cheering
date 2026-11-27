@@ -30,6 +30,7 @@ abstract class RoutePaths {
   static const String orderDetails = '/order-details/:id';
   static String details(String id) => '/order-details/$id';
   static const String rateOrder = '/rate-order';
+  static const String epsPayment = '/eps-payment';
 
   // ── Main Tabs (Stateful Shell) ─────────────────────────────
   static const String foodTab = '/food';

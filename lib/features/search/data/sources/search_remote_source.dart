@@ -2,7 +2,7 @@ import 'package:cheering/core/config/api_endpoints.dart';
 import 'package:cheering/core/network/api_result.dart';
 import 'package:cheering/core/network/i_api_client.dart';
 import 'package:cheering/core/utils/json_read.dart';
-import 'package:cheering/features/food/food.dart';
+import 'package:cheering/features/food/food_data.dart';
 import 'package:cheering/features/search/domain/entities/search_filters.dart';
 import 'package:cheering/features/search/domain/entities/search_result.dart';
 import 'package:cheering/shared/location/delivery_location.dart';

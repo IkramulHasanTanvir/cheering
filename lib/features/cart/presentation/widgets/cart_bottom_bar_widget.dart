@@ -1,6 +1,5 @@
 import 'package:cheering/core/theme/app_text_theme.dart';
 import 'package:cheering/core/router/route_paths.dart';
-import 'package:cheering/core/utils/assets/fonts.gen.dart';
 import 'package:cheering/core/widgets/widgets.dart';
 import 'package:flutter/gestures.dart';
 import 'package:flutter/material.dart';
@@ -11,13 +10,13 @@ class CartBottomBarWidget extends StatelessWidget {
   const CartBottomBarWidget({
     super.key,
     required this.totalPrice,
-    this.buttonText = 'Processed to checkout',
+    this.buttonText,
     this.onPressed,
     this.errorText,
   });
 
   final double totalPrice;
-  final String buttonText;
+  final String? buttonText;
   final String? errorText;
   final VoidCallback? onPressed;
 
@@ -54,40 +53,33 @@ class CartBottomBarWidget extends StatelessWidget {
               child: hasError
                   ? Text(
                       errorText!,
-                      style: context.textTheme.titleSmall
-                          .withColor(context.colors.textPrimary)
-                          ?.copyWith(fontSize: 16.w),
+                      style: context.textTheme.titleMedium.withColor(
+                        context.colors.textPrimary,
+                      ),
                     )
                   : Row(
                       mainAxisAlignment: MainAxisAlignment.spaceBetween,
                       children: [
                         RichText(
                           text: TextSpan(
-                            style: TextStyle(
-                              height: 1.6,
-                              fontSize: 16.w,
-                              fontWeight: FontWeight.w600,
-                              fontFamily: FontFamily.sFPro,
-                              color: context.colors.textPrimary,
-                            ),
+                            style: context.textTheme.titleMedium
+                                .withColor(context.colors.textPrimary)
+                                ?.copyWith(height: 1.6),
                             children: [
                               TextSpan(text: context.l10n.total),
                               TextSpan(
                                 text: context.l10n.includingFeeTaxes,
-                                style: TextStyle(
-                                  fontSize: 12.r,
-                                  fontWeight: FontWeight.w400,
-                                  color: context.colors.textTertiary,
+                                style: context.textTheme.bodySmall.withColor(
+                                  context.colors.textTertiary,
                                 ),
                               ),
                               TextSpan(
                                 text: context.l10n.viewDetailsBillings,
-                                style: TextStyle(
-                                  fontSize: 12.r,
-                                  fontWeight: FontWeight.w400,
-                                  color: context.colors.textSecondary,
-                                  decoration: TextDecoration.underline,
-                                ),
+                                style: context.textTheme.bodySmall
+                                    .withColor(context.colors.textSecondary)
+                                    ?.copyWith(
+                                      decoration: TextDecoration.underline,
+                                    ),
                                 recognizer: TapGestureRecognizer()
                                   ..onTap = () {},
                               ),
@@ -106,7 +98,7 @@ class CartBottomBarWidget extends StatelessWidget {
             SizedBox(height: 12.w),
             CustomButton(
               isDisabled: hasError,
-              text: buttonText,
+              text: buttonText ?? context.l10n.proceedToCheckout,
               onPressed: hasError
                   ? null
                   : (onPressed ?? () => context.push(RoutePaths.checkout)),

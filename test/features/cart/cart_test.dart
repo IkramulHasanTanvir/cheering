@@ -7,6 +7,7 @@ import 'package:cheering/features/cart/domain/entities/cart_requests.dart';
 import 'package:cheering/features/cart/domain/entities/checkout_summary.dart';
 import 'package:cheering/features/cart/domain/repositories/cart_repository.dart';
 import 'package:cheering/features/orders/orders.dart';
+import 'package:cheering/features/payments/payments_domain.dart';
 import 'package:flutter_test/flutter_test.dart';
 
 CartItem _item(String lineId, int quantity, {double unitPrice = 100}) =>
@@ -95,6 +96,51 @@ final class _FakeCreateOrder implements OrdersRepository {
   @override
   dynamic noSuchMethod(Invocation invocation) => super.noSuchMethod(invocation);
 }
+
+/// Starts payments and answers `confirm` with a scripted list of statuses.
+final class _FakePayments implements PaymentsRepository {
+  Object? startError;
+  int starts = 0;
+  NewOnlinePayment? started;
+  List<OnlinePayment> answers = const [];
+  Object? confirmError;
+
+  @override
+  Future<OnlinePayment> startEps(NewOnlinePayment request) async {
+    starts++;
+    started = request;
+    if (startError case final error?) throw error;
+    return const OnlinePayment(
+      id: 'p1',
+      status: PaymentStatus.initiated,
+      redirectUrl: 'https://eps.test/pay',
+    );
+  }
+
+  @override
+  Stream<OnlinePayment> confirm(String paymentId) async* {
+    for (final answer in answers) {
+      yield answer;
+    }
+    if (confirmError case final error?) throw error;
+  }
+
+  @override
+  dynamic noSuchMethod(Invocation invocation) => super.noSuchMethod(invocation);
+}
+
+OnlinePayment _status(PaymentStatus status, {OrderDetail? order}) =>
+    OnlinePayment(id: 'p1', status: status, order: order);
+
+const _paidOrder = OrderDetail(
+  id: 'uuid-2',
+  orderNumber: 2001,
+  status: 'PENDING',
+  restaurantId: 'r1',
+  restaurantName: 'Pizza Place',
+  paymentMethod: 'EPS',
+  paymentStatus: 'PAID',
+);
 
 Future<void> _settle() => Future<void>.delayed(Duration.zero);
 
@@ -206,12 +252,14 @@ void main() {
   group('CheckoutBloc', () {
     late _FakeCartRepository repository;
     late _FakeCreateOrder createOrder;
+    late _FakePayments payments;
     late CheckoutBloc bloc;
 
     setUp(() {
       repository = _FakeCartRepository(_cart([]));
       createOrder = _FakeCreateOrder();
-      bloc = CheckoutBloc(repository, createOrder);
+      payments = _FakePayments();
+      bloc = CheckoutBloc(repository, createOrder, payments);
     });
     tearDown(() => bloc.close());
 
@@ -256,6 +304,110 @@ void main() {
         bloc.state.query,
         const CheckoutQuery(addressId: 'a1', promoCode: 'SAVE', tip: 20),
       );
+    });
+
+    group('online payment', () {
+      Future<void> payOnline() async {
+        bloc
+          ..add(const CheckoutStarted('a1', promoCode: 'SAVE'))
+          ..add(const CheckoutPaymentMethodChanged(PaymentMethods.online));
+        await _settle();
+        bloc.add(const CheckoutOrderSubmitted(specialInstructions: 'Ring'));
+        await _settle();
+      }
+
+      test('starts a payment instead of placing an order', () async {
+        await payOnline();
+
+        expect(createOrder.calls, 0);
+        expect(payments.started?.addressId, 'a1');
+        expect(payments.started?.promoCode, 'SAVE');
+        expect(payments.started?.specialInstructions, 'Ring');
+        expect(bloc.state.paymentStep, OnlinePaymentStep.awaitingCustomer);
+        expect(bloc.state.onlinePayment?.redirectUrl, 'https://eps.test/pay');
+        expect(bloc.state.isBusy, isTrue);
+      });
+
+      test('paid: the order is placed', () async {
+        payments.answers = [
+          _status(PaymentStatus.initiated),
+          _status(PaymentStatus.paid, order: _paidOrder),
+        ];
+        await payOnline();
+
+        bloc.add(const CheckoutPaymentReturned());
+        await _settle();
+        await _settle();
+
+        expect(bloc.state.placedOrder?.displayNumber, '#2001');
+        expect(bloc.state.paymentStep, OnlinePaymentStep.none);
+      });
+
+      test('cancelled: back to checkout without an order', () async {
+        payments.answers = [_status(PaymentStatus.cancelled)];
+        await payOnline();
+
+        bloc.add(const CheckoutPaymentReturned());
+        await _settle();
+        await _settle();
+
+        expect(bloc.state.paymentStep, OnlinePaymentStep.notPaid);
+        expect(bloc.state.placedOrder, isNull);
+        expect(bloc.state.isBusy, isFalse);
+      });
+
+      test('no confirmation in time: still pending', () async {
+        payments.answers = [_status(PaymentStatus.initiated)];
+        await payOnline();
+
+        bloc.add(const CheckoutPaymentReturned());
+        await _settle();
+        await _settle();
+
+        expect(bloc.state.paymentStep, OnlinePaymentStep.stillPending);
+      });
+
+      test('no answer at all: still pending, not an error', () async {
+        payments.confirmError = const NetworkException();
+        await payOnline();
+
+        bloc.add(const CheckoutPaymentReturned());
+        await _settle();
+        await _settle();
+
+        expect(bloc.state.paymentStep, OnlinePaymentStep.stillPending);
+      });
+
+      test('a return without a started payment is ignored', () async {
+        bloc.add(const CheckoutPaymentReturned());
+        await _settle();
+
+        expect(bloc.state.paymentStep, OnlinePaymentStep.none);
+      });
+
+      test('online payment unavailable: switches to cash', () async {
+        payments.startError = const ServerException(
+          'Online payment is not available',
+          503,
+          null,
+          'PAYMENT_UNAVAILABLE',
+        );
+        await payOnline();
+
+        expect(bloc.state.placeFailure?.isPaymentUnavailable, isTrue);
+        expect(bloc.state.paymentMethod, PaymentMethods.cash);
+        expect(bloc.state.paymentStep, OnlinePaymentStep.none);
+      });
+
+      test('a refused start keeps the method and reports it', () async {
+        payments.startError = const BadRequestException(
+          'Add a phone number to pay online',
+        );
+        await payOnline();
+
+        expect(bloc.state.placeFailure?.message, contains('phone'));
+        expect(bloc.state.paymentMethod, PaymentMethods.online);
+      });
     });
   });
 }

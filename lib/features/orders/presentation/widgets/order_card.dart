@@ -44,8 +44,7 @@ class OrderCard extends StatelessWidget {
                   ),
                 ),
                 if (isScheduled)
-                  _buildActionButton(
-                    context: context,
+                  _ActionButton(
                     text: context.l10n.orderIn(
                       AppDateFormatter.formatRemainingTime(order.scheduledFor),
                     ),
@@ -53,16 +52,14 @@ class OrderCard extends StatelessWidget {
                   )
                 else if (order.status == 'DELIVERED') ...[
                   if (order.canReview)
-                    _buildActionButton(
-                      context: context,
+                    _ActionButton(
                       text: context.l10n.rateOrder,
                       onTap: () =>
                           context.push(RoutePaths.rateOrder, extra: order),
                       isPrimary: false,
                     ),
                   SizedBox(width: 8.w),
-                  _buildActionButton(
-                    context: context,
+                  _ActionButton(
                     text: context.l10n.orderAgain,
                     onTap: order.restaurantId.isEmpty
                         ? null
@@ -71,8 +68,7 @@ class OrderCard extends StatelessWidget {
                           ),
                   ),
                 ] else if (order.status != 'CANCELLED')
-                  _buildActionButton(
-                    context: context,
+                  _ActionButton(
                     text: context.l10n.trackOrder2,
                     onTap: () => context.push(RoutePaths.tracking(order.id)),
                   ),
@@ -83,14 +79,24 @@ class OrderCard extends StatelessWidget {
       ),
     );
   }
+}
 
-  Widget _buildActionButton({
-    required BuildContext context,
-    required String text,
-    VoidCallback? onTap,
-    bool isPrimary = true,
-    IconData? icon,
-  }) {
+class _ActionButton extends StatelessWidget {
+  const _ActionButton({
+    required this.text,
+    this.onTap,
+    this.isPrimary = true,
+    this.icon,
+  });
+
+  final String text;
+  final VoidCallback? onTap;
+  final bool isPrimary;
+  final IconData? icon;
+
+  @override
+  Widget build(BuildContext context) {
+    final icon = this.icon;
     return CustomContainer(
       onTap: onTap,
       radiusAll: 38.r,

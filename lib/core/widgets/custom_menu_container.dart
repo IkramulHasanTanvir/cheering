@@ -1,8 +1,8 @@
+import 'package:cheering/core/theme/app_text_theme.dart';
 import 'package:cheering/core/l10n/l10n.dart';
 import 'package:flutter/material.dart';
 import 'package:flutter_screenutil/flutter_screenutil.dart';
 import 'package:cheering/core/theme/app_theme_colors.dart';
-import 'package:cheering/core/utils/assets/fonts.gen.dart';
 
 class CustomMenuContainer extends StatefulWidget {
   const CustomMenuContainer({
@@ -147,10 +147,8 @@ class _MenuContent extends StatelessWidget {
                 padding: EdgeInsets.all(16.r),
                 child: Text(
                   context.l10n.noOptionsAvailable,
-                  style: TextStyle(
-                    color: colors.textPlaceholder,
-                    fontSize: 14.sp,
-                    fontFamily: FontFamily.sFPro,
+                  style: context.textTheme.bodyMedium.withColor(
+                    colors.textPlaceholder,
                   ),
                 ),
               )
@@ -177,10 +175,8 @@ class _MenuContent extends StatelessWidget {
                         item,
                         maxLines: 1,
                         overflow: TextOverflow.ellipsis,
-                        style: TextStyle(
-                          color: context.colors.textPrimary,
-                          fontSize: 14.sp,
-                          fontFamily: FontFamily.sFPro,
+                        style: context.textTheme.bodyMedium.withColor(
+                          context.colors.textPrimary,
                         ),
                       ),
                     ),

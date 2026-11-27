@@ -1,6 +1,5 @@
 import 'package:cheering/core/theme/app_text_theme.dart';
 import 'package:cheering/core/router/route_paths.dart';
-import 'package:cheering/core/utils/assets/fonts.gen.dart';
 import 'package:cheering/core/widgets/widgets.dart';
 import 'package:cheering/features/food/domain/entities/reel.dart';
 import 'package:flutter/material.dart';
@@ -70,9 +69,9 @@ class ReelItemView extends StatelessWidget {
                       Expanded(
                         child: Text(
                           reel.restaurant.name,
-                          style: context.textTheme.titleSmall
-                              .withColor(context.colors.white)
-                              ?.copyWith(fontSize: 16.sp),
+                          style: context.textTheme.titleMedium.withColor(
+                            context.colors.white,
+                          ),
                           maxLines: 1,
                           overflow: TextOverflow.ellipsis,
                         ),
@@ -118,11 +117,8 @@ class ReelItemView extends StatelessWidget {
                   SizedBox(height: 12.h),
                   Text.rich(
                     TextSpan(
-                      style: TextStyle(
-                        fontSize: 12.sp,
-                        fontWeight: FontWeight.w500,
-                        color: context.colors.white,
-                        fontFamily: FontFamily.sFPro,
+                      style: context.textTheme.labelMedium.withColor(
+                        context.colors.white,
                       ),
                       children: [
                         WidgetSpan(

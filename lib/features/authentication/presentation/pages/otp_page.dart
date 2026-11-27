@@ -91,7 +91,7 @@ class _OtpPageState extends State<OtpPage> {
               curr.action == AuthAction.forgotPassword),
       listener: (context, state) {
         ToastMessageHelper.show(
-          state.failure?.message ?? 'Failed to resend code',
+          state.failure?.localized(context.l10n) ?? context.l10n.errorGeneric,
         );
       },
       child: SliverScaffold(
@@ -138,7 +138,9 @@ class _OtpPageState extends State<OtpPage> {
                     behavior: HitTestBehavior.opaque,
                     onTap: () => _onResend(context),
                     child: Text(
-                      isCounting ? 'Resend in (${seconds}s)' : 'Resend Code',
+                      isCounting
+                          ? context.l10n.resendIn(seconds)
+                          : context.l10n.resendCode,
                       style: context.textTheme.titleSmall.withColor(
                         isCounting
                             ? context.colors.textPlaceholder

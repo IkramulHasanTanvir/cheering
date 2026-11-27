@@ -42,6 +42,13 @@ abstract final class AppAuthGuard {
       return location == RoutePaths.splash ? null : RoutePaths.splash;
     }
 
+    // EPS's deep link (crshop://payment?payment_id=…) reached the router
+    // instead of the payment WebView: show the orders, where a paid order
+    // appears. Nothing in the link is trusted.
+    if (state.uri.queryParameters.containsKey('payment_id')) {
+      return isAuth ? RoutePaths.ordersTab : RoutePaths.foodTab;
+    }
+
     if (location == RoutePaths.splash) {
       return notifier.isOnboardingSeen
           ? RoutePaths.foodTab

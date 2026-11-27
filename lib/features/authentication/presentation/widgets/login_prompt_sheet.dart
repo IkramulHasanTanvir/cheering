@@ -11,8 +11,8 @@ class LoginPromptSheet extends StatelessWidget {
   const LoginPromptSheet({
     super.key,
     required this.currentPath,
-    this.title = 'Login Required',
-    this.subtitle = 'Please log in or sign up to continue.',
+    required this.title,
+    required this.subtitle,
   });
   final String title;
   final String subtitle;
@@ -26,8 +26,8 @@ class LoginPromptSheet extends StatelessWidget {
       backgroundColor: Colors.transparent,
       builder: (context) => LoginPromptSheet(
         currentPath: path,
-        title: title ?? 'Login Required',
-        subtitle: subtitle ?? 'Please log in or sign up to continue.',
+        title: title ?? context.l10n.loginRequired,
+        subtitle: subtitle ?? context.l10n.loginRequiredSubtitle,
       ),
     );
   }

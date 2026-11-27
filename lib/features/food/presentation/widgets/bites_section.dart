@@ -24,7 +24,7 @@ class BitesSection extends StatelessWidget {
           children: [
             SectionHeaderWidget(
               title: context.l10n.bites,
-              tapLabel: 'Watch',
+              tapLabel: context.l10n.watch,
               subtitle: context.l10n.discoverWhatEveryoneSEating,
               onTap: () {
                 context.push(

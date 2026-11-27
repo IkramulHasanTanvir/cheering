@@ -1,6 +1,8 @@
 import 'package:equatable/equatable.dart';
+import 'package:meta/meta.dart';
 
-class RestaurantsQuery extends Equatable {
+@immutable
+final class RestaurantsQuery extends Equatable {
   const RestaurantsQuery({
     this.lat,
     this.lng,
@@ -56,21 +58,6 @@ class RestaurantsQuery extends Equatable {
       limit: limit ?? this.limit,
       offset: offset ?? this.offset,
     );
-  }
-
-  Map<String, dynamic> toMap() {
-    final map = <String, dynamic>{'limit': limit, 'offset': offset};
-    if (lat != null && lat != 0) map['lat'] = lat;
-    if (lng != null && lng != 0) map['lng'] = lng;
-    if (radius != null) map['radius'] = radius;
-    if (cuisine != null) map['cuisine'] = cuisine;
-    if (category != null) map['category'] = category;
-    if (isOpen != null) map['is_open'] = isOpen;
-    if (sort != null) map['sort'] = sort;
-    if (maxDeliveryFee != null) map['max_delivery_fee'] = maxDeliveryFee;
-    if (minRating != null) map['min_rating'] = minRating;
-    if (q != null) map['q'] = q;
-    return map;
   }
 
   @override

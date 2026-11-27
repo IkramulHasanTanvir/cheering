@@ -1,4 +1,5 @@
 import 'package:equatable/equatable.dart';
+import 'package:meta/meta.dart';
 
 enum SearchSort { relevance, priceLowToHigh, rating, deliveryTime }
 
@@ -6,7 +7,8 @@ enum SearchPriceRange { any, under200, under300, from200to500, over500 }
 
 enum SearchDietary { any, healthy, vegetarian, spicy }
 
-class SearchFilterSelection extends Equatable {
+@immutable
+final class SearchFilterSelection extends Equatable {
   const SearchFilterSelection({
     this.sort = SearchSort.relevance,
     this.priceRange = SearchPriceRange.any,

@@ -1,6 +1,7 @@
 import 'package:flutter_test/flutter_test.dart';
 import 'package:cheering/features/food/data/codecs/food_codecs.dart';
 import 'package:cheering/features/food/domain/entities/reels_query.dart';
+import 'package:cheering/features/food/data/codecs/food_query_params.dart';
 
 void main() {
   final sampleJson = {

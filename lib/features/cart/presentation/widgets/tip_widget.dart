@@ -68,7 +68,7 @@ class _TipWidgetState extends State<TipWidget> {
                 final tipAmount = tipOptions[index];
                 final isSelected = widget.selectedTip == tipAmount;
                 final text = tipAmount == 0
-                    ? 'Not now'
+                    ? context.l10n.notNow
                     : '৳${tipAmount.toInt()}';
                 return Padding(
                   padding: EdgeInsets.symmetric(vertical: 8.w),
@@ -86,13 +86,11 @@ class _TipWidgetState extends State<TipWidget> {
                           : context.colors.borderSecondary,
                       child: Text(
                         text,
-                        style: context.textTheme.labelLarge
-                            .withColor(
-                              isSelected
-                                  ? context.colors.white
-                                  : context.colors.textPrimary,
-                            )
-                            ?.copyWith(fontSize: 12.w),
+                        style: context.textTheme.labelMedium.withColor(
+                          isSelected
+                              ? context.colors.white
+                              : context.colors.textPrimary,
+                        ),
                       ),
                     ),
                   ),

@@ -32,6 +32,7 @@ class BillDetailsCard extends StatelessWidget {
 
   @override
   Widget build(BuildContext context) {
+    final l10n = context.l10n;
     return Column(
       crossAxisAlignment: CrossAxisAlignment.start,
       mainAxisSize: MainAxisSize.min,
@@ -57,72 +58,55 @@ class BillDetailsCard extends StatelessWidget {
           ],
           child: Column(
             children: [
-              if (grandTotal == null)
-                _buildBillRow(context, 'Total Items', '$itemCount'),
+              if (grandTotal == null) _BillRow(l10n.totalItems, '$itemCount'),
               if (grandTotal == null && minOrderAmount > 0)
-                _buildBillRow(
-                  context,
-                  'Min Order Amount',
+                _BillRow(
+                  l10n.minOrderAmount,
                   '৳${minOrderAmount.toStringAsFixed(0)}',
                 ),
-              _buildBillRow(
-                context,
-                grandTotal != null ? 'Item total' : 'Subtotal',
+              _BillRow(
+                grandTotal != null ? l10n.itemTotal : l10n.subtotal,
                 '৳${itemTotal.toStringAsFixed(0)}',
                 valueColor: grandTotal != null
                     ? context.colors.textPrimary
                     : context.colors.primary,
               ),
               if (deliveryFee != null)
-                _buildBillRow(
-                  context,
-                  'Delivery fee',
+                _BillRow(
+                  l10n.deliveryFee,
                   deliveryFee! == 0
-                      ? 'Free'
+                      ? l10n.free
                       : '৳${deliveryFee!.toStringAsFixed(0)}',
                   valueColor: deliveryFee! == 0 ? context.colors.success : null,
                 ),
               if (deliveryDiscount != null && deliveryDiscount! > 0)
-                _buildBillRow(
-                  context,
-                  'Delivery discount',
+                _BillRow(
+                  l10n.deliveryDiscount,
                   '-৳${deliveryDiscount!.toStringAsFixed(0)}',
                 ),
               if (priorityFee != null && priorityFee! > 0)
-                _buildBillRow(
-                  context,
-                  'Priority fee',
+                _BillRow(
+                  l10n.priorityFee,
                   '৳${priorityFee!.toStringAsFixed(0)}',
                 ),
               if (taxAmount != null && taxAmount! > 0)
-                _buildBillRow(
-                  context,
-                  'Tax',
-                  '৳${taxAmount!.toStringAsFixed(0)}',
-                ),
+                _BillRow(l10n.tax, '৳${taxAmount!.toStringAsFixed(0)}'),
               if (platformFee != null && platformFee! > 0)
-                _buildBillRow(
-                  context,
-                  'Platform fee',
+                _BillRow(
+                  l10n.platformFee,
                   '৳${platformFee!.toStringAsFixed(0)}',
                 ),
               if (tip != null && tip! > 0)
-                _buildBillRow(
-                  context,
-                  'Rider tip',
-                  '৳${tip!.toStringAsFixed(0)}',
-                ),
+                _BillRow(l10n.riderTip, '৳${tip!.toStringAsFixed(0)}'),
               if (discount != null && discount! > 0)
-                _buildBillRow(
-                  context,
-                  'Discount',
+                _BillRow(
+                  l10n.discount,
                   '-৳${discount!.toStringAsFixed(0)}',
                   valueColor: context.colors.success,
                 ),
               if (grandTotal != null)
-                _buildBillRow(
-                  context,
-                  'Grand Total',
+                _BillRow(
+                  l10n.grandTotal,
                   '৳${grandTotal!.toStringAsFixed(0)}',
                   valueColor: context.colors.primary,
                   fontWeight: FontWeight.w600,
@@ -133,14 +117,18 @@ class BillDetailsCard extends StatelessWidget {
       ],
     );
   }
+}
 
-  Widget _buildBillRow(
-    BuildContext context,
-    String title,
-    String amount, {
-    FontWeight? fontWeight,
-    Color? valueColor,
-  }) {
+class _BillRow extends StatelessWidget {
+  const _BillRow(this.title, this.amount, {this.fontWeight, this.valueColor});
+
+  final String title;
+  final String amount;
+  final FontWeight? fontWeight;
+  final Color? valueColor;
+
+  @override
+  Widget build(BuildContext context) {
     return CustomContainer(
       paddingAll: 16.r,
       border: Border(bottom: BorderSide(color: context.colors.borderTertiary)),

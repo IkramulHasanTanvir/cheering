@@ -7,7 +7,7 @@ class CustomDialog extends StatelessWidget {
   const CustomDialog({
     super.key,
     required this.title,
-    this.buttonLabel = 'Confirm',
+    this.buttonLabel,
     required this.onTapButton,
     this.buttonBgColor,
     this.buttonLabelColor = Colors.white,
@@ -72,7 +72,7 @@ class CustomDialog extends StatelessWidget {
                   backgroundColor: resolvedBgColor,
                   foregroundColor: buttonLabelColor,
                   onPressed: isLoading ? null : onTapButton.call,
-                  label: buttonLabel!,
+                  label: buttonLabel ?? context.l10n.confirm,
                 ),
               ],
             ),

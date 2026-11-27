@@ -14,21 +14,29 @@ class OrderDetailsLoadingWidget extends StatelessWidget {
       child: Column(
         crossAxisAlignment: CrossAxisAlignment.start,
         children: [
-          _box(height: 180.w),
+          _Box(height: 180.w),
           SizedBox(height: 20.w),
-          _box(width: 110.w, height: 16.w),
+          _Box(width: 110.w, height: 16.w),
           SizedBox(height: 12.w),
-          _box(height: 100.w),
+          _Box(height: 100.w),
           SizedBox(height: 20.w),
-          _box(width: 110.w, height: 16.w),
+          _Box(width: 110.w, height: 16.w),
           SizedBox(height: 12.w),
-          _box(height: 160.w),
+          _Box(height: 160.w),
         ],
       ),
     );
   }
+}
 
-  Widget _box({double? width, required double height}) {
+class _Box extends StatelessWidget {
+  const _Box({this.width, required this.height});
+
+  final double? width;
+  final double height;
+
+  @override
+  Widget build(BuildContext context) {
     return Container(
       width: width ?? double.infinity,
       height: height,

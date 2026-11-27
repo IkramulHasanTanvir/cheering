@@ -44,7 +44,7 @@ class AboutUsPage extends StatelessWidget {
         Padding(
           padding: EdgeInsets.only(top: 12.w),
           child: Text(
-            'Version 1.0.0',
+            context.l10n.appVersion('1.0.0'),
             style: context.textTheme.labelLarge.withColor(
               context.colors.textTertiary,
             ),

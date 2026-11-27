@@ -66,7 +66,8 @@ class _AccountSettingsPageState extends State<AccountSettingsPage> {
             break;
           case UpdateProfileStatus.failure:
             ToastMessageHelper.show(
-              state.failure?.message ?? 'Failed to update profile',
+              state.failure?.localized(context.l10n) ??
+                  context.l10n.errorGeneric,
             );
             context.read<ProfileBloc>().add(const ProfileSaveReset());
             break;
@@ -78,7 +79,8 @@ class _AccountSettingsPageState extends State<AccountSettingsPage> {
         switch (state.uploadStatus) {
           case ProfileUploadStatus.failure:
             ToastMessageHelper.show(
-              state.failure?.message ?? 'Failed to upload image',
+              state.failure?.localized(context.l10n) ??
+                  context.l10n.errorGeneric,
             );
             context.read<ProfileBloc>().add(const AvatarUploadReset());
             break;
@@ -118,13 +120,13 @@ class _AccountSettingsPageState extends State<AccountSettingsPage> {
             key: _formKey,
             child: Column(
               children: [
-                CustomTextField(
+                AppTextField(
                   labelText: context.l10n.fullName,
                   controller: _nameController,
                   hintText: 'e.g. Tanvir Hridoy',
                 ),
                 SizedBox(height: 12.w),
-                CustomTextField(
+                AppTextField(
                   labelText: context.l10n.emailLabel,
                   controller: _emailController,
                   hintText: 'example@gmail.com',
@@ -132,7 +134,7 @@ class _AccountSettingsPageState extends State<AccountSettingsPage> {
                   enabled: false,
                 ),
                 SizedBox(height: 12.w),
-                CustomTextField(
+                AppTextField(
                   labelText: context.l10n.phoneLabel,
                   controller: _phoneController,
                   hintText: '01*************',

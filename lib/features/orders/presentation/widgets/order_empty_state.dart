@@ -20,8 +20,8 @@ class OrderEmptyState extends StatelessWidget {
             Assets.icons.emptyOrder.svg(),
             SizedBox(height: 20.w),
             Text(
-              message ?? 'No orders',
-              style: context.textTheme.titleSmall?.copyWith(fontSize: 16),
+              message ?? context.l10n.noOrderYet,
+              style: context.textTheme.titleMedium,
               textAlign: TextAlign.center,
               maxLines: 1,
               overflow: TextOverflow.ellipsis,

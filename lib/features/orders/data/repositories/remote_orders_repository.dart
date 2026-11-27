@@ -7,6 +7,7 @@ import 'package:cheering/features/orders/data/sources/orders_remote_source.dart'
 import 'package:cheering/features/orders/domain/entities/order.dart';
 import 'package:cheering/features/orders/domain/entities/order_requests.dart';
 import 'package:cheering/features/orders/domain/repositories/orders_repository.dart';
+import 'package:cheering/features/orders/data/codecs/orders_query_params.dart';
 
 final class RemoteOrdersRepository implements OrdersRepository {
   const RemoteOrdersRepository(this._source, this._cache);

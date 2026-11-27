@@ -22,13 +22,15 @@ class SupportPage extends StatelessWidget {
       ),
       bodyList: [
         SizedBox(height: 16.w),
-        CustomTextField(
+        AppTextField(
           prefixIcon: Assets.icons.search.svg(),
-          fillColor: context.colors.bgSecondary,
-          borderRadius: 99.r,
-          borderColor: context.colors.bgSecondary,
           hintText: context.l10n.searchForHelp,
           validatorType: null,
+          style: FieldStyle(
+            fillColor: context.colors.bgSecondary,
+            borderRadius: 99.r,
+            borderColor: context.colors.bgSecondary,
+          ),
         ),
         SizedBox(height: 24.w),
         ...faqs.asMap().entries.map((entry) {

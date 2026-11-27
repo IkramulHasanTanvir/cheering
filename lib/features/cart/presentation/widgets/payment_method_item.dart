@@ -1,5 +1,6 @@
 import 'package:cheering/core/l10n/l10n.dart';
 import 'package:cheering/core/utils/assets/assets.gen.dart';
+import 'package:cheering/features/payments/payments.dart';
 import 'package:flutter/material.dart';
 import 'package:flutter_screenutil/flutter_screenutil.dart';
 
@@ -26,20 +27,15 @@ class PaymentMethodItem {
     PaymentMethodItem(
       title: (l) => l.cashOnDelivery,
       subtitle: (l) => l.payWhenYourOrderArrives,
-      backendValue: 'COD',
+      backendValue: PaymentMethods.cash,
       icon: Assets.images.cash.image(height: 24.w, width: 24.w),
     ),
-    // PaymentMethodItem(
-    //   title: 'bKash',
-    //   subtitle: '01XXX-XXXXXX',
-    //   backendValue: 'BKASH',
-    //   icon: Assets.icons.bikash.svg(),
-    // ),
-    // PaymentMethodItem(
-    //   title: 'Visa/Mastercard',
-    //   subtitle: 'Visa •••• 4242',
-    //   backendValue: 'CARD',
-    //   icon: Assets.icons.visa.svg(),
-    // ),
+    // bKash, Nagad, Rocket and cards: the customer picks one on EPS's page.
+    PaymentMethodItem(
+      title: (l) => l.payOnline,
+      subtitle: (l) => l.payOnlineSubtitle,
+      backendValue: PaymentMethods.online,
+      icon: Assets.icons.profilePayment.svg(height: 24.w, width: 24.w),
+    ),
   ];
 }

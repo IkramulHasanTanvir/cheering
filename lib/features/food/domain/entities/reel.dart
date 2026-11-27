@@ -1,8 +1,10 @@
 import 'package:equatable/equatable.dart';
+import 'package:meta/meta.dart';
 import 'package:cheering/features/food/domain/entities/menu.dart';
 import 'package:cheering/features/food/domain/entities/restaurant.dart';
 
-class ReelsPageInfo extends Equatable {
+@immutable
+final class ReelsPageInfo extends Equatable {
   const ReelsPageInfo({
     required this.total,
     required this.limit,
@@ -20,7 +22,8 @@ class ReelsPageInfo extends Equatable {
   List<Object?> get props => [total, limit, offset, page, hasMore];
 }
 
-class Reel extends Equatable {
+@immutable
+final class Reel extends Equatable {
   const Reel({
     required this.id,
     required this.videoUrl,
@@ -53,7 +56,8 @@ class Reel extends Equatable {
   ];
 }
 
-class ReelsPage extends Equatable {
+@immutable
+final class ReelsPage extends Equatable {
   const ReelsPage({required this.reels, required this.meta});
   final List<Reel> reels;
   final ReelsPageInfo meta;

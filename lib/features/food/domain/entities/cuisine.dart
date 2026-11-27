@@ -1,6 +1,8 @@
 import 'package:equatable/equatable.dart';
+import 'package:meta/meta.dart';
 
-class Cuisine extends Equatable {
+@immutable
+final class Cuisine extends Equatable {
   const Cuisine({
     required this.name,
     required this.restaurantCount,

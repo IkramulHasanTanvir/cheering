@@ -1,12 +1,14 @@
-abstract final class RateOrderHelper {
-  static const List<String> tags = [
-    'Great taste',
-    'Fast delivery',
-    'Good packaging',
-    'Accurate order',
-    'Friendly rider',
-  ];
+import 'package:cheering/core/l10n/l10n.dart';
 
+abstract final class RateOrderHelper {
+  /// Quick tags a customer can pick when rating, in the current language.
+  static List<String> tags(AppLocalizations l10n) => [
+    l10n.tagGreatTaste,
+    l10n.tagFastDelivery,
+    l10n.tagGoodPackaging,
+    l10n.tagAccurateOrder,
+    l10n.tagFriendlyRider,
+  ];
   static int calculateDeliveryMinutes(
     DateTime? placedAt,
     DateTime? deliveredAt,

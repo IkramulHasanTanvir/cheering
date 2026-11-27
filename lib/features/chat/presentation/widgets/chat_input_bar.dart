@@ -48,14 +48,16 @@ class _ChatInputBarState extends State<ChatInputBar> {
       child: Row(
         children: [
           Expanded(
-            child: CustomTextField(
-              contentPaddingVertical: 12.w,
-              borderColor: context.colors.bgSecondary,
-              validator: (_) => null,
-              fillColor: context.colors.bgSecondary,
+            child: AppTextField(
+              validatorType: null,
               controller: _controller,
               onTap: widget.onInputTap,
               hintText: context.l10n.typeAMessage,
+              style: FieldStyle(
+                verticalPadding: 12.w,
+                borderColor: context.colors.bgSecondary,
+                fillColor: context.colors.bgSecondary,
+              ),
             ),
           ),
           SizedBox(width: 12.w),

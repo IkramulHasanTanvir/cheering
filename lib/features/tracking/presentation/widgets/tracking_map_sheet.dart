@@ -78,14 +78,14 @@ class _TrackingMapSheetState extends State<TrackingMapSheet> {
               ),
               SizedBox(height: 20.w),
               Text(
-                TrackingStatus.title(tracking),
+                TrackingStatus.title(tracking, context.l10n),
                 style: context.textTheme.titleSmall?.copyWith(fontSize: 18.r),
                 textAlign: TextAlign.center,
               ),
               Padding(
                 padding: EdgeInsets.only(top: 6.w),
                 child: Text(
-                  TrackingStatus.subtitle(tracking),
+                  TrackingStatus.subtitle(tracking, context.l10n),
                   style: context.textTheme.bodyMedium.withColor(
                     context.colors.textTertiary,
                   ),
@@ -105,9 +105,9 @@ class _TrackingMapSheetState extends State<TrackingMapSheet> {
               Text(context.l10n.myOrder, style: context.textTheme.titleMedium),
               Text(
                 context.l10n.details,
-                style: context.textTheme.labelLarge
-                    .withColor(context.colors.textTertiary)
-                    ?.copyWith(fontSize: 12.w),
+                style: context.textTheme.labelMedium.withColor(
+                  context.colors.textTertiary,
+                ),
               ),
             ],
           ),

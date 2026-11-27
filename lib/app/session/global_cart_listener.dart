@@ -1,3 +1,4 @@
+import 'package:cheering/core/l10n/l10n.dart';
 import 'package:flutter/material.dart';
 import 'package:flutter_bloc/flutter_bloc.dart';
 
@@ -16,7 +17,7 @@ class GlobalCartListener extends StatelessWidget {
       listenWhen: (previous, current) =>
           current.failure != null && current.failure != previous.failure,
       listener: (context, state) =>
-          ToastMessageHelper.show(state.failure!.message),
+          ToastMessageHelper.show(state.failure!.localized(context.l10n)),
       child: child,
     );
   }

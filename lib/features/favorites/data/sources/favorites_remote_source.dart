@@ -1,7 +1,7 @@
 import 'package:cheering/core/config/api_endpoints.dart';
 import 'package:cheering/core/network/api_result.dart';
 import 'package:cheering/core/network/i_api_client.dart';
-import 'package:cheering/features/food/food.dart';
+import 'package:cheering/features/food/food_data.dart';
 
 final class FavoritesRemoteSource {
   const FavoritesRemoteSource(this._client);

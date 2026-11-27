@@ -184,7 +184,11 @@ class _RestaurantDetailsPageState extends State<RestaurantDetailsPage> {
                 const MenuItemShimmer(count: 6),
               ],
               RestaurantDetailsStatus.failure => [
-                EmptyState(message: state.failure?.message ?? ''),
+                EmptyState(
+                  message:
+                      state.failure?.localized(context.l10n) ??
+                      context.l10n.errorGeneric,
+                ),
               ],
               RestaurantDetailsStatus.success => _buildMenuSections(
                 state.validMenuCategories,
@@ -232,13 +236,10 @@ class _RestaurantDetailsPageState extends State<RestaurantDetailsPage> {
                 style: context.textTheme.titleLarge,
               ).horizontal(16.w),
               SizedBox(height: 12.w),
-              ListView.separated(
-                physics: const NeverScrollableScrollPhysics(),
-                shrinkWrap: true,
-                padding: EdgeInsets.zero,
-                itemCount: category.items.length,
-                separatorBuilder: (context, index) => SizedBox(height: 16.w),
-                itemBuilder: (context, itemIndex) {
+              Column(
+                spacing: 16.w,
+                crossAxisAlignment: CrossAxisAlignment.stretch,
+                children: List.generate(category.items.length, (itemIndex) {
                   return CustomItemAnimator(
                     index: itemIndex,
                     animationType: CustomItemAnimationType.slide,
@@ -247,7 +248,7 @@ class _RestaurantDetailsPageState extends State<RestaurantDetailsPage> {
                       isRestaurantOpen: isRestaurantOpen,
                     ),
                   );
-                },
+                }),
               ),
               SizedBox(height: 24.w),
             ],

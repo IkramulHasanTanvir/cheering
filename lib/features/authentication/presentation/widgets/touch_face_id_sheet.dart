@@ -41,7 +41,9 @@ class _TouchFaceIdSheetState extends State<TouchFaceIdSheet> {
           case AuthStatus.success:
             Navigator.of(context).pop();
           case AuthStatus.failure:
-            final message = state.failure?.message ?? 'Biometric login failed.';
+            final message =
+                state.failure?.localized(context.l10n) ??
+                context.l10n.errorGeneric;
             ToastMessageHelper.show(message);
             final isCancel = message.toLowerCase().contains('cancel');
             if (!isCancel) {

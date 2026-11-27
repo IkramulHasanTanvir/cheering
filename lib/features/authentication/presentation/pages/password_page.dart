@@ -43,8 +43,8 @@ class _PasswordPageState extends State<PasswordPage> {
         switch ((state.status, state.action)) {
           case (AuthStatus.failure, AuthAction.login):
             ToastMessageHelper.show(
-              state.failure?.message ??
-                  'Login failed. Please check your credentials.',
+              state.failure?.localized(context.l10n) ??
+                  context.l10n.errorGeneric,
             );
           default:
             break;
@@ -64,7 +64,7 @@ class _PasswordPageState extends State<PasswordPage> {
           SizedBox(height: 16.w),
           Form(
             key: _formKey,
-            child: CustomTextField.password(
+            child: AppPasswordField(
               controller: _passwordController,
               labelText: context.l10n.passwordLabel,
               hintText: context.l10n.enterYourPassword,

@@ -1,10 +1,12 @@
 import 'package:equatable/equatable.dart';
+import 'package:meta/meta.dart';
 import 'package:cheering/features/food/domain/entities/feed_banner.dart';
 import 'package:cheering/features/food/domain/entities/food_category.dart';
 import 'package:cheering/features/food/domain/entities/cuisine.dart';
 import 'package:cheering/features/food/domain/entities/restaurant.dart';
 
-class HomeFreeDelivery extends Equatable {
+@immutable
+final class HomeFreeDelivery extends Equatable {
   const HomeFreeDelivery({
     required this.title,
     required this.minOrderAmount,
@@ -18,7 +20,8 @@ class HomeFreeDelivery extends Equatable {
   List<Object?> get props => [title, minOrderAmount, endsAt];
 }
 
-class HomeFeed extends Equatable {
+@immutable
+final class HomeFeed extends Equatable {
   const HomeFeed({
     this.banners = const [],
     this.freeDelivery,

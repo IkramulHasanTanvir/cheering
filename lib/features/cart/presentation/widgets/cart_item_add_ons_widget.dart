@@ -38,14 +38,28 @@ class CartItemAddOnsWidget extends StatelessWidget {
                 ),
               ),
             ),
-            ...addOns.map((addOn) => _buildAddOnItem(context, addOn)),
+            ...addOns.map(
+              (addOn) => _AddOnRow(
+                addOn: addOn,
+                onQuantityChanged: (quantity) =>
+                    onUpdateAddOnQuantity?.call(addOn.id, quantity),
+              ),
+            ),
           ],
         ),
       ),
     );
   }
+}
 
-  Widget _buildAddOnItem(BuildContext context, CartAddOn addOn) {
+class _AddOnRow extends StatelessWidget {
+  const _AddOnRow({required this.addOn, required this.onQuantityChanged});
+
+  final CartAddOn addOn;
+  final ValueChanged<int> onQuantityChanged;
+
+  @override
+  Widget build(BuildContext context) {
     return Padding(
       padding: EdgeInsets.symmetric(vertical: 4.w),
       child: Row(
@@ -70,12 +84,8 @@ class CartItemAddOnsWidget extends StatelessWidget {
           ),
           QuantityButton.small(
             count: addOn.quantity,
-            onIncrement: () {
-              onUpdateAddOnQuantity?.call(addOn.id, addOn.quantity + 1);
-            },
-            onDecrement: () {
-              onUpdateAddOnQuantity?.call(addOn.id, addOn.quantity - 1);
-            },
+            onIncrement: () => onQuantityChanged(addOn.quantity + 1),
+            onDecrement: () => onQuantityChanged(addOn.quantity - 1),
           ),
         ],
       ),

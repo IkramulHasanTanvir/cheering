@@ -13,6 +13,7 @@ import 'package:cheering/features/food/domain/entities/restaurant.dart';
 import 'package:cheering/features/food/domain/entities/restaurants_query.dart';
 import 'package:cheering/features/food/domain/repositories/food_repository.dart';
 import 'package:cheering/shared/location/delivery_location.dart';
+import 'package:cheering/features/food/data/codecs/food_query_params.dart';
 
 final class RemoteFoodRepository implements FoodRepository {
   const RemoteFoodRepository(this._source, this._cache, this._location);

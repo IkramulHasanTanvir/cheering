@@ -1,3 +1,4 @@
+import 'package:cheering/core/theme/app_text_theme.dart';
 import 'package:flutter/material.dart';
 import 'package:flutter_screenutil/flutter_screenutil.dart';
 import 'package:cheering/core/theme/app_theme_colors.dart';
@@ -47,10 +48,8 @@ class _TrailingDropdownState extends State<TrailingDropdown> {
         elevation: 2,
         dropdownColor: context.colors.bgSecondary,
         borderRadius: BorderRadius.circular(12.r),
-        style: TextStyle(
-          fontSize: 14.r,
-          fontWeight: FontWeight.w500,
-          color: context.colors.textSecondary,
+        style: context.textTheme.labelLarge.withColor(
+          context.colors.textSecondary,
         ),
         onChanged: (String? newValue) {
           if (newValue != null) {

@@ -98,28 +98,16 @@ class CustomNetworkImage extends StatelessWidget {
     );
   }
 
-  Widget _withPreview(
-    BuildContext ctx, {
-    required Widget child,
-    required ImageProvider provider,
-  }) {
-    if (!_enablePreview) return child;
-    return GestureDetector(
-      onTap: () => _openPreview(ctx, provider),
-      child: Hero(tag: _heroTag, child: child),
-    );
-  }
-
   // ── Build ──────────────────────────────────────────────────────────────────
 
   @override
   Widget build(BuildContext context) {
     if (imageFile != null) {
-      return _withPreview(
-        context,
+      return _Preview(
+        image: this,
         provider: FileImage(imageFile!),
-        child: _container(
-          null,
+        child: _ImageBox(
+          image: this,
           fileChild: Image.file(imageFile!, fit: fit ?? BoxFit.cover),
         ),
       );
@@ -139,38 +127,24 @@ class CustomNetworkImage extends StatelessWidget {
         fadeInDuration: Duration.zero,
         fadeOutDuration: Duration.zero,
 
-        imageBuilder: (ctx, provider) =>
-            _withPreview(ctx, provider: provider, child: _container(provider)),
+        imageBuilder: (ctx, provider) => _Preview(
+          image: this,
+          provider: provider,
+          child: _ImageBox(image: this, provider: provider),
+        ),
         placeholder: (_, _) => Shimmer.fromColors(
           baseColor: Colors.grey.shade200,
           highlightColor: Colors.grey.shade50,
-          child: _container(null, shimmer: true),
+          child: _ImageBox(image: this, shimmer: true),
         ),
         errorWidget: (_, _, err) {
           debugPrint('❌ Image load error: $err');
-          return _fallback();
+          return _Fallback(image: this);
         },
       );
     }
 
-    return _fallback();
-  }
-
-  // ── Private builders ───────────────────────────────────────────────────────
-
-  Widget _container(
-    ImageProvider? provider, {
-    bool shimmer = false,
-    Widget? fileChild,
-  }) {
-    return Container(
-      height: height,
-      width: width,
-      decoration: _decoration(provider: provider, shimmer: shimmer),
-      child: fileChild != null
-          ? ClipRRect(borderRadius: _radius, child: fileChild)
-          : child,
-    );
+    return _Fallback(image: this);
   }
 
   BoxDecoration _decoration({ImageProvider? provider, bool shimmer = false}) {
@@ -199,20 +173,78 @@ class CustomNetworkImage extends StatelessWidget {
           : null,
     );
   }
+}
 
-  Widget _fallback() {
+/// Opens a full-screen preview on tap when the image allows it.
+class _Preview extends StatelessWidget {
+  const _Preview({
+    required this.image,
+    required this.provider,
+    required this.child,
+  });
+
+  final CustomNetworkImage image;
+  final ImageProvider provider;
+  final Widget child;
+
+  @override
+  Widget build(BuildContext context) {
+    if (!image._enablePreview) return child;
+    return GestureDetector(
+      onTap: () => image._openPreview(context, provider),
+      child: Hero(tag: image._heroTag, child: child),
+    );
+  }
+}
+
+/// The sized, decorated box the picture is painted into.
+class _ImageBox extends StatelessWidget {
+  const _ImageBox({
+    required this.image,
+    this.provider,
+    this.shimmer = false,
+    this.fileChild,
+  });
+
+  final CustomNetworkImage image;
+  final ImageProvider? provider;
+  final bool shimmer;
+  final Widget? fileChild;
+
+  @override
+  Widget build(BuildContext context) {
+    final fileChild = this.fileChild;
+    return Container(
+      height: image.height,
+      width: image.width,
+      decoration: image._decoration(provider: provider, shimmer: shimmer),
+      child: fileChild != null
+          ? ClipRRect(borderRadius: image._radius, child: fileChild)
+          : image.child,
+    );
+  }
+}
+
+/// Shown when there is no image or it failed to load.
+class _Fallback extends StatelessWidget {
+  const _Fallback({required this.image});
+
+  final CustomNetworkImage image;
+
+  @override
+  Widget build(BuildContext context) {
     return Container(
       alignment: Alignment.center,
-      height: height,
-      width: width,
-      decoration: _decoration(),
+      height: image.height,
+      width: image.width,
+      decoration: image._decoration(),
       child: ClipRRect(
-        borderRadius: _radius,
+        borderRadius: image._radius,
         child:
-            fallbackAsset ??
+            image.fallbackAsset ??
             Assets.images.placeholder.image(
-              height: height,
-              width: width,
+              height: image.height,
+              width: image.width,
               fit: BoxFit.cover,
             ),
       ),

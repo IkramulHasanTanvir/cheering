@@ -33,14 +33,27 @@ core/         infrastructure only: network, cache, storage, theme, l10n, widgets
 5. **Nothing depends on `lib/app/`.** Core services that must reach the app
    (e.g. notification taps opening a screen) receive a callback set in
    `bootstrap()`.
-4. **Features talk through their barrel.** Another feature may import only
-   `package:cheering/features/<name>/<name>.dart`, never its internals.
+4. **Features talk through their barrels, one per layer.** Another feature
+   never imports internals. Which barrel depends on who is importing:
+
+   | Importing layer | Barrel | Exports |
+   |---|---|---|
+   | domain | `<name>_domain.dart` | entities and repository interfaces |
+   | data | `<name>_data.dart` (or `_domain`) | the domain barrel plus codecs |
+   | presentation, routes, modules | `<name>.dart` | everything public, incl. widgets |
+
+   The full barrel exports widgets, routes and DI, so a domain importing it
+   would depend on Flutter through the back door. Add `_domain`/`_data`
+   barrels only to features other features' domain or data need (today:
+   food, authentication). `lib/shared` imports no feature.
 
 ## Feature template
 
 ```
 features/<name>/
 ├── <name>.dart              barrel: the feature's public API (exports only)
+├── <name>_domain.dart       optional: domain-only barrel for other domains
+├── <name>_data.dart         optional: domain + codecs for other data layers
 ├── <name>_module.dart       registers the feature in GetIt
 ├── <name>_routes.dart       GoRoutes, a `<name>TabRoute` for shell tabs, and
 │                            the argument classes its routes take
@@ -172,9 +185,10 @@ final class CartBloc extends Bloc<CartEvent, CartState> {
 ```
 
 - Events are `sealed`/`final` and named in the past tense (what happened).
-- Every handler declares a transformer: `restartable()` for loads and
-  searches, `sequential()` for mutations, `droppable()` for polling and
-  submit buttons.
+- Every handler that awaits declares a transformer: `restartable()` for
+  loads and searches, `sequential()` for mutations, `droppable()` for
+  polling, submit buttons and one-off actions. Synchronous setters that only
+  `emit(state.copyWith(…))` keep the default: they cannot race.
 - Group related events under a sealed parent and register the parent once
   (`on<CartMutation>(…, transformer: sequential())`), so all of them share
   one queue.
@@ -196,8 +210,24 @@ the providing feature's module (`registerLazySingleton<DeliveryLocation>`).
 Sign-in and sign-out go through `AppRouterNotifier` (`updateAuth` /
 `signOut`). `lib/app/session/session_manager.dart` is the only place that
 loads or clears per-user state (cache, location, profile, cart, address,
-favorites). When a feature gains per-user state, add one line there; never
-clear another feature's state from inside a feature.
+favorites, the pending online payment). When a feature gains per-user
+state, add one line there; never clear another feature's state from inside a
+feature.
+
+App-wide listeners that show toasts (`GlobalCartListener`,
+`PendingPaymentListener`) sit in `MaterialApp.builder`, below the
+`Localizations` they read, never above `MaterialApp`.
+
+### Online payment (EPS)
+
+Cash orders go straight to `POST /orders`. Online orders are paid first
+(`features/payments`): `CheckoutBloc` starts the payment, the placing-order
+screen opens `EpsPaymentPage` (a WebView) at `redirect_url`, and on return
+the bloc asks the server (`PaymentsRepository.confirm`, every 3 s for up to
+a minute) until the payment settles. Only a `PAID` payment carries an order.
+The WebView never decides the outcome; it only closes. The payment id is
+kept on the device until it settles, and `PendingPaymentResumer` finishes it
+at the next sign-in if the app was closed meanwhile.
 
 ### Storage
 
@@ -223,7 +253,15 @@ Bloc lifetime:
   `context.colors.x`. No raw `fontSize`/hex colors.
 - User-facing strings come from l10n (`context.l10n.x`).
 - Long or nested lists use slivers (`CustomScrollView` + `SliverList.builder`),
-  not `shrinkWrap: true`.
+  not `shrinkWrap: true`. In `SliverScaffold.bodyList`, a widget that builds
+  a sliver (e.g. a `BlocBuilder` returning `SliverList`) mixes in
+  `BuildsSliver`. Short lists that never scroll are a
+  `Column(spacing: …, crossAxisAlignment: CrossAxisAlignment.stretch)`.
+  `shrinkWrap` is only for popups sized to their content up to a max height.
+- Inputs: `AppTextField` (required by default; `validatorType: null` makes
+  it optional) and `AppPasswordField`; per-screen looks go in `FieldStyle`.
+- Show failures with `failure.localized(context.l10n)`, never
+  `failure.message`.
 
 ### Routes
 
@@ -255,11 +293,18 @@ violations. Keep it that way: run it before every push.
 | core: cache, theme tokens, lints | ✅ |
 | app: bootstrap, DI, router, shell, session | ✅ |
 | favorites (reference implementation), cart, authentication, address, orders | ✅ |
+| payments (EPS online payment) | ✅ |
 | food, search, tracking, chat, profile | ✅ |
 | splash/onboarding, store, community, support, about | ✅ |
 | UI: `CustomText` → `Text` + `TextTheme` | ✅ |
 | UI strings in l10n (English + Bangla) | ✅ |
-| `CustomTextField` → `AppTextField`/`AppPasswordField`, `_buildX()` → widgets, slivers | ⏳ gradual: do it when you touch a screen |
+| `CustomTextField` → `AppTextField` / `AppPasswordField` | ✅ |
+| `Widget _buildX()` methods → widget classes | ✅ |
+| Long lists as slivers; short fixed lists as `Column(spacing:)` | ✅ |
+| Font sizes from `TextTheme` roles; colors from `context.colors` | ✅ (see below) |
+
+Font sizes outside the Figma scale (9, 10, 13, 15, 18) are kept as
+`copyWith(fontSize: N.r)` until design confirms a role for them.
 
 Not localized on purpose: brand names (`CHEERING`, bKash), input examples
 (`example@email.com`), and the sample data in the unused

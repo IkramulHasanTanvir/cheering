@@ -59,7 +59,8 @@ class _EmailPageState extends State<EmailPage> {
             AuthAction.sendOtp || AuthAction.googleLogin,
           ):
             ToastMessageHelper.show(
-              state.failure?.message ?? 'An unexpected error occurred.',
+              state.failure?.localized(context.l10n) ??
+                  context.l10n.errorGeneric,
             );
           case (AuthStatus.success, AuthAction.sendOtp):
             context.push(RoutePaths.otp, extra: _emailController.text.trim());
@@ -78,8 +79,8 @@ class _EmailPageState extends State<EmailPage> {
               return AppAuthTitle(
                 title: context.l10n.hiWelcomeBack,
                 subtitle: isSignUp
-                    ? 'Enter your email to receive a verification code'
-                    : 'Enter your email and password to sign in',
+                    ? context.l10n.emailSubtitleSignUp
+                    : context.l10n.emailSubtitleSignIn,
               );
             },
           ),
@@ -90,7 +91,7 @@ class _EmailPageState extends State<EmailPage> {
           /// Email Input Field (stateless from bloc, zero rebuilds on mode toggle)
           Form(
             key: _formKey,
-            child: CustomTextField(
+            child: AppTextField(
               controller: _emailController,
               keyboardType: TextInputType.emailAddress,
               labelText: context.l10n.enterYourEmail,
@@ -108,8 +109,8 @@ class _EmailPageState extends State<EmailPage> {
             builder: (context, state) {
               return CustomButton(
                 label: state.isSignUp
-                    ? 'Send Verification Code'
-                    : 'Continue with Email',
+                    ? context.l10n.sendVerificationCode
+                    : context.l10n.continueWithEmail,
                 isLoading: state.isSignUp && state.isSendOtpLoading,
                 onPressed: _onContinueWithEmail,
               );
@@ -203,19 +204,18 @@ class _EmailPageState extends State<EmailPage> {
                   child: RichText(
                     text: TextSpan(
                       text: isSignUp
-                          ? 'Already have an account? '
-                          : "Don't have an account? ",
-                      style: TextStyle(
-                        fontSize: 14.r,
-                        color: context.colors.textSecondary,
+                          ? context.l10n.alreadyHaveAccount
+                          : context.l10n.dontHaveAccount,
+                      style: context.textTheme.bodyMedium.withColor(
+                        context.colors.textSecondary,
                       ),
                       children: [
                         TextSpan(
-                          text: isSignUp ? 'Sign In' : 'Sign Up',
-                          style: TextStyle(
-                            fontSize: 14.r,
-                            fontWeight: FontWeight.w600,
-                            color: context.colors.primary,
+                          text: isSignUp
+                              ? context.l10n.loginButton
+                              : context.l10n.registerButton,
+                          style: context.textTheme.titleSmall.withColor(
+                            context.colors.primary,
                           ),
                         ),
                       ],

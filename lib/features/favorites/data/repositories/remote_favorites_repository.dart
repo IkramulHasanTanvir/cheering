@@ -4,7 +4,7 @@ import 'package:cheering/core/cache/cache_service.dart';
 import 'package:cheering/core/network/api_result.dart';
 import 'package:cheering/features/favorites/data/sources/favorites_remote_source.dart';
 import 'package:cheering/features/favorites/domain/repositories/favorites_repository.dart';
-import 'package:cheering/features/food/food.dart';
+import 'package:cheering/features/food/food_data.dart';
 
 final class RemoteFavoritesRepository implements FavoritesRepository {
   const RemoteFavoritesRepository(this._source, this._cache);

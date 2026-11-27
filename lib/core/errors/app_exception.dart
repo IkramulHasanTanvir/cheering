@@ -82,8 +82,15 @@ class TooManyRequestsException extends AppException {
 }
 
 class ServerException extends AppException {
-  const ServerException(super.message, [int? statusCode, String? details])
-    : super(details: details, statusCode: statusCode);
+  const ServerException(
+    super.message, [
+    int? statusCode,
+    String? details,
+    this.code,
+  ]) : super(details: details, statusCode: statusCode);
+
+  /// The server's `error.code`, e.g. `PAYMENT_UNAVAILABLE`, when it sent one.
+  final String? code;
 }
 
 class TimeoutException extends AppException {

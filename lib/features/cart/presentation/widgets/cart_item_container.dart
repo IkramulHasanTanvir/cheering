@@ -37,7 +37,7 @@ class CartItemContainer extends StatelessWidget {
             mainAxisAlignment: MainAxisAlignment.spaceBetween,
             children: [
               Text(
-                cart.restaurantName ?? 'Restaurant',
+                cart.restaurantName ?? context.l10n.restaurant,
                 style: context.textTheme.titleMedium,
               ),
               Text(
@@ -50,13 +50,10 @@ class CartItemContainer extends StatelessWidget {
           ),
           SizedBox(height: 16.w),
 
-          ListView.separated(
-            shrinkWrap: true,
-            physics: const NeverScrollableScrollPhysics(),
-            padding: EdgeInsets.zero,
-            itemCount: cart.items.length,
-            separatorBuilder: (context, index) => SizedBox(height: 16.w),
-            itemBuilder: (context, index) {
+          Column(
+            spacing: 16.w,
+            crossAxisAlignment: CrossAxisAlignment.stretch,
+            children: List.generate(cart.items.length, (index) {
               final item = cart.items[index];
               return CustomItemAnimator(
                 index: index,
@@ -92,7 +89,7 @@ class CartItemContainer extends StatelessWidget {
                   },
                 ),
               );
-            },
+            }),
           ),
           SizedBox(height: 18.w),
 

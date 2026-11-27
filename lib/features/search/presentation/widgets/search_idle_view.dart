@@ -38,9 +38,9 @@ class SearchIdleView extends StatelessWidget {
                 onTap: onClearTap,
                 child: Text(
                   context.l10n.clear,
-                  style: context.textTheme.titleSmall
-                      .withColor(context.colors.primary)
-                      ?.copyWith(fontSize: 12.w),
+                  style: context.textTheme.bodySmall.semiBold.withColor(
+                    context.colors.primary,
+                  ),
                 ),
               ),
             ],

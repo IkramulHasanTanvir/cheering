@@ -116,16 +116,18 @@ class RateRestaurantCard extends StatelessWidget {
             onChanged: onRatingChanged,
           ),
           SizedBox(height: 18.w),
-          CustomTextField(
+          AppTextField(
             controller: commentController,
             onChanged: onCommentChanged,
-            labelBottom: 8.w,
-            borderRadius: 12.r,
-            validator: (_) => null,
-            fillColor: context.colors.bgSecondary,
+            labelSpacing: 8.w,
+            validatorType: null,
             minLines: 3,
             labelText: context.l10n.leaveACommentOptional,
             hintText: context.l10n.tellUsWhatYouLiked,
+            style: FieldStyle(
+              borderRadius: 12.r,
+              fillColor: context.colors.bgSecondary,
+            ),
           ),
         ],
       ),

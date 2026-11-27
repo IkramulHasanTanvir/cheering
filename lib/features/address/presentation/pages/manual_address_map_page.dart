@@ -234,7 +234,7 @@ class _ManualAddressMapPageState extends State<ManualAddressMapPage> {
 
     final target = result.latLng;
     if (target == null) {
-      ToastMessageHelper.show(result.failure!.message);
+      ToastMessageHelper.show(result.failure!.localized(context.l10n));
       // Don't leave the sheet stuck on "Locating..." forever.
       if (_picker.state.address == MapLocationDefaults.locatingLabel) {
         _picker.setUnknownAddress();

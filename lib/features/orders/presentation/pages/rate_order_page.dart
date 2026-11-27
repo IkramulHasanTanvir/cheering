@@ -64,7 +64,7 @@ class RateOrderPage extends StatelessWidget {
             RateRestaurantCard(
               restaurantName: order.restaurantName,
               restaurantLogoUrl: order.restaurantLogoUrl,
-              tags: RateOrderHelper.tags,
+              tags: RateOrderHelper.tags(context.l10n),
               selectedTags: state.selectedTags,
               onTagToggle: (tag) =>
                   context.read<RateOrderBloc>().add(ReviewTagToggled(tag)),

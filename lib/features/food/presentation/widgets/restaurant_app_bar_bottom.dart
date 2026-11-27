@@ -32,16 +32,18 @@ class RestaurantAppBarBottom extends StatelessWidget
           SizedBox(height: 10.w),
           Padding(
             padding: EdgeInsets.symmetric(horizontal: 16.w),
-            child: CustomTextField(
+            child: AppTextField(
               onTap: () => context.push(RoutePaths.search),
               readOnly: true,
-              validator: (_) => null,
-              contentPaddingVertical: 12.w,
+              validatorType: null,
               hintText: context.l10n.searchMenu,
               prefixIcon: Assets.icons.search.svg(),
-              fillColor: context.colors.bgSecondary,
-              borderColor: context.colors.background,
-              borderRadius: 99.r,
+              style: FieldStyle(
+                verticalPadding: 12.w,
+                fillColor: context.colors.bgSecondary,
+                borderColor: context.colors.background,
+                borderRadius: 99.r,
+              ),
             ),
           ),
           SizedBox(height: 20.w),

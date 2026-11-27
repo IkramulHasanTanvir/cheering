@@ -25,8 +25,9 @@ class SavedAddressCard extends StatelessWidget {
 
   bool get _isCurrentLocation => address.isCurrentLocation;
 
-  String get _displayTitle =>
-      _isCurrentLocation ? 'Current Location' : address.type.name.toUpperCase();
+  String _displayTitle(BuildContext context) => _isCurrentLocation
+      ? context.l10n.currentLocation
+      : address.type.name.toUpperCase();
 
   @override
   Widget build(BuildContext context) {
@@ -82,7 +83,7 @@ class SavedAddressCard extends StatelessWidget {
                     children: [
                       Flexible(
                         child: Text(
-                          _displayTitle,
+                          _displayTitle(context),
                           style: context.textTheme.titleMedium.medium,
                         ),
                       ),

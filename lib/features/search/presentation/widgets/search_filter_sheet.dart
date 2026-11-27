@@ -35,24 +35,26 @@ class SearchFilterSheet extends StatefulWidget {
 class _SearchFilterSheetState extends State<SearchFilterSheet> {
   late SearchFilterSelection _filters;
 
-  static const _sortOptions = <(SearchSort, String)>[
-    (SearchSort.relevance, 'Relevance'),
-    (SearchSort.priceLowToHigh, 'Price: low to high'),
-    (SearchSort.rating, 'Rating'),
-    (SearchSort.deliveryTime, 'Delivery time'),
+  static final _sortOptions = <(SearchSort, String Function(AppLocalizations))>[
+    (SearchSort.relevance, (l) => l.sortRelevance),
+    (SearchSort.priceLowToHigh, (l) => l.sortPriceLowToHigh),
+    (SearchSort.rating, (l) => l.sortRating),
+    (SearchSort.deliveryTime, (l) => l.sortDeliveryTime),
   ];
 
-  static const _priceOptions = <(SearchPriceRange, String)>[
-    (SearchPriceRange.under200, 'Under ৳200'),
-    (SearchPriceRange.from200to500, '৳200 - ৳500'),
-    (SearchPriceRange.over500, '৳500+'),
-  ];
+  static final _priceOptions =
+      <(SearchPriceRange, String Function(AppLocalizations))>[
+        (SearchPriceRange.under200, (l) => l.priceUnder200),
+        (SearchPriceRange.from200to500, (_) => '৳200 - ৳500'),
+        (SearchPriceRange.over500, (_) => '৳500+'),
+      ];
 
-  static const _dietaryOptions = <(SearchDietary, String)>[
-    (SearchDietary.healthy, 'Healthy'),
-    (SearchDietary.vegetarian, 'Vegetarian'),
-    (SearchDietary.spicy, 'Spicy'),
-  ];
+  static final _dietaryOptions =
+      <(SearchDietary, String Function(AppLocalizations))>[
+        (SearchDietary.healthy, (l) => l.dietHealthy),
+        (SearchDietary.vegetarian, (l) => l.dietVegetarian),
+        (SearchDietary.spicy, (l) => l.dietSpicy),
+      ];
 
   @override
   void initState() {
@@ -75,8 +77,8 @@ class _SearchFilterSheetState extends State<SearchFilterSheet> {
   @override
   Widget build(BuildContext context) {
     final buttonLabel = widget.result == null
-        ? 'Show results'
-        : 'Show $_resultCount results';
+        ? context.l10n.showResults
+        : context.l10n.showResultCount(_resultCount);
 
     return SafeArea(
       child: Padding(
@@ -117,52 +119,64 @@ class _SearchFilterSheetState extends State<SearchFilterSheet> {
               ],
             ),
             SizedBox(height: 24.w),
-            _sectionTitle('Sort by'),
+            _SectionTitle(context.l10n.sortBy),
             SizedBox(height: 12.w),
-            _chips([
-              for (final option in _sortOptions)
-                _Chip(
-                  label: option.$2,
-                  isSelected: _filters.sort == option.$1,
-                  onTap: () => setState(() {
-                    _filters = _filters.copyWith(sort: option.$1);
-                  }),
-                ),
-            ]),
+            Wrap(
+              spacing: 8.w,
+              runSpacing: 8.w,
+              children: [
+                for (final option in _sortOptions)
+                  _Chip(
+                    label: option.$2(context.l10n),
+                    isSelected: _filters.sort == option.$1,
+                    onTap: () => setState(() {
+                      _filters = _filters.copyWith(sort: option.$1);
+                    }),
+                  ),
+              ],
+            ),
             SizedBox(height: 24.w),
-            _sectionTitle('Price range'),
+            _SectionTitle(context.l10n.priceRange),
             SizedBox(height: 12.w),
-            _chips([
-              for (final option in _priceOptions)
-                _Chip(
-                  label: option.$2,
-                  isSelected: _filters.priceRange == option.$1,
-                  onTap: () => setState(() {
-                    _filters = _filters.copyWith(
-                      priceRange: _filters.priceRange == option.$1
-                          ? SearchPriceRange.any
-                          : option.$1,
-                    );
-                  }),
-                ),
-            ]),
+            Wrap(
+              spacing: 8.w,
+              runSpacing: 8.w,
+              children: [
+                for (final option in _priceOptions)
+                  _Chip(
+                    label: option.$2(context.l10n),
+                    isSelected: _filters.priceRange == option.$1,
+                    onTap: () => setState(() {
+                      _filters = _filters.copyWith(
+                        priceRange: _filters.priceRange == option.$1
+                            ? SearchPriceRange.any
+                            : option.$1,
+                      );
+                    }),
+                  ),
+              ],
+            ),
             SizedBox(height: 24.w),
-            _sectionTitle('Dietary'),
+            _SectionTitle(context.l10n.dietary),
             SizedBox(height: 12.w),
-            _chips([
-              for (final option in _dietaryOptions)
-                _Chip(
-                  label: option.$2,
-                  isSelected: _filters.dietary == option.$1,
-                  onTap: () => setState(() {
-                    _filters = _filters.copyWith(
-                      dietary: _filters.dietary == option.$1
-                          ? SearchDietary.any
-                          : option.$1,
-                    );
-                  }),
-                ),
-            ]),
+            Wrap(
+              spacing: 8.w,
+              runSpacing: 8.w,
+              children: [
+                for (final option in _dietaryOptions)
+                  _Chip(
+                    label: option.$2(context.l10n),
+                    isSelected: _filters.dietary == option.$1,
+                    onTap: () => setState(() {
+                      _filters = _filters.copyWith(
+                        dietary: _filters.dietary == option.$1
+                            ? SearchDietary.any
+                            : option.$1,
+                      );
+                    }),
+                  ),
+              ],
+            ),
             SizedBox(height: 28.w),
             CustomButton(
               label: buttonLabel,
@@ -173,18 +187,21 @@ class _SearchFilterSheetState extends State<SearchFilterSheet> {
       ),
     );
   }
+}
 
-  Widget _sectionTitle(String text) {
+class _SectionTitle extends StatelessWidget {
+  const _SectionTitle(this.text);
+
+  final String text;
+
+  @override
+  Widget build(BuildContext context) {
     return Text(
       text,
       style: context.textTheme.labelMedium.withColor(
         context.colors.textSecondary,
       ),
     );
-  }
-
-  Widget _chips(List<Widget> children) {
-    return Wrap(spacing: 8.w, runSpacing: 8.w, children: children);
   }
 }
 

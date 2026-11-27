@@ -81,7 +81,7 @@ class _RiderChatPageState extends State<RiderChatPage> {
           current.sendFailure != previous.sendFailure,
       listener: (context, state) {
         if (state.sendFailure case final failure?) {
-          ToastMessageHelper.show(failure.message);
+          ToastMessageHelper.show(failure.localized(context.l10n));
         }
       },
       builder: (context, state) {
@@ -100,7 +100,8 @@ class _RiderChatPageState extends State<RiderChatPage> {
               EmptyState(
                 icon: Assets.icons.chat.svg(),
                 message:
-                    state.failure?.message ?? 'Failed to load conversation',
+                    state.failure?.localized(context.l10n) ??
+                    context.l10n.errorGeneric,
               ),
             ],
 

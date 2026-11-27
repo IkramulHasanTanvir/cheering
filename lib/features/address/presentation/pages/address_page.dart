@@ -62,7 +62,7 @@ class _AddressPageState extends State<AddressPage> {
           curr.mutationStatus == AddressMutationStatus.failure,
       listener: (context, state) {
         ToastMessageHelper.show(
-          state.failure?.message ?? 'Something went wrong',
+          state.failure?.localized(context.l10n) ?? context.l10n.errorGeneric,
         );
         context.read<AddressBloc>().add(const AddressMutationReset());
       },
@@ -73,14 +73,16 @@ class _AddressPageState extends State<AddressPage> {
             preferredSize: Size.fromHeight(66.w),
             child: Padding(
               padding: EdgeInsets.symmetric(vertical: 8.w, horizontal: 16.w),
-              child: CustomTextField(
+              child: AppTextField(
                 onTap: () => _onTapEnterManually(true),
                 readOnly: true,
                 validatorType: null,
-                borderRadius: 99,
-                fillColor: context.colors.bgSecondary,
                 hintText: context.l10n.searchYourArea,
                 prefixIcon: Assets.icons.search.svg(),
+                style: FieldStyle(
+                  borderRadius: 99.r,
+                  fillColor: context.colors.bgSecondary,
+                ),
               ),
             ),
           ),
@@ -118,14 +120,10 @@ class _AddressPageState extends State<AddressPage> {
                     style: context.textTheme.titleMedium,
                   ),
                   SizedBox(height: 16.w),
-                  ListView.separated(
-                    shrinkWrap: true,
-                    physics: const NeverScrollableScrollPhysics(),
-                    padding: EdgeInsets.zero,
-                    itemCount: addresses.length,
-                    separatorBuilder: (context, index) =>
-                        SizedBox(height: 12.w),
-                    itemBuilder: (context, index) {
+                  Column(
+                    spacing: 12.w,
+                    crossAxisAlignment: CrossAxisAlignment.stretch,
+                    children: List.generate(addresses.length, (index) {
                       return CustomItemAnimator(
                         delayBase: const Duration(milliseconds: 100),
                         animationType: CustomItemAnimationType.slide,
@@ -155,7 +153,7 @@ class _AddressPageState extends State<AddressPage> {
                           },
                         ),
                       );
-                    },
+                    }),
                   ),
                   SizedBox(height: 104.w),
                 ],

@@ -1,7 +1,9 @@
 import 'package:equatable/equatable.dart';
+import 'package:meta/meta.dart';
 import 'package:cheering/features/food/domain/entities/promotion.dart';
 
-class BusinessHours extends Equatable {
+@immutable
+final class BusinessHours extends Equatable {
   const BusinessHours({required this.isOpen, this.opensAt, this.closesAt});
   final bool isOpen;
   final String? opensAt;
@@ -11,7 +13,8 @@ class BusinessHours extends Equatable {
   List<Object?> get props => [isOpen, opensAt, closesAt];
 }
 
-class Restaurant extends Equatable {
+@immutable
+final class Restaurant extends Equatable {
   const Restaurant({
     required this.id,
     required this.name,

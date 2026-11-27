@@ -14,6 +14,7 @@ import 'package:cheering/features/cart/presentation/bloc/checkout_bloc.dart';
 import 'package:cheering/features/cart/presentation/bloc/checkout_event.dart';
 import 'package:cheering/features/cart/presentation/bloc/checkout_state.dart';
 import 'package:cheering/features/cart/presentation/widgets/order_details_card.dart';
+import 'package:cheering/features/payments/payments.dart';
 import 'package:flutter/material.dart';
 import 'package:flutter_bloc/flutter_bloc.dart';
 import 'package:flutter_screenutil/flutter_screenutil.dart';
@@ -47,6 +48,37 @@ class _PlacingOrderPageState extends State<PlacingOrderPage> {
     context.read<CheckoutBloc>().add(const CheckoutOrderSubmitted());
   }
 
+  /// Moves the online payment along: EPS's page, then the outcome.
+  void _onPaymentStep(BuildContext context, CheckoutState state) {
+    switch (state.paymentStep) {
+      case OnlinePaymentStep.awaitingCustomer:
+        unawaited(_openPaymentPage(state.onlinePayment?.redirectUrl));
+      case OnlinePaymentStep.notPaid:
+        final message =
+            state.onlinePayment?.unpaidMessage(context.l10n) ??
+            context.l10n.paymentFailed;
+        ToastMessageHelper.show(message);
+        // The cart is untouched: back to checkout to try again.
+        context.pushReplacement(RoutePaths.checkout);
+      case OnlinePaymentStep.stillPending:
+        ToastMessageHelper.show(context.l10n.paymentPendingUpdateShortly);
+        context.read<CartBloc>().add(const CartRequested());
+        context.go(RoutePaths.ordersTab);
+      case OnlinePaymentStep.none || OnlinePaymentStep.confirming:
+        break;
+    }
+  }
+
+  /// Shows EPS's page; however the customer leaves it, asks the server how
+  /// the payment went.
+  Future<void> _openPaymentPage(String? url) async {
+    final checkout = context.read<CheckoutBloc>();
+    if (url != null && url.isNotEmpty) {
+      await context.push<void>(RoutePaths.epsPayment, extra: url);
+    }
+    checkout.add(const CheckoutPaymentReturned());
+  }
+
   @override
   void dispose() {
     _timer?.cancel();
@@ -58,32 +90,51 @@ class _PlacingOrderPageState extends State<PlacingOrderPage> {
   Widget build(BuildContext context) {
     final cart = context.read<CartBloc>().state.cart;
     final checkoutState = context.watch<CheckoutBloc>().state;
+    final isConfirming =
+        checkoutState.paymentStep == OnlinePaymentStep.confirming;
     final deliveryAddress =
         context.read<AddressBloc>().state.activeAddress?.formattedAddress ??
-        'Delivery Address';
+        context.l10n.deliveryAddress;
 
-    return BlocListener<CheckoutBloc, CheckoutState>(
-      listenWhen: (previous, current) =>
-          previous.placedOrder != current.placedOrder ||
-          previous.placeFailure != current.placeFailure,
-      listener: (context, state) {
-        if (state.placedOrder case final order?) {
-          context.read<CartBloc>().add(const CartRequested());
-          context.go(
-            RoutePaths.orderPlaced,
-            extra: OrderPlacedArgs(
-              restaurantName:
-                  order.restaurantName ?? cart?.restaurantName ?? 'Restaurant',
-              estimatedDeliveryMinutes:
-                  state.summary?.estimatedDeliveryMinutes ?? 0,
-              orderId: order.displayNumber,
-              trackingOrderId: order.orderId,
-            ),
-          );
-        } else if (state.placeFailure case final failure?) {
-          ToastMessageHelper.show(failure.message);
-        }
-      },
+    return MultiBlocListener(
+      listeners: [
+        BlocListener<CheckoutBloc, CheckoutState>(
+          listenWhen: (previous, current) =>
+              previous.placedOrder != current.placedOrder,
+          listener: (context, state) {
+            final order = state.placedOrder;
+            if (order == null) return;
+            context.read<CartBloc>().add(const CartRequested());
+            context.go(
+              RoutePaths.orderPlaced,
+              extra: OrderPlacedArgs(
+                restaurantName:
+                    order.restaurantName ??
+                    cart?.restaurantName ??
+                    context.l10n.restaurant,
+                estimatedDeliveryMinutes:
+                    state.summary?.estimatedDeliveryMinutes ?? 0,
+                orderId: order.displayNumber,
+                trackingOrderId: order.orderId,
+              ),
+            );
+          },
+        ),
+        BlocListener<CheckoutBloc, CheckoutState>(
+          listenWhen: (previous, current) =>
+              previous.placeFailure != current.placeFailure,
+          listener: (context, state) {
+            if (state.placeFailure case final failure?) {
+              ToastMessageHelper.show(failure.paymentLocalized(context.l10n));
+            }
+          },
+        ),
+        BlocListener<CheckoutBloc, CheckoutState>(
+          listenWhen: (previous, current) =>
+              previous.paymentStep != current.paymentStep,
+          listener: _onPaymentStep,
+        ),
+      ],
       child: SliverScaffold(
         sideContentPadding: 16.w,
         appBar: const CustomSliverAppBar(
@@ -95,7 +146,9 @@ class _PlacingOrderPageState extends State<PlacingOrderPage> {
           Assets.images.placingOrder.image(width: 284.w, height: 176.w),
           SizedBox(height: 24.h),
           Text(
-            context.l10n.placingYourOrder,
+            isConfirming
+                ? context.l10n.confirmingPayment
+                : context.l10n.placingYourOrder,
             style: context.textTheme.headlineSmall.semiBold,
             textAlign: TextAlign.center,
           ),
@@ -103,7 +156,9 @@ class _PlacingOrderPageState extends State<PlacingOrderPage> {
           const StripedProgressPainter(),
           SizedBox(height: 12.h),
           Text(
-            context.l10n.pleaseWaitAMomentWhile,
+            isConfirming
+                ? context.l10n.confirmingPaymentSubtitle
+                : context.l10n.pleaseWaitAMomentWhile,
             style: context.textTheme.bodyMedium.withColor(
               context.colors.textTertiary,
             ),
@@ -111,16 +166,18 @@ class _PlacingOrderPageState extends State<PlacingOrderPage> {
           ),
           SizedBox(height: 28.h),
           OrderDetailsCard(
-            restaurantName: cart?.restaurantName ?? 'Restaurant',
+            restaurantName: cart?.restaurantName ?? context.l10n.restaurant,
             deliveryAddress: deliveryAddress,
             items: cart?.items ?? const [],
             paymentMethod: checkoutState.paymentMethod,
           ),
           SizedBox(height: 28.h),
           CustomButton(
-            text: checkoutState.isPlacingOrder ? 'Placing...' : 'Looks Good',
-            isLoading: checkoutState.isPlacingOrder,
-            onPressed: checkoutState.isPlacingOrder
+            text: checkoutState.isBusy
+                ? context.l10n.placing
+                : context.l10n.looksGood,
+            isLoading: checkoutState.isBusy,
+            onPressed: checkoutState.isBusy
                 ? null
                 : () {
                     _timer?.cancel();
@@ -136,7 +193,7 @@ class _PlacingOrderPageState extends State<PlacingOrderPage> {
                 backgroundColor: Colors.transparent,
                 textColor: context.colors.textPrimary,
                 bordersColor: context.colors.borderPrimary,
-                onPressed: checkoutState.isPlacingOrder
+                onPressed: checkoutState.isBusy
                     ? null
                     : () {
                         _timer?.cancel();

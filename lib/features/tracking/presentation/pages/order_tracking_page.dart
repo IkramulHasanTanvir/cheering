@@ -25,10 +25,18 @@ class OrderTrackingPage extends StatelessWidget {
             OrderTrackingStatus.initial ||
             OrderTrackingStatus.loading => [const TrackingLoadingWidget()],
             OrderTrackingStatus.failure => [
-              EmptyState(message: state.failure?.message ?? ''),
+              EmptyState(
+                message:
+                    state.failure?.localized(context.l10n) ??
+                    context.l10n.errorGeneric,
+              ),
             ],
             OrderTrackingStatus.success when state.tracking == null => [
-              EmptyState(message: state.failure?.message ?? ''),
+              EmptyState(
+                message:
+                    state.failure?.localized(context.l10n) ??
+                    context.l10n.errorGeneric,
+              ),
             ],
             OrderTrackingStatus.success => [
               TrackingStatusHeader(tracking: state.tracking!),
@@ -41,9 +49,9 @@ class OrderTrackingPage extends StatelessWidget {
                   ),
                   Text(
                     context.l10n.details,
-                    style: context.textTheme.labelLarge
-                        .withColor(context.colors.textTertiary)
-                        ?.copyWith(fontSize: 12.w),
+                    style: context.textTheme.labelMedium.withColor(
+                      context.colors.textTertiary,
+                    ),
                   ),
                 ],
               ),

@@ -5,6 +5,8 @@ import 'package:flutter_screenutil/flutter_screenutil.dart';
 import 'package:provider/provider.dart';
 
 import 'package:cheering/app/session/global_cart_listener.dart';
+import 'package:cheering/app/session/pending_payment_listener.dart';
+import 'package:cheering/app/session/pending_payment_resumer.dart';
 import 'package:cheering/core/di/service_locator.dart';
 import 'package:cheering/core/helpers/toast_message_helper.dart';
 import 'package:cheering/core/l10n/l10n.dart';
@@ -48,33 +50,38 @@ class App extends StatelessWidget {
           value: getIt<AddressBloc>()..add(const CurrentLocationRequested()),
         ),
       ],
-      child: GlobalCartListener(
-        child: ScreenUtilInit(
-          designSize: DesignSizeHelper.getDesignSize(),
-          splitScreenMode: true,
-          ensureScreenSize: true,
-          builder: (context, child) => BlocBuilder<LocaleCubit, Locale>(
-            builder: (context, locale) => MaterialApp.router(
-              scaffoldMessengerKey: ToastMessageHelper.messengerKey,
-              debugShowCheckedModeBanner: false,
-              title: 'Cheering',
-              locale: locale,
-              themeMode: ThemeMode.light,
-              theme: AppTheme.light(),
-              routerConfig: AppRouter.router,
-              supportedLocales: AppLocalizations.supportedLocales,
-              localizationsDelegates: const [
-                AppLocalizations.delegate,
-                GlobalMaterialLocalizations.delegate,
-                GlobalWidgetsLocalizations.delegate,
-                GlobalCupertinoLocalizations.delegate,
-              ],
-              builder: (context, child) => MediaQuery(
-                // The design does not support system font scaling yet.
-                data: MediaQuery.of(
-                  context,
-                ).copyWith(textScaler: TextScaler.noScaling),
-                child: child ?? const SizedBox.shrink(),
+      child: ScreenUtilInit(
+        designSize: DesignSizeHelper.getDesignSize(),
+        splitScreenMode: true,
+        ensureScreenSize: true,
+        builder: (context, child) => BlocBuilder<LocaleCubit, Locale>(
+          builder: (context, locale) => MaterialApp.router(
+            scaffoldMessengerKey: ToastMessageHelper.messengerKey,
+            debugShowCheckedModeBanner: false,
+            title: 'Cheering',
+            locale: locale,
+            themeMode: ThemeMode.light,
+            theme: AppTheme.light(),
+            routerConfig: AppRouter.router,
+            supportedLocales: AppLocalizations.supportedLocales,
+            localizationsDelegates: const [
+              AppLocalizations.delegate,
+              GlobalMaterialLocalizations.delegate,
+              GlobalWidgetsLocalizations.delegate,
+              GlobalCupertinoLocalizations.delegate,
+            ],
+            // App-wide listeners live here, below MaterialApp, so they
+            // can read the current language.
+            builder: (context, child) => GlobalCartListener(
+              child: PendingPaymentListener(
+                resumer: getIt<PendingPaymentResumer>(),
+                child: MediaQuery(
+                  // The design does not support system font scaling yet.
+                  data: MediaQuery.of(
+                    context,
+                  ).copyWith(textScaler: TextScaler.noScaling),
+                  child: child ?? const SizedBox.shrink(),
+                ),
               ),
             ),
           ),

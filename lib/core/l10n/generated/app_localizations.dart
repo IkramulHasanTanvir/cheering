@@ -1633,6 +1633,666 @@ abstract class AppLocalizations {
   /// In en, this message translates to:
   /// **'{count, plural, =1{1 item} other{{count} items}}'**
   String cartItemCount(int count);
+
+  /// No description provided for @rider.
+  ///
+  /// In en, this message translates to:
+  /// **'Rider'**
+  String get rider;
+
+  /// No description provided for @restaurant.
+  ///
+  /// In en, this message translates to:
+  /// **'Restaurant'**
+  String get restaurant;
+
+  /// No description provided for @selectDeliveryAddress.
+  ///
+  /// In en, this message translates to:
+  /// **'Select Delivery Address'**
+  String get selectDeliveryAddress;
+
+  /// No description provided for @applyPromo.
+  ///
+  /// In en, this message translates to:
+  /// **'Apply Promo'**
+  String get applyPromo;
+
+  /// No description provided for @loginRequired.
+  ///
+  /// In en, this message translates to:
+  /// **'Login Required'**
+  String get loginRequired;
+
+  /// No description provided for @loginRequiredSubtitle.
+  ///
+  /// In en, this message translates to:
+  /// **'Please log in or sign up to continue.'**
+  String get loginRequiredSubtitle;
+
+  /// No description provided for @locationServiceDisabled.
+  ///
+  /// In en, this message translates to:
+  /// **'Location services are disabled on your device.'**
+  String get locationServiceDisabled;
+
+  /// No description provided for @locationPermissionDenied.
+  ///
+  /// In en, this message translates to:
+  /// **'Location permissions are denied.'**
+  String get locationPermissionDenied;
+
+  /// No description provided for @locationPermissionDeniedForever.
+  ///
+  /// In en, this message translates to:
+  /// **'Location permissions are permanently denied.'**
+  String get locationPermissionDeniedForever;
+
+  /// No description provided for @locationUnavailable.
+  ///
+  /// In en, this message translates to:
+  /// **'Unable to get your current location.'**
+  String get locationUnavailable;
+
+  /// No description provided for @totalItems.
+  ///
+  /// In en, this message translates to:
+  /// **'Total Items'**
+  String get totalItems;
+
+  /// No description provided for @minOrderAmount.
+  ///
+  /// In en, this message translates to:
+  /// **'Min Order Amount'**
+  String get minOrderAmount;
+
+  /// No description provided for @itemTotal.
+  ///
+  /// In en, this message translates to:
+  /// **'Item total'**
+  String get itemTotal;
+
+  /// No description provided for @subtotal.
+  ///
+  /// In en, this message translates to:
+  /// **'Subtotal'**
+  String get subtotal;
+
+  /// No description provided for @deliveryFee.
+  ///
+  /// In en, this message translates to:
+  /// **'Delivery fee'**
+  String get deliveryFee;
+
+  /// No description provided for @free.
+  ///
+  /// In en, this message translates to:
+  /// **'Free'**
+  String get free;
+
+  /// No description provided for @deliveryDiscount.
+  ///
+  /// In en, this message translates to:
+  /// **'Delivery discount'**
+  String get deliveryDiscount;
+
+  /// No description provided for @priorityFee.
+  ///
+  /// In en, this message translates to:
+  /// **'Priority fee'**
+  String get priorityFee;
+
+  /// No description provided for @tax.
+  ///
+  /// In en, this message translates to:
+  /// **'Tax'**
+  String get tax;
+
+  /// No description provided for @platformFee.
+  ///
+  /// In en, this message translates to:
+  /// **'Platform fee'**
+  String get platformFee;
+
+  /// No description provided for @riderTip.
+  ///
+  /// In en, this message translates to:
+  /// **'Rider tip'**
+  String get riderTip;
+
+  /// No description provided for @discount.
+  ///
+  /// In en, this message translates to:
+  /// **'Discount'**
+  String get discount;
+
+  /// No description provided for @grandTotal.
+  ///
+  /// In en, this message translates to:
+  /// **'Grand Total'**
+  String get grandTotal;
+
+  /// No description provided for @shareRestaurant.
+  ///
+  /// In en, this message translates to:
+  /// **'Check out {name} on Cheering!\n{link}'**
+  String shareRestaurant(String name, String link);
+
+  /// No description provided for @distanceKm.
+  ///
+  /// In en, this message translates to:
+  /// **'{distance}Km'**
+  String distanceKm(Object distance);
+
+  /// No description provided for @gettingLocation.
+  ///
+  /// In en, this message translates to:
+  /// **'Getting location...'**
+  String get gettingLocation;
+
+  /// No description provided for @packagingFee.
+  ///
+  /// In en, this message translates to:
+  /// **'Packaging fee'**
+  String get packagingFee;
+
+  /// No description provided for @piecesCount.
+  ///
+  /// In en, this message translates to:
+  /// **'{count} pcs'**
+  String piecesCount(Object count);
+
+  /// No description provided for @orderNumberLabel.
+  ///
+  /// In en, this message translates to:
+  /// **'Order {id}'**
+  String orderNumberLabel(Object id);
+
+  /// No description provided for @todayAt.
+  ///
+  /// In en, this message translates to:
+  /// **'Today, {time}'**
+  String todayAt(Object time);
+
+  /// No description provided for @sortBy.
+  ///
+  /// In en, this message translates to:
+  /// **'Sort by'**
+  String get sortBy;
+
+  /// No description provided for @priceRange.
+  ///
+  /// In en, this message translates to:
+  /// **'Price range'**
+  String get priceRange;
+
+  /// No description provided for @dietary.
+  ///
+  /// In en, this message translates to:
+  /// **'Dietary'**
+  String get dietary;
+
+  /// No description provided for @emailSubtitleSignUp.
+  ///
+  /// In en, this message translates to:
+  /// **'Enter your email to receive a verification code'**
+  String get emailSubtitleSignUp;
+
+  /// No description provided for @emailSubtitleSignIn.
+  ///
+  /// In en, this message translates to:
+  /// **'Enter your email and password to sign in'**
+  String get emailSubtitleSignIn;
+
+  /// No description provided for @sendVerificationCode.
+  ///
+  /// In en, this message translates to:
+  /// **'Send Verification Code'**
+  String get sendVerificationCode;
+
+  /// No description provided for @continueWithEmail.
+  ///
+  /// In en, this message translates to:
+  /// **'Continue with Email'**
+  String get continueWithEmail;
+
+  /// No description provided for @alreadyHaveAccount.
+  ///
+  /// In en, this message translates to:
+  /// **'Already have an account? '**
+  String get alreadyHaveAccount;
+
+  /// No description provided for @dontHaveAccount.
+  ///
+  /// In en, this message translates to:
+  /// **'Don\'t have an account? '**
+  String get dontHaveAccount;
+
+  /// No description provided for @resendIn.
+  ///
+  /// In en, this message translates to:
+  /// **'Resend in ({seconds}s)'**
+  String resendIn(int seconds);
+
+  /// No description provided for @resendCode.
+  ///
+  /// In en, this message translates to:
+  /// **'Resend Code'**
+  String get resendCode;
+
+  /// No description provided for @loginNow.
+  ///
+  /// In en, this message translates to:
+  /// **'Login Now'**
+  String get loginNow;
+
+  /// No description provided for @proceedToCheckout.
+  ///
+  /// In en, this message translates to:
+  /// **'Proceed to checkout'**
+  String get proceedToCheckout;
+
+  /// No description provided for @delivery.
+  ///
+  /// In en, this message translates to:
+  /// **'Delivery'**
+  String get delivery;
+
+  /// No description provided for @pickup.
+  ///
+  /// In en, this message translates to:
+  /// **'Pickup'**
+  String get pickup;
+
+  /// No description provided for @tip.
+  ///
+  /// In en, this message translates to:
+  /// **'Tip'**
+  String get tip;
+
+  /// No description provided for @notNow.
+  ///
+  /// In en, this message translates to:
+  /// **'Not now'**
+  String get notNow;
+
+  /// No description provided for @deliveryAddress.
+  ///
+  /// In en, this message translates to:
+  /// **'Delivery Address'**
+  String get deliveryAddress;
+
+  /// No description provided for @placing.
+  ///
+  /// In en, this message translates to:
+  /// **'Placing...'**
+  String get placing;
+
+  /// No description provided for @looksGood.
+  ///
+  /// In en, this message translates to:
+  /// **'Looks Good'**
+  String get looksGood;
+
+  /// No description provided for @watch.
+  ///
+  /// In en, this message translates to:
+  /// **'Watch'**
+  String get watch;
+
+  /// No description provided for @open.
+  ///
+  /// In en, this message translates to:
+  /// **'Open'**
+  String get open;
+
+  /// No description provided for @closed.
+  ///
+  /// In en, this message translates to:
+  /// **'Closed'**
+  String get closed;
+
+  /// No description provided for @freeDelivery.
+  ///
+  /// In en, this message translates to:
+  /// **'Free Delivery'**
+  String get freeDelivery;
+
+  /// No description provided for @currentLocation.
+  ///
+  /// In en, this message translates to:
+  /// **'Current Location'**
+  String get currentLocation;
+
+  /// No description provided for @appVersion.
+  ///
+  /// In en, this message translates to:
+  /// **'Version {version}'**
+  String appVersion(String version);
+
+  /// No description provided for @statusPending.
+  ///
+  /// In en, this message translates to:
+  /// **'Pending'**
+  String get statusPending;
+
+  /// No description provided for @statusPreparing.
+  ///
+  /// In en, this message translates to:
+  /// **'Preparing'**
+  String get statusPreparing;
+
+  /// No description provided for @statusReady.
+  ///
+  /// In en, this message translates to:
+  /// **'Ready'**
+  String get statusReady;
+
+  /// No description provided for @statusPickedUp.
+  ///
+  /// In en, this message translates to:
+  /// **'Picked up'**
+  String get statusPickedUp;
+
+  /// No description provided for @statusCancelled.
+  ///
+  /// In en, this message translates to:
+  /// **'Cancelled'**
+  String get statusCancelled;
+
+  /// No description provided for @tagGreatTaste.
+  ///
+  /// In en, this message translates to:
+  /// **'Great taste'**
+  String get tagGreatTaste;
+
+  /// No description provided for @tagFastDelivery.
+  ///
+  /// In en, this message translates to:
+  /// **'Fast delivery'**
+  String get tagFastDelivery;
+
+  /// No description provided for @tagGoodPackaging.
+  ///
+  /// In en, this message translates to:
+  /// **'Good packaging'**
+  String get tagGoodPackaging;
+
+  /// No description provided for @tagAccurateOrder.
+  ///
+  /// In en, this message translates to:
+  /// **'Accurate order'**
+  String get tagAccurateOrder;
+
+  /// No description provided for @tagFriendlyRider.
+  ///
+  /// In en, this message translates to:
+  /// **'Friendly rider'**
+  String get tagFriendlyRider;
+
+  /// No description provided for @tabAll.
+  ///
+  /// In en, this message translates to:
+  /// **'All'**
+  String get tabAll;
+
+  /// No description provided for @tabOngoing.
+  ///
+  /// In en, this message translates to:
+  /// **'Ongoing'**
+  String get tabOngoing;
+
+  /// No description provided for @onTheWay.
+  ///
+  /// In en, this message translates to:
+  /// **'On the way'**
+  String get onTheWay;
+
+  /// No description provided for @arrivingSoon.
+  ///
+  /// In en, this message translates to:
+  /// **'Arriving soon, please wait'**
+  String get arrivingSoon;
+
+  /// No description provided for @yourOrderIsReady.
+  ///
+  /// In en, this message translates to:
+  /// **'Your order is ready'**
+  String get yourOrderIsReady;
+
+  /// No description provided for @orderUpdate.
+  ///
+  /// In en, this message translates to:
+  /// **'Order update'**
+  String get orderUpdate;
+
+  /// No description provided for @trackingReadyMessage.
+  ///
+  /// In en, this message translates to:
+  /// **'Your order is ready. A rider will pick it up soon.'**
+  String get trackingReadyMessage;
+
+  /// No description provided for @trackingOnTheWayMessage.
+  ///
+  /// In en, this message translates to:
+  /// **'Your order is on the way. Get ready to enjoy your food!'**
+  String get trackingOnTheWayMessage;
+
+  /// No description provided for @trackingDeliveredMessage.
+  ///
+  /// In en, this message translates to:
+  /// **'Your order has been delivered. Enjoy your food!'**
+  String get trackingDeliveredMessage;
+
+  /// No description provided for @trackingUpdatingMessage.
+  ///
+  /// In en, this message translates to:
+  /// **'We are updating your order.'**
+  String get trackingUpdatingMessage;
+
+  /// No description provided for @restaurantReceivedOrder.
+  ///
+  /// In en, this message translates to:
+  /// **'{restaurant} received your order.'**
+  String restaurantReceivedOrder(String restaurant);
+
+  /// No description provided for @restaurantPreparingOrder.
+  ///
+  /// In en, this message translates to:
+  /// **'{restaurant} is preparing your order.'**
+  String restaurantPreparingOrder(String restaurant);
+
+  /// No description provided for @sortRelevance.
+  ///
+  /// In en, this message translates to:
+  /// **'Relevance'**
+  String get sortRelevance;
+
+  /// No description provided for @sortPriceLowToHigh.
+  ///
+  /// In en, this message translates to:
+  /// **'Price: low to high'**
+  String get sortPriceLowToHigh;
+
+  /// No description provided for @sortRating.
+  ///
+  /// In en, this message translates to:
+  /// **'Rating'**
+  String get sortRating;
+
+  /// No description provided for @sortDeliveryTime.
+  ///
+  /// In en, this message translates to:
+  /// **'Delivery time'**
+  String get sortDeliveryTime;
+
+  /// No description provided for @priceUnder200.
+  ///
+  /// In en, this message translates to:
+  /// **'Under ৳200'**
+  String get priceUnder200;
+
+  /// No description provided for @dietHealthy.
+  ///
+  /// In en, this message translates to:
+  /// **'Healthy'**
+  String get dietHealthy;
+
+  /// No description provided for @dietVegetarian.
+  ///
+  /// In en, this message translates to:
+  /// **'Vegetarian'**
+  String get dietVegetarian;
+
+  /// No description provided for @dietSpicy.
+  ///
+  /// In en, this message translates to:
+  /// **'Spicy'**
+  String get dietSpicy;
+
+  /// No description provided for @showResults.
+  ///
+  /// In en, this message translates to:
+  /// **'Show results'**
+  String get showResults;
+
+  /// No description provided for @showResultCount.
+  ///
+  /// In en, this message translates to:
+  /// **'{count, plural, =1{Show 1 result} other{Show {count} results}}'**
+  String showResultCount(int count);
+
+  /// No description provided for @seeAll.
+  ///
+  /// In en, this message translates to:
+  /// **'See All'**
+  String get seeAll;
+
+  /// No description provided for @noDataFound.
+  ///
+  /// In en, this message translates to:
+  /// **'No data found'**
+  String get noDataFound;
+
+  /// No description provided for @browseFood.
+  ///
+  /// In en, this message translates to:
+  /// **'Browse Food'**
+  String get browseFood;
+
+  /// No description provided for @payOnline.
+  ///
+  /// In en, this message translates to:
+  /// **'Pay online'**
+  String get payOnline;
+
+  /// No description provided for @payOnlineSubtitle.
+  ///
+  /// In en, this message translates to:
+  /// **'bKash, Nagad, Rocket or card'**
+  String get payOnlineSubtitle;
+
+  /// No description provided for @payWithEps.
+  ///
+  /// In en, this message translates to:
+  /// **'Secure online payment by EPS'**
+  String get payWithEps;
+
+  /// No description provided for @payment.
+  ///
+  /// In en, this message translates to:
+  /// **'Payment'**
+  String get payment;
+
+  /// No description provided for @confirmingPayment.
+  ///
+  /// In en, this message translates to:
+  /// **'Confirming your payment...'**
+  String get confirmingPayment;
+
+  /// No description provided for @confirmingPaymentSubtitle.
+  ///
+  /// In en, this message translates to:
+  /// **'Please wait while we confirm your payment with EPS'**
+  String get confirmingPaymentSubtitle;
+
+  /// No description provided for @paymentFailed.
+  ///
+  /// In en, this message translates to:
+  /// **'Payment failed'**
+  String get paymentFailed;
+
+  /// No description provided for @paymentFailedReason.
+  ///
+  /// In en, this message translates to:
+  /// **'Payment failed: {reason}'**
+  String paymentFailedReason(String reason);
+
+  /// No description provided for @paymentCancelled.
+  ///
+  /// In en, this message translates to:
+  /// **'Payment cancelled'**
+  String get paymentCancelled;
+
+  /// No description provided for @paymentExpired.
+  ///
+  /// In en, this message translates to:
+  /// **'Payment expired. Please try again'**
+  String get paymentExpired;
+
+  /// No description provided for @paymentPendingUpdateShortly.
+  ///
+  /// In en, this message translates to:
+  /// **'We\'ll update your order shortly'**
+  String get paymentPendingUpdateShortly;
+
+  /// No description provided for @addPhoneToPayOnline.
+  ///
+  /// In en, this message translates to:
+  /// **'Add a phone number to your address to pay online'**
+  String get addPhoneToPayOnline;
+
+  /// No description provided for @addPhone.
+  ///
+  /// In en, this message translates to:
+  /// **'Add phone'**
+  String get addPhone;
+
+  /// No description provided for @paymentUnavailable.
+  ///
+  /// In en, this message translates to:
+  /// **'Online payment isn\'t available right now. You can pay with cash on delivery'**
+  String get paymentUnavailable;
+
+  /// No description provided for @paymentGatewayError.
+  ///
+  /// In en, this message translates to:
+  /// **'Payment service didn\'t respond. Try again. Nothing was charged'**
+  String get paymentGatewayError;
+
+  /// No description provided for @paymentResumedOrderPlaced.
+  ///
+  /// In en, this message translates to:
+  /// **'Your online payment went through. Order {orderNumber} is placed'**
+  String paymentResumedOrderPlaced(String orderNumber);
+
+  /// No description provided for @paymentPaid.
+  ///
+  /// In en, this message translates to:
+  /// **'Paid'**
+  String get paymentPaid;
+
+  /// No description provided for @paymentRefunded.
+  ///
+  /// In en, this message translates to:
+  /// **'Refunded'**
+  String get paymentRefunded;
+
+  /// No description provided for @refundHandledByTeam.
+  ///
+  /// In en, this message translates to:
+  /// **'Your refund is being handled by our team'**
+  String get refundHandledByTeam;
 }
 
 class _AppLocalizationsDelegate

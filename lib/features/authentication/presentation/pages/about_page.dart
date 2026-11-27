@@ -53,8 +53,8 @@ class _AboutPageState extends State<AboutPage> {
         switch ((state.status, state.action)) {
           case (AuthStatus.failure, AuthAction.verifyOtp):
             ToastMessageHelper.show(
-              state.failure?.message ??
-                  'Account verification failed. Please try again.',
+              state.failure?.localized(context.l10n) ??
+                  context.l10n.errorGeneric,
             );
           default:
             break;
@@ -74,7 +74,7 @@ class _AboutPageState extends State<AboutPage> {
           SizedBox(height: 16.w),
           Form(
             key: _formKey,
-            child: CustomTextField(
+            child: AppTextField(
               controller: _nameController,
               labelText: context.l10n.yourName,
               hintText: 'e.g. Tanvir Hridoy',

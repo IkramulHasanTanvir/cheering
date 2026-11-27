@@ -36,7 +36,11 @@ class OrderDetailsPage extends StatelessWidget {
             OrderDetailsStatus.initial ||
             OrderDetailsStatus.loading => [const OrderDetailsLoadingWidget()],
             OrderDetailsStatus.failure => [
-              EmptyState(message: state.failure?.message ?? ''),
+              EmptyState(
+                message:
+                    state.failure?.localized(context.l10n) ??
+                    context.l10n.errorGeneric,
+              ),
             ],
             OrderDetailsStatus.success when order == null => [
               EmptyState(message: context.l10n.unableToLoadOrder),
@@ -48,6 +52,7 @@ class OrderDetailsPage extends StatelessWidget {
               OrderDetailsDeliveryCard(
                 address: order.deliveryAddressText,
                 paymentMethod: order.paymentMethod,
+                paymentStatus: order.paymentStatus,
               ),
               SizedBox(height: 20.w),
               OrderDetailsBillCard(order: order),

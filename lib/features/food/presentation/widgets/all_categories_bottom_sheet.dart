@@ -65,7 +65,8 @@ class AllCategoriesBottomSheet extends StatelessWidget {
                         state.allCategories!.isEmpty)) {
                   return Center(
                     child: Text(
-                      state.failure?.message ?? 'Failed to load categories',
+                      state.failure?.localized(context.l10n) ??
+                          context.l10n.errorGeneric,
                       style: context.textTheme.bodyMedium,
                     ),
                   );

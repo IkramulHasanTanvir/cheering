@@ -5,7 +5,7 @@ import 'package:cheering/core/cache/cache_policy.dart';
 import 'package:cheering/core/cache/cache_service.dart';
 import 'package:cheering/core/network/api_result.dart';
 import 'package:cheering/core/utils/mime_utils.dart';
-import 'package:cheering/features/authentication/authentication.dart';
+import 'package:cheering/features/authentication/authentication_data.dart';
 import 'package:cheering/features/profile/data/sources/profile_remote_source.dart';
 import 'package:cheering/features/profile/domain/repositories/profile_repository.dart';
 

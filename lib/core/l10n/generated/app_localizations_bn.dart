@@ -842,4 +842,369 @@ class AppLocalizationsBn extends AppLocalizations {
   String cartItemCount(int count) {
     return '$countটি আইটেম';
   }
+
+  @override
+  String get rider => 'রাইডার';
+
+  @override
+  String get restaurant => 'রেস্টুরেন্ট';
+
+  @override
+  String get selectDeliveryAddress => 'ডেলিভারি ঠিকানা বেছে নিন';
+
+  @override
+  String get applyPromo => 'প্রোমো ব্যবহার করুন';
+
+  @override
+  String get loginRequired => 'লগইন প্রয়োজন';
+
+  @override
+  String get loginRequiredSubtitle => 'চালিয়ে যেতে লগইন বা সাইন আপ করুন।';
+
+  @override
+  String get locationServiceDisabled =>
+      'আপনার ডিভাইসে লোকেশন সার্ভিস বন্ধ আছে।';
+
+  @override
+  String get locationPermissionDenied => 'লোকেশনের অনুমতি দেওয়া হয়নি।';
+
+  @override
+  String get locationPermissionDeniedForever =>
+      'লোকেশনের অনুমতি স্থায়ীভাবে বন্ধ। সেটিংস থেকে চালু করুন।';
+
+  @override
+  String get locationUnavailable => 'আপনার বর্তমান লোকেশন পাওয়া যায়নি।';
+
+  @override
+  String get totalItems => 'মোট আইটেম';
+
+  @override
+  String get minOrderAmount => 'সর্বনিম্ন অর্ডার';
+
+  @override
+  String get itemTotal => 'আইটেমের মোট';
+
+  @override
+  String get subtotal => 'সাবটোটাল';
+
+  @override
+  String get deliveryFee => 'ডেলিভারি ফি';
+
+  @override
+  String get free => 'ফ্রি';
+
+  @override
+  String get deliveryDiscount => 'ডেলিভারি ছাড়';
+
+  @override
+  String get priorityFee => 'প্রায়োরিটি ফি';
+
+  @override
+  String get tax => 'ট্যাক্স';
+
+  @override
+  String get platformFee => 'প্ল্যাটফর্ম ফি';
+
+  @override
+  String get riderTip => 'রাইডার টিপ';
+
+  @override
+  String get discount => 'ছাড়';
+
+  @override
+  String get grandTotal => 'সর্বমোট';
+
+  @override
+  String shareRestaurant(String name, String link) {
+    return 'Cheering এ $name দেখুন!\n$link';
+  }
+
+  @override
+  String distanceKm(Object distance) {
+    return '$distance কিমি';
+  }
+
+  @override
+  String get gettingLocation => 'লোকেশন খোঁজা হচ্ছে...';
+
+  @override
+  String get packagingFee => 'প্যাকেজিং ফি';
+
+  @override
+  String piecesCount(Object count) {
+    return '$countটি';
+  }
+
+  @override
+  String orderNumberLabel(Object id) {
+    return 'অর্ডার $id';
+  }
+
+  @override
+  String todayAt(Object time) {
+    return 'আজ, $time';
+  }
+
+  @override
+  String get sortBy => 'সাজান';
+
+  @override
+  String get priceRange => 'দামের সীমা';
+
+  @override
+  String get dietary => 'খাদ্যাভ্যাস';
+
+  @override
+  String get emailSubtitleSignUp => 'ভেরিফিকেশন কোড পেতে আপনার ইমেইল দিন';
+
+  @override
+  String get emailSubtitleSignIn => 'লগইন করতে ইমেইল ও পাসওয়ার্ড দিন';
+
+  @override
+  String get sendVerificationCode => 'ভেরিফিকেশন কোড পাঠান';
+
+  @override
+  String get continueWithEmail => 'ইমেইল দিয়ে চালিয়ে যান';
+
+  @override
+  String get alreadyHaveAccount => 'আগে থেকেই অ্যাকাউন্ট আছে? ';
+
+  @override
+  String get dontHaveAccount => 'অ্যাকাউন্ট নেই? ';
+
+  @override
+  String resendIn(int seconds) {
+    return '$seconds সেকেন্ড পর আবার পাঠান';
+  }
+
+  @override
+  String get resendCode => 'আবার কোড পাঠান';
+
+  @override
+  String get loginNow => 'এখনই লগইন করুন';
+
+  @override
+  String get proceedToCheckout => 'চেকআউটে যান';
+
+  @override
+  String get delivery => 'ডেলিভারি';
+
+  @override
+  String get pickup => 'পিকআপ';
+
+  @override
+  String get tip => 'টিপ';
+
+  @override
+  String get notNow => 'এখন না';
+
+  @override
+  String get deliveryAddress => 'ডেলিভারি ঠিকানা';
+
+  @override
+  String get placing => 'অর্ডার হচ্ছে...';
+
+  @override
+  String get looksGood => 'ঠিক আছে';
+
+  @override
+  String get watch => 'দেখুন';
+
+  @override
+  String get open => 'খোলা';
+
+  @override
+  String get closed => 'বন্ধ';
+
+  @override
+  String get freeDelivery => 'ফ্রি ডেলিভারি';
+
+  @override
+  String get currentLocation => 'বর্তমান লোকেশন';
+
+  @override
+  String appVersion(String version) {
+    return 'ভার্সন $version';
+  }
+
+  @override
+  String get statusPending => 'অপেক্ষমাণ';
+
+  @override
+  String get statusPreparing => 'তৈরি হচ্ছে';
+
+  @override
+  String get statusReady => 'প্রস্তুত';
+
+  @override
+  String get statusPickedUp => 'রাইডার নিয়েছেন';
+
+  @override
+  String get statusCancelled => 'বাতিল';
+
+  @override
+  String get tagGreatTaste => 'দারুণ স্বাদ';
+
+  @override
+  String get tagFastDelivery => 'দ্রুত ডেলিভারি';
+
+  @override
+  String get tagGoodPackaging => 'ভালো প্যাকেজিং';
+
+  @override
+  String get tagAccurateOrder => 'সঠিক অর্ডার';
+
+  @override
+  String get tagFriendlyRider => 'বন্ধুসুলভ রাইডার';
+
+  @override
+  String get tabAll => 'সব';
+
+  @override
+  String get tabOngoing => 'চলমান';
+
+  @override
+  String get onTheWay => 'পথে আছে';
+
+  @override
+  String get arrivingSoon => 'শীঘ্রই পৌঁছাবে, একটু অপেক্ষা করুন';
+
+  @override
+  String get yourOrderIsReady => 'আপনার অর্ডার প্রস্তুত';
+
+  @override
+  String get orderUpdate => 'অর্ডার আপডেট';
+
+  @override
+  String get trackingReadyMessage =>
+      'আপনার অর্ডার প্রস্তুত। শীঘ্রই একজন রাইডার নিয়ে যাবেন।';
+
+  @override
+  String get trackingOnTheWayMessage =>
+      'আপনার অর্ডার পথে আছে। খাবারের জন্য প্রস্তুত হোন!';
+
+  @override
+  String get trackingDeliveredMessage =>
+      'আপনার অর্ডার পৌঁছে গেছে। খাবার উপভোগ করুন!';
+
+  @override
+  String get trackingUpdatingMessage => 'আপনার অর্ডার আপডেট করা হচ্ছে।';
+
+  @override
+  String restaurantReceivedOrder(String restaurant) {
+    return '$restaurant আপনার অর্ডার পেয়েছে।';
+  }
+
+  @override
+  String restaurantPreparingOrder(String restaurant) {
+    return '$restaurant আপনার অর্ডার তৈরি করছে।';
+  }
+
+  @override
+  String get sortRelevance => 'প্রাসঙ্গিকতা';
+
+  @override
+  String get sortPriceLowToHigh => 'দাম: কম থেকে বেশি';
+
+  @override
+  String get sortRating => 'রেটিং';
+
+  @override
+  String get sortDeliveryTime => 'ডেলিভারি সময়';
+
+  @override
+  String get priceUnder200 => '৳২০০ এর নিচে';
+
+  @override
+  String get dietHealthy => 'স্বাস্থ্যকর';
+
+  @override
+  String get dietVegetarian => 'নিরামিষ';
+
+  @override
+  String get dietSpicy => 'ঝাল';
+
+  @override
+  String get showResults => 'ফলাফল দেখুন';
+
+  @override
+  String showResultCount(int count) {
+    return '$countটি ফলাফল দেখুন';
+  }
+
+  @override
+  String get seeAll => 'সব দেখুন';
+
+  @override
+  String get noDataFound => 'কোনো তথ্য পাওয়া যায়নি';
+
+  @override
+  String get browseFood => 'খাবার দেখুন';
+
+  @override
+  String get payOnline => 'অনলাইনে পেমেন্ট';
+
+  @override
+  String get payOnlineSubtitle => 'বিকাশ, নগদ, রকেট বা কার্ড';
+
+  @override
+  String get payWithEps => 'EPS-এর মাধ্যমে নিরাপদ অনলাইন পেমেন্ট';
+
+  @override
+  String get payment => 'পেমেন্ট';
+
+  @override
+  String get confirmingPayment => 'আপনার পেমেন্ট নিশ্চিত করা হচ্ছে...';
+
+  @override
+  String get confirmingPaymentSubtitle =>
+      'EPS থেকে আপনার পেমেন্ট নিশ্চিত হওয়া পর্যন্ত অপেক্ষা করুন';
+
+  @override
+  String get paymentFailed => 'পেমেন্ট ব্যর্থ হয়েছে';
+
+  @override
+  String paymentFailedReason(String reason) {
+    return 'পেমেন্ট ব্যর্থ হয়েছে: $reason';
+  }
+
+  @override
+  String get paymentCancelled => 'পেমেন্ট বাতিল হয়েছে';
+
+  @override
+  String get paymentExpired => 'পেমেন্টের সময় শেষ। আবার চেষ্টা করুন';
+
+  @override
+  String get paymentPendingUpdateShortly =>
+      'শীঘ্রই আপনার অর্ডারের আপডেট জানানো হবে';
+
+  @override
+  String get addPhoneToPayOnline =>
+      'অনলাইনে পেমেন্ট করতে ঠিকানায় একটি ফোন নম্বর যোগ করুন';
+
+  @override
+  String get addPhone => 'ফোন যোগ করুন';
+
+  @override
+  String get paymentUnavailable =>
+      'এই মুহূর্তে অনলাইন পেমেন্ট চালু নেই। ক্যাশ অন ডেলিভারিতে পেমেন্ট করতে পারেন';
+
+  @override
+  String get paymentGatewayError =>
+      'পেমেন্ট সার্ভিস সাড়া দেয়নি। আবার চেষ্টা করুন। কোনো টাকা কাটা হয়নি';
+
+  @override
+  String paymentResumedOrderPlaced(String orderNumber) {
+    return 'আপনার অনলাইন পেমেন্ট সম্পন্ন হয়েছে। অর্ডার $orderNumber দেওয়া হয়েছে';
+  }
+
+  @override
+  String get paymentPaid => 'পরিশোধিত';
+
+  @override
+  String get paymentRefunded => 'ফেরত দেওয়া হয়েছে';
+
+  @override
+  String get refundHandledByTeam =>
+      'আমাদের টিম আপনার টাকা ফেরতের ব্যবস্থা করছে';
 }

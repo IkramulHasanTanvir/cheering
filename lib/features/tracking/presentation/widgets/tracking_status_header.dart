@@ -27,7 +27,7 @@ class TrackingStatusHeader extends StatelessWidget {
         ),
         SizedBox(height: 28.w),
         Text(
-          TrackingStatus.title(tracking),
+          TrackingStatus.title(tracking, context.l10n),
           style: context.textTheme.headlineSmall.semiBold,
           textAlign: TextAlign.center,
         ),
@@ -37,7 +37,7 @@ class TrackingStatusHeader extends StatelessWidget {
         ],
         SizedBox(height: 12.w),
         Text(
-          TrackingStatus.subtitle(tracking),
+          TrackingStatus.subtitle(tracking, context.l10n),
           style: context.textTheme.bodyMedium.withColor(
             context.colors.textTertiary,
           ),

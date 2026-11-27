@@ -73,7 +73,7 @@ class _SetPasswordPageState extends State<SetPasswordPage> {
         icon: Assets.icons.orderCompleted.svg(height: 80.r, width: 80.r),
         title: context.l10n.passwordChanged,
         description: context.l10n.yourPasswordHasBeenUpdated,
-        buttonLabel: 'Login Now',
+        buttonLabel: context.l10n.loginNow,
         onTapButton: () => dialogContext.go(RoutePaths.login),
       ),
     );
@@ -90,8 +90,8 @@ class _SetPasswordPageState extends State<SetPasswordPage> {
         switch (state.status) {
           case AuthStatus.failure:
             ToastMessageHelper.show(
-              state.failure?.message ??
-                  'Failed to reset password. Please try again.',
+              state.failure?.localized(context.l10n) ??
+                  context.l10n.errorGeneric,
             );
           case AuthStatus.success:
             _showResetSuccessDialog();
@@ -116,14 +116,14 @@ class _SetPasswordPageState extends State<SetPasswordPage> {
             child: Column(
               crossAxisAlignment: CrossAxisAlignment.stretch,
               children: [
-                CustomTextField.password(
+                AppPasswordField(
                   controller: _passwordController,
                   labelText: context.l10n.newPassword,
                   hintText: '••••••••',
                   textInputAction: TextInputAction.next,
                 ),
                 SizedBox(height: 24.w),
-                CustomTextField.password(
+                AppPasswordField(
                   controller: _confirmPasswordController,
                   labelText: context.l10n.reEnterPassword,
                   hintText: '••••••••',

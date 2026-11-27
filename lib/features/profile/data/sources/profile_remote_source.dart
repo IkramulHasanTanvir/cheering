@@ -4,7 +4,7 @@ import 'package:cheering/core/config/api_endpoints.dart';
 import 'package:cheering/core/network/api_result.dart';
 import 'package:cheering/core/network/i_api_client.dart';
 import 'package:cheering/core/utils/json_read.dart';
-import 'package:cheering/features/authentication/authentication.dart';
+import 'package:cheering/features/authentication/authentication_data.dart';
 
 /// Where to PUT a file, and the URL it will be served from afterwards.
 typedef PresignedUpload = ({

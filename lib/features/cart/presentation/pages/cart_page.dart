@@ -105,7 +105,7 @@ class _CartPageState extends State<CartPage> {
               state.cart?.items != null && state.cart!.items.isNotEmpty
               ? CartBottomBarWidget(
                   errorText: state.cart?.restaurantIsOpen == false
-                      ? 'Restaurant is currently closed'
+                      ? context.l10n.restaurantIsCurrentlyClosed
                       : null,
                   onPressed: state.cart?.restaurantIsOpen == false
                       ? null
@@ -119,7 +119,9 @@ class _CartPageState extends State<CartPage> {
             CartStatus.failure => [
               EmptyState(
                 icon: Assets.images.cartEmpty.image(width: 76.w, height: 76.w),
-                message: state.failure?.message ?? 'Something went wrong',
+                message:
+                    state.failure?.localized(context.l10n) ??
+                    context.l10n.errorGeneric,
               ),
             ],
             CartStatus.success

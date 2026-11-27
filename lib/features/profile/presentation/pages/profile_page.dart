@@ -25,8 +25,7 @@ class ProfilePage extends StatelessWidget {
         if (state.status == AuthStatus.failure &&
             state.action == AuthAction.logout) {
           ToastMessageHelper.show(
-            state.failure?.message ??
-                'Logout failed. You have been logged out locally.',
+            state.failure?.localized(context.l10n) ?? context.l10n.errorGeneric,
           );
         }
       },
@@ -127,7 +126,7 @@ class ProfilePage extends StatelessWidget {
         icon: Assets.icons.logoutPop.svg(),
         title: context.l10n.areYouSureWantTo,
         description: context.l10n.youWillNeedToLogin,
-        buttonLabel: 'Logout',
+        buttonLabel: context.l10n.logout,
         buttonBgColor: dialogContext.colors.bgErrorPrimary.withValues(
           alpha: 0.10,
         ),

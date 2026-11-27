@@ -1,3 +1,4 @@
+import 'package:cheering/core/theme/app_text_theme.dart';
 import 'package:cheering/core/widgets/widgets.dart';
 import 'package:cheering/features/about/presentation/content/privacy_html.dart';
 import 'package:flutter/material.dart';
@@ -17,11 +18,9 @@ class PrivacyPage extends StatelessWidget {
       bodyList: [
         HtmlWidget(
           privacyHtml,
-          textStyle: TextStyle(
-            fontSize: 16.r,
-            color: context.colors.textPrimary,
-            height: 1.7,
-          ),
+          textStyle: context.textTheme.bodyLarge
+              .withColor(context.colors.textPrimary)
+              ?.copyWith(height: 1.7),
         ),
         SizedBox(height: 84.w),
       ],

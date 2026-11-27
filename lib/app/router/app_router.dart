@@ -13,6 +13,7 @@ import 'package:cheering/features/cart/cart.dart';
 import 'package:cheering/features/favorites/favorites.dart';
 import 'package:cheering/features/food/food.dart';
 import 'package:cheering/features/orders/orders.dart';
+import 'package:cheering/features/payments/payments.dart';
 import 'package:cheering/features/profile/profile.dart';
 import 'package:cheering/features/search/search.dart';
 import 'package:cheering/features/splash/splash.dart';
@@ -40,6 +41,7 @@ class AppRouter {
       ...favoritesRoutes,
       ...searchRoutes,
       ...cartRoutes,
+      ...paymentsRoutes,
       ...ordersRoutes,
       ...trackingRoutes,
       ...chatRoutes,

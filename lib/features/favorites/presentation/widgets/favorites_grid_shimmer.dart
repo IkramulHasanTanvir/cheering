@@ -13,19 +13,17 @@ SliverGridDelegate favoritesGridDelegate() =>
       childAspectRatio: 174 / 200,
     );
 
-class FavoritesGridShimmer extends StatelessWidget {
+/// Placeholder tiles while favorites load, as a sliver grid.
+class FavoritesGridShimmer extends StatelessWidget with BuildsSliver {
   const FavoritesGridShimmer({super.key, this.count = 6});
 
   final int count;
 
   @override
   Widget build(BuildContext context) {
-    return Padding(
+    return SliverPadding(
       padding: EdgeInsets.all(16.w),
-      child: GridView.builder(
-        physics: const NeverScrollableScrollPhysics(),
-        shrinkWrap: true,
-        padding: EdgeInsets.zero,
+      sliver: SliverGrid.builder(
         gridDelegate: favoritesGridDelegate(),
         itemCount: count,
         itemBuilder: (context, index) => Shimmer.fromColors(

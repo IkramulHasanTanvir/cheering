@@ -11,6 +11,7 @@ class OrderDetailsBillCard extends StatelessWidget {
 
   @override
   Widget build(BuildContext context) {
+    final l10n = context.l10n;
     return Column(
       crossAxisAlignment: CrossAxisAlignment.start,
       children: [
@@ -28,43 +29,37 @@ class OrderDetailsBillCard extends StatelessWidget {
           ],
           child: Column(
             children: [
-              _row(
-                context,
-                'Item total',
+              _BillLine(
+                l10n.itemTotal,
                 '৳${order.itemTotal.toStringAsFixed(0)}',
               ),
               if (order.deliveryFee > 0)
-                _row(
-                  context,
-                  'Delivery fee',
+                _BillLine(
+                  l10n.deliveryFee,
                   '৳${order.deliveryFee.toStringAsFixed(0)}',
                 ),
               if (order.packagingFee > 0)
-                _row(
-                  context,
-                  'Packaging fee',
+                _BillLine(
+                  l10n.packagingFee,
                   '৳${order.packagingFee.toStringAsFixed(0)}',
                 ),
               if (order.taxAmount > 0)
-                _row(context, 'Tax', '৳${order.taxAmount.toStringAsFixed(0)}'),
+                _BillLine(l10n.tax, '৳${order.taxAmount.toStringAsFixed(0)}'),
               if (order.platformFee > 0)
-                _row(
-                  context,
-                  'Platform fee',
+                _BillLine(
+                  l10n.platformFee,
                   '৳${order.platformFee.toStringAsFixed(0)}',
                 ),
               if (order.tip > 0)
-                _row(context, 'Rider tip', '৳${order.tip.toStringAsFixed(0)}'),
+                _BillLine(l10n.riderTip, '৳${order.tip.toStringAsFixed(0)}'),
               if (order.discount > 0)
-                _row(
-                  context,
-                  'Discount',
+                _BillLine(
+                  l10n.discount,
                   '-৳${order.discount.toStringAsFixed(0)}',
                   valueColor: context.colors.bgSuccessSecondary,
                 ),
-              _row(
-                context,
-                '${order.itemCount} pcs',
+              _BillLine(
+                l10n.piecesCount(order.itemCount),
                 '৳${order.grandTotal.toStringAsFixed(0)}',
                 valueColor: context.colors.primary,
                 fontWeight: FontWeight.w600,
@@ -76,15 +71,25 @@ class OrderDetailsBillCard extends StatelessWidget {
       ],
     );
   }
+}
 
-  Widget _row(
-    BuildContext context,
-    String title,
-    String amount, {
-    Color? valueColor,
-    FontWeight? fontWeight,
-    bool showDivider = true,
-  }) {
+class _BillLine extends StatelessWidget {
+  const _BillLine(
+    this.title,
+    this.amount, {
+    this.valueColor,
+    this.fontWeight,
+    this.showDivider = true,
+  });
+
+  final String title;
+  final String amount;
+  final Color? valueColor;
+  final FontWeight? fontWeight;
+  final bool showDivider;
+
+  @override
+  Widget build(BuildContext context) {
     return CustomContainer(
       paddingAll: 16.w,
       border: showDivider

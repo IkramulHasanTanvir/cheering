@@ -1,3 +1,4 @@
+import 'package:cheering/core/l10n/l10n.dart';
 import 'package:cheering/core/common_widgets/custom_filter_chip.dart';
 import 'package:cheering/features/orders/domain/entities/order_requests.dart';
 import 'package:cheering/features/orders/presentation/bloc/order_list_bloc.dart';
@@ -10,15 +11,15 @@ import 'package:cheering/features/orders/presentation/bloc/order_list_state.dart
 
 class _OrderTab {
   const _OrderTab(this.label, this.filter);
-  final String label;
+  final String Function(AppLocalizations l10n) label;
   final String? filter;
 }
 
-const _tabs = [
-  _OrderTab('All', null),
-  _OrderTab('Ongoing', 'ACTIVE'),
-  _OrderTab('Delivered', 'DELIVERED'),
-  _OrderTab('Cancelled', 'CANCELLED'),
+final _tabs = [
+  _OrderTab((l) => l.tabAll, null),
+  _OrderTab((l) => l.tabOngoing, 'ACTIVE'),
+  _OrderTab((l) => l.delivered, 'DELIVERED'),
+  _OrderTab((l) => l.statusCancelled, 'CANCELLED'),
 ];
 
 class OrderStatusTabs extends StatelessWidget {
@@ -44,7 +45,7 @@ class OrderStatusTabs extends StatelessWidget {
               final tab = _tabs[index];
 
               return CustomFilterChip(
-                label: tab.label,
+                label: tab.label(context.l10n),
                 isSelected: tab.filter == selected,
                 onTap: () {
                   context.read<OrderListBloc>().add(

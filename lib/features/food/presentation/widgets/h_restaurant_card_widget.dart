@@ -57,7 +57,7 @@ class HRestaurantCardWidget extends StatelessWidget {
                           context.l10n.closedForNow,
                           style: context.textTheme.titleSmall
                               .withColor(context.colors.white)
-                              ?.copyWith(fontSize: 10.w),
+                              ?.copyWith(fontSize: 10.r),
                           textAlign: TextAlign.center,
                         ),
                       ),
@@ -118,9 +118,8 @@ class HRestaurantCardWidget extends StatelessWidget {
                     maxLines: 1,
                     overflow: TextOverflow.ellipsis,
                     text: TextSpan(
-                      style: TextStyle(
-                        fontSize: 12.r,
-                        color: context.colors.textSecondary,
+                      style: context.textTheme.bodySmall.withColor(
+                        context.colors.textSecondary,
                       ),
                       children: [
                         WidgetSpan(
@@ -147,8 +146,8 @@ class HRestaurantCardWidget extends StatelessWidget {
                         ),
                         TextSpan(
                           text: isFreeDelivery
-                              ? ' Free (${restaurant?.distanceKm.toStringAsFixed(1) ?? 0.0}Km)  ·  '
-                              : ' ৳${restaurant?.deliveryFee.toStringAsFixed(0) ?? 0}(${restaurant?.distanceKm.toStringAsFixed(1) ?? 0.0}Km)  ·  ',
+                              ? ' ${context.l10n.free} (${context.l10n.distanceKm(restaurant?.distanceKm.toStringAsFixed(1) ?? 0.0)})  ·  '
+                              : ' ৳${restaurant?.deliveryFee.toStringAsFixed(0) ?? 0}(${context.l10n.distanceKm(restaurant?.distanceKm.toStringAsFixed(1) ?? 0.0)})  ·  ',
                           style: isFreeDelivery
                               ? TextStyle(
                                   color: context.colors.success,

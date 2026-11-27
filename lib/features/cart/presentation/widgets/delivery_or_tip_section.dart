@@ -51,7 +51,7 @@ class _DeliveryOrTipSectionState extends State<DeliveryOrTipSection> {
                 padding: EdgeInsets.all(12.r),
                 child: DeliveryModeToggleWidget(
                   selectedIndex: deliveryTypeIndex,
-                  options: const ['Delivery', 'Tip'],
+                  options: [context.l10n.delivery, context.l10n.tip],
                   showIcons: false,
                   onChanged: (index) {
                     _deliveryTypeNotifier.value = index;

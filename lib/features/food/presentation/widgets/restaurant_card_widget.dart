@@ -113,11 +113,9 @@ class RestaurantCardWidget extends StatelessWidget {
               maxLines: 2,
               overflow: TextOverflow.ellipsis,
               text: TextSpan(
-                style: TextStyle(
-                  height: 1.55,
-                  fontSize: 12.r,
-                  color: context.colors.textTertiary,
-                ),
+                style: context.textTheme.bodySmall
+                    .withColor(context.colors.textTertiary)
+                    ?.copyWith(height: 1.55),
                 children: [
                   WidgetSpan(
                     alignment: PlaceholderAlignment.middle,
@@ -131,7 +129,7 @@ class RestaurantCardWidget extends StatelessWidget {
                   ),
                   TextSpan(
                     text: isFreeDelivery
-                        ? ' Free Delivery '
+                        ? ' ${context.l10n.freeDelivery} '
                         : ' ৳${restaurant.deliveryFee.toStringAsFixed(0)} ',
                     style: isFreeDelivery
                         ? TextStyle(

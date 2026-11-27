@@ -8,13 +8,15 @@ class DeliveryModeToggleWidget extends StatelessWidget {
     super.key,
     required this.selectedIndex,
     required this.onChanged,
-    this.options = const ['Delivery', 'Pickup'],
+    this.options,
     this.showIcons = true,
   });
 
   final int selectedIndex;
   final ValueChanged<int> onChanged;
-  final List<String> options;
+
+  /// Defaults to Delivery / Pickup.
+  final List<String>? options;
   final bool showIcons;
 
   Alignment _getAlignment(int index, int total) {
@@ -25,6 +27,8 @@ class DeliveryModeToggleWidget extends StatelessWidget {
 
   @override
   Widget build(BuildContext context) {
+    final options =
+        this.options ?? [context.l10n.delivery, context.l10n.pickup];
     return CustomContainer(
       height: 40.r,
       color: context.colors.bgTertiary,

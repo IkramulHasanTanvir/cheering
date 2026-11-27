@@ -69,9 +69,8 @@ class RateRiderCard extends StatelessWidget {
                         maxLines: 1,
                         overflow: TextOverflow.ellipsis,
                         text: TextSpan(
-                          style: TextStyle(
-                            fontSize: 12.r,
-                            color: context.colors.textTertiary,
+                          style: context.textTheme.bodySmall.withColor(
+                            context.colors.textTertiary,
                           ),
                           children: [
                             WidgetSpan(

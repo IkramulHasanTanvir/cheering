@@ -853,4 +853,374 @@ class AppLocalizationsEn extends AppLocalizations {
     );
     return '$_temp0';
   }
+
+  @override
+  String get rider => 'Rider';
+
+  @override
+  String get restaurant => 'Restaurant';
+
+  @override
+  String get selectDeliveryAddress => 'Select Delivery Address';
+
+  @override
+  String get applyPromo => 'Apply Promo';
+
+  @override
+  String get loginRequired => 'Login Required';
+
+  @override
+  String get loginRequiredSubtitle => 'Please log in or sign up to continue.';
+
+  @override
+  String get locationServiceDisabled =>
+      'Location services are disabled on your device.';
+
+  @override
+  String get locationPermissionDenied => 'Location permissions are denied.';
+
+  @override
+  String get locationPermissionDeniedForever =>
+      'Location permissions are permanently denied.';
+
+  @override
+  String get locationUnavailable => 'Unable to get your current location.';
+
+  @override
+  String get totalItems => 'Total Items';
+
+  @override
+  String get minOrderAmount => 'Min Order Amount';
+
+  @override
+  String get itemTotal => 'Item total';
+
+  @override
+  String get subtotal => 'Subtotal';
+
+  @override
+  String get deliveryFee => 'Delivery fee';
+
+  @override
+  String get free => 'Free';
+
+  @override
+  String get deliveryDiscount => 'Delivery discount';
+
+  @override
+  String get priorityFee => 'Priority fee';
+
+  @override
+  String get tax => 'Tax';
+
+  @override
+  String get platformFee => 'Platform fee';
+
+  @override
+  String get riderTip => 'Rider tip';
+
+  @override
+  String get discount => 'Discount';
+
+  @override
+  String get grandTotal => 'Grand Total';
+
+  @override
+  String shareRestaurant(String name, String link) {
+    return 'Check out $name on Cheering!\n$link';
+  }
+
+  @override
+  String distanceKm(Object distance) {
+    return '${distance}Km';
+  }
+
+  @override
+  String get gettingLocation => 'Getting location...';
+
+  @override
+  String get packagingFee => 'Packaging fee';
+
+  @override
+  String piecesCount(Object count) {
+    return '$count pcs';
+  }
+
+  @override
+  String orderNumberLabel(Object id) {
+    return 'Order $id';
+  }
+
+  @override
+  String todayAt(Object time) {
+    return 'Today, $time';
+  }
+
+  @override
+  String get sortBy => 'Sort by';
+
+  @override
+  String get priceRange => 'Price range';
+
+  @override
+  String get dietary => 'Dietary';
+
+  @override
+  String get emailSubtitleSignUp =>
+      'Enter your email to receive a verification code';
+
+  @override
+  String get emailSubtitleSignIn => 'Enter your email and password to sign in';
+
+  @override
+  String get sendVerificationCode => 'Send Verification Code';
+
+  @override
+  String get continueWithEmail => 'Continue with Email';
+
+  @override
+  String get alreadyHaveAccount => 'Already have an account? ';
+
+  @override
+  String get dontHaveAccount => 'Don\'t have an account? ';
+
+  @override
+  String resendIn(int seconds) {
+    return 'Resend in (${seconds}s)';
+  }
+
+  @override
+  String get resendCode => 'Resend Code';
+
+  @override
+  String get loginNow => 'Login Now';
+
+  @override
+  String get proceedToCheckout => 'Proceed to checkout';
+
+  @override
+  String get delivery => 'Delivery';
+
+  @override
+  String get pickup => 'Pickup';
+
+  @override
+  String get tip => 'Tip';
+
+  @override
+  String get notNow => 'Not now';
+
+  @override
+  String get deliveryAddress => 'Delivery Address';
+
+  @override
+  String get placing => 'Placing...';
+
+  @override
+  String get looksGood => 'Looks Good';
+
+  @override
+  String get watch => 'Watch';
+
+  @override
+  String get open => 'Open';
+
+  @override
+  String get closed => 'Closed';
+
+  @override
+  String get freeDelivery => 'Free Delivery';
+
+  @override
+  String get currentLocation => 'Current Location';
+
+  @override
+  String appVersion(String version) {
+    return 'Version $version';
+  }
+
+  @override
+  String get statusPending => 'Pending';
+
+  @override
+  String get statusPreparing => 'Preparing';
+
+  @override
+  String get statusReady => 'Ready';
+
+  @override
+  String get statusPickedUp => 'Picked up';
+
+  @override
+  String get statusCancelled => 'Cancelled';
+
+  @override
+  String get tagGreatTaste => 'Great taste';
+
+  @override
+  String get tagFastDelivery => 'Fast delivery';
+
+  @override
+  String get tagGoodPackaging => 'Good packaging';
+
+  @override
+  String get tagAccurateOrder => 'Accurate order';
+
+  @override
+  String get tagFriendlyRider => 'Friendly rider';
+
+  @override
+  String get tabAll => 'All';
+
+  @override
+  String get tabOngoing => 'Ongoing';
+
+  @override
+  String get onTheWay => 'On the way';
+
+  @override
+  String get arrivingSoon => 'Arriving soon, please wait';
+
+  @override
+  String get yourOrderIsReady => 'Your order is ready';
+
+  @override
+  String get orderUpdate => 'Order update';
+
+  @override
+  String get trackingReadyMessage =>
+      'Your order is ready. A rider will pick it up soon.';
+
+  @override
+  String get trackingOnTheWayMessage =>
+      'Your order is on the way. Get ready to enjoy your food!';
+
+  @override
+  String get trackingDeliveredMessage =>
+      'Your order has been delivered. Enjoy your food!';
+
+  @override
+  String get trackingUpdatingMessage => 'We are updating your order.';
+
+  @override
+  String restaurantReceivedOrder(String restaurant) {
+    return '$restaurant received your order.';
+  }
+
+  @override
+  String restaurantPreparingOrder(String restaurant) {
+    return '$restaurant is preparing your order.';
+  }
+
+  @override
+  String get sortRelevance => 'Relevance';
+
+  @override
+  String get sortPriceLowToHigh => 'Price: low to high';
+
+  @override
+  String get sortRating => 'Rating';
+
+  @override
+  String get sortDeliveryTime => 'Delivery time';
+
+  @override
+  String get priceUnder200 => 'Under ৳200';
+
+  @override
+  String get dietHealthy => 'Healthy';
+
+  @override
+  String get dietVegetarian => 'Vegetarian';
+
+  @override
+  String get dietSpicy => 'Spicy';
+
+  @override
+  String get showResults => 'Show results';
+
+  @override
+  String showResultCount(int count) {
+    String _temp0 = intl.Intl.pluralLogic(
+      count,
+      locale: localeName,
+      other: 'Show $count results',
+      one: 'Show 1 result',
+    );
+    return '$_temp0';
+  }
+
+  @override
+  String get seeAll => 'See All';
+
+  @override
+  String get noDataFound => 'No data found';
+
+  @override
+  String get browseFood => 'Browse Food';
+
+  @override
+  String get payOnline => 'Pay online';
+
+  @override
+  String get payOnlineSubtitle => 'bKash, Nagad, Rocket or card';
+
+  @override
+  String get payWithEps => 'Secure online payment by EPS';
+
+  @override
+  String get payment => 'Payment';
+
+  @override
+  String get confirmingPayment => 'Confirming your payment...';
+
+  @override
+  String get confirmingPaymentSubtitle =>
+      'Please wait while we confirm your payment with EPS';
+
+  @override
+  String get paymentFailed => 'Payment failed';
+
+  @override
+  String paymentFailedReason(String reason) {
+    return 'Payment failed: $reason';
+  }
+
+  @override
+  String get paymentCancelled => 'Payment cancelled';
+
+  @override
+  String get paymentExpired => 'Payment expired. Please try again';
+
+  @override
+  String get paymentPendingUpdateShortly => 'We\'ll update your order shortly';
+
+  @override
+  String get addPhoneToPayOnline =>
+      'Add a phone number to your address to pay online';
+
+  @override
+  String get addPhone => 'Add phone';
+
+  @override
+  String get paymentUnavailable =>
+      'Online payment isn\'t available right now. You can pay with cash on delivery';
+
+  @override
+  String get paymentGatewayError =>
+      'Payment service didn\'t respond. Try again. Nothing was charged';
+
+  @override
+  String paymentResumedOrderPlaced(String orderNumber) {
+    return 'Your online payment went through. Order $orderNumber is placed';
+  }
+
+  @override
+  String get paymentPaid => 'Paid';
+
+  @override
+  String get paymentRefunded => 'Refunded';
+
+  @override
+  String get refundHandledByTeam => 'Your refund is being handled by our team';
 }

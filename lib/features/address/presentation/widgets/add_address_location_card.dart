@@ -47,7 +47,7 @@ class AddAddressLocationCard extends StatelessWidget {
               crossAxisAlignment: CrossAxisAlignment.start,
               children: [
                 Text(
-                  address?.city ?? 'Select Delivery Address',
+                  address?.city ?? context.l10n.selectDeliveryAddress,
                   style: context.textTheme.labelLarge,
                   maxLines: 1,
                   overflow: TextOverflow.ellipsis,

@@ -22,7 +22,7 @@ final class AuthBloc extends Bloc<AuthEvent, AuthState> {
         ),
       ) {
     on<AuthSubmission>(_onSubmitted, transformer: droppable());
-    on<BiometricsDeclined>(_onBiometricsDeclined);
+    on<BiometricsDeclined>(_onBiometricsDeclined, transformer: droppable());
     on<ToggleAuthMode>(
       (event, emit) => emit(
         AuthState(

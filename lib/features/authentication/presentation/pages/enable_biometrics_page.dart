@@ -55,7 +55,8 @@ class _EnableBiometricsPageState extends State<EnableBiometricsPage> {
         switch ((state.status, state.action)) {
           case (AuthStatus.failure, AuthAction.enableBiometrics):
             ToastMessageHelper.show(
-              state.failure?.message ?? 'Could not enable biometrics.',
+              state.failure?.localized(context.l10n) ??
+                  context.l10n.errorGeneric,
             );
           case (AuthStatus.success, AuthAction.enableBiometrics):
             _goToApp();

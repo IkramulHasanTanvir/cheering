@@ -65,7 +65,7 @@ class _TrackingTimelineItem extends StatelessWidget {
                 width: 28.w,
                 height: 28.w,
                 radiusAll: 28,
-                color: isCompleted ? active : const Color(0xffCBD5E1),
+                color: isCompleted ? active : context.colors.borderPrimary,
                 bordersColor: isCompleted ? active : inactive,
                 alignment: Alignment.center,
                 child: step.icon,

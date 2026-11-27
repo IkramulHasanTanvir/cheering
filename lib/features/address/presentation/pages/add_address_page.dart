@@ -105,7 +105,8 @@ class _AddAddressPageState extends State<AddAddressPage> {
             context.pop(true);
           case AddressMutationStatus.failure:
             ToastMessageHelper.show(
-              state.failure?.message ?? 'Failed to save address',
+              state.failure?.localized(context.l10n) ??
+                  context.l10n.errorGeneric,
             );
             context.read<AddressBloc>().add(const AddressMutationReset());
           case AddressMutationStatus.initial:
@@ -139,13 +140,13 @@ class _AddAddressPageState extends State<AddAddressPage> {
             key: _formKey,
             child: Column(
               children: [
-                CustomTextField(
+                AppTextField(
                   labelText: context.l10n.houseRoadBlock,
                   hintText: 'House 12, Road 8',
                   controller: _houseController,
                 ),
                 SizedBox(height: 12.w),
-                CustomTextField(
+                AppTextField(
                   onTap: _changeLocation,
                   readOnly: true,
                   labelText: context.l10n.area,
@@ -153,14 +154,14 @@ class _AddAddressPageState extends State<AddAddressPage> {
                   controller: _areaController,
                 ),
                 SizedBox(height: 12.w),
-                CustomTextField(
+                AppTextField(
                   labelText: context.l10n.landmarkHelpsTheRiderFind,
                   hintText: 'Near City Bank, Blue gate',
                   controller: _landmarkController,
                   validatorType: null,
                 ),
                 SizedBox(height: 12.w),
-                CustomTextField(
+                AppTextField(
                   labelText: context.l10n.phoneNumber,
                   hintText: '01************',
                   controller: _phoneController,

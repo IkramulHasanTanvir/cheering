@@ -1,7 +1,6 @@
 import 'dart:async';
 import 'dart:convert';
 
-import 'package:cheering/features/orders/data/codecs/order_codecs.dart';
 import 'package:cheering/features/orders/domain/entities/order_requests.dart';
 import 'package:cheering/features/orders/orders.dart';
 import 'package:cheering/features/orders/presentation/bloc/order_details_bloc.dart';
@@ -12,6 +11,7 @@ import 'package:cheering/features/orders/presentation/bloc/rate_order_bloc.dart'
 import 'package:cheering/features/orders/presentation/bloc/rate_order_event.dart';
 import 'package:cheering/features/orders/presentation/bloc/rate_order_state.dart';
 import 'package:flutter_test/flutter_test.dart';
+import 'package:cheering/features/orders/data/codecs/orders_query_params.dart';
 
 Order _order(String id, String status) => Order(
   id: id,

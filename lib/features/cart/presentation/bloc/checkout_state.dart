@@ -4,8 +4,29 @@ import 'package:flutter/foundation.dart';
 import 'package:cheering/core/errors/app_exception.dart';
 import 'package:cheering/features/cart/domain/entities/cart_requests.dart';
 import 'package:cheering/features/cart/domain/entities/checkout_summary.dart';
+import 'package:cheering/features/payments/payments.dart';
 
 enum CheckoutStatus { initial, loading, success, failure }
+
+/// Where an online payment of this checkout stands.
+enum OnlinePaymentStep {
+  /// No online payment, or the last one is done with.
+  none,
+
+  /// Started: the customer is to pay on EPS's page.
+  awaitingCustomer,
+
+  /// Back from EPS's page; asking the server whether it was paid.
+  confirming,
+
+  /// Ended without an order (failed, cancelled or expired). Back to
+  /// checkout; the cart is untouched.
+  notPaid,
+
+  /// EPS has not confirmed in time. The server keeps checking and creates
+  /// the order later.
+  stillPending,
+}
 
 /// The order created by a successful checkout.
 @immutable
@@ -33,11 +54,13 @@ final class CheckoutState extends Equatable {
     this.status = CheckoutStatus.initial,
     this.query,
     this.summary,
-    this.paymentMethod = 'COD',
+    this.paymentMethod = PaymentMethods.cash,
     this.loadFailure,
     this.isPlacingOrder = false,
     this.placedOrder,
     this.placeFailure,
+    this.onlinePayment,
+    this.paymentStep = OnlinePaymentStep.none,
   });
 
   final CheckoutStatus status;
@@ -53,6 +76,18 @@ final class CheckoutState extends Equatable {
   /// The last failed order attempt. Shown once as a toast.
   final AppException? placeFailure;
 
+  /// The online payment of this checkout, as last reported by the server.
+  final OnlinePayment? onlinePayment;
+  final OnlinePaymentStep paymentStep;
+
+  bool get paysOnline => paymentMethod == PaymentMethods.online;
+
+  /// An order is being placed or paid for; checkout choices are locked.
+  bool get isBusy =>
+      isPlacingOrder ||
+      paymentStep == OnlinePaymentStep.awaitingCustomer ||
+      paymentStep == OnlinePaymentStep.confirming;
+
   CheckoutState copyWith({
     CheckoutStatus? status,
     CheckoutQuery? query,
@@ -62,6 +97,8 @@ final class CheckoutState extends Equatable {
     bool? isPlacingOrder,
     PlacedOrder? placedOrder,
     AppException? placeFailure,
+    OnlinePayment? onlinePayment,
+    OnlinePaymentStep? paymentStep,
   }) => CheckoutState(
     status: status ?? this.status,
     query: query ?? this.query,
@@ -71,6 +108,8 @@ final class CheckoutState extends Equatable {
     isPlacingOrder: isPlacingOrder ?? this.isPlacingOrder,
     placedOrder: placedOrder ?? this.placedOrder,
     placeFailure: placeFailure ?? this.placeFailure,
+    onlinePayment: onlinePayment ?? this.onlinePayment,
+    paymentStep: paymentStep ?? this.paymentStep,
   );
 
   @override
@@ -83,5 +122,7 @@ final class CheckoutState extends Equatable {
     isPlacingOrder,
     placedOrder,
     placeFailure,
+    onlinePayment,
+    paymentStep,
   ];
 }

@@ -7,13 +7,13 @@ import 'package:cheering/core/widgets/widgets.dart';
 class EmptyState extends StatelessWidget {
   const EmptyState({
     super.key,
-    this.message = 'No data found',
+    this.message,
     this.subMessage,
     this.icon,
     this.onPressed,
-    this.buttonText = 'Browse Food',
+    this.buttonText,
   });
-  final String message;
+  final String? message;
   final String? subMessage;
   final Widget? icon;
   final VoidCallback? onPressed;
@@ -30,8 +30,8 @@ class EmptyState extends StatelessWidget {
             icon ?? Assets.images.empty.image(width: 258.w, height: 238.w),
             SizedBox(height: 16.w),
             Text(
-              message,
-              style: context.textTheme.titleSmall?.copyWith(fontSize: 20.w),
+              message ?? context.l10n.noDataFound,
+              style: context.textTheme.titleLarge.semiBold,
               textAlign: TextAlign.center,
             ),
             if (subMessage != null)
@@ -51,7 +51,7 @@ class EmptyState extends StatelessWidget {
                 width: 218.w,
                 height: 48.w,
                 onPressed: onPressed,
-                text: buttonText,
+                text: buttonText ?? context.l10n.browseFood,
               ),
             ],
           ],

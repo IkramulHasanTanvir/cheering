@@ -4,7 +4,7 @@ import 'package:go_router/go_router.dart';
 
 import 'package:cheering/core/theme/app_theme_colors.dart';
 import 'package:cheering/core/utils/assets/assets.gen.dart';
-import 'package:cheering/core/utils/assets/fonts.gen.dart';
+import 'package:cheering/core/theme/app_text_theme.dart';
 
 class CustomSliverAppBar extends StatelessWidget {
   const CustomSliverAppBar({
@@ -105,22 +105,6 @@ class CustomSliverAppBar extends StatelessWidget {
     );
   }
 
-  Widget _buildChildOverlay() {
-    final overlay = Align(
-      alignment: flexibleAlignment,
-      child: Padding(
-        padding: EdgeInsets.only(
-          left: 16.w,
-          right: 16.w,
-          top: _toolbarH + (flexiblePaddingTop ?? 0),
-        ),
-        child: flexibleChild,
-      ),
-    );
-
-    return safeArea ? SafeArea(child: overlay) : overlay;
-  }
-
   Widget? _buildFlexibleContent() {
     if (flexibleBackground == null && flexibleChild == null) {
       return null;
@@ -131,41 +115,25 @@ class CustomSliverAppBar extends StatelessWidget {
     }
 
     if (flexibleBackground == null) {
-      return _buildChildOverlay();
+      return _FlexibleOverlay(
+        alignment: flexibleAlignment,
+        top: _toolbarH + (flexiblePaddingTop ?? 0),
+        safeArea: safeArea,
+        child: flexibleChild!,
+      );
     }
 
     return Stack(
       children: [
         Positioned.fill(child: flexibleBackground!),
-        _buildChildOverlay(),
+        _FlexibleOverlay(
+          alignment: flexibleAlignment,
+          top: _toolbarH + (flexiblePaddingTop ?? 0),
+          safeArea: safeArea,
+          child: flexibleChild!,
+        ),
       ],
     );
-  }
-
-  Widget _buildTitleWidget(Color foreground) {
-    return titleWidget ??
-        Text(
-          title ?? '',
-          style: TextStyle(
-            fontFamily: FontFamily.sFPro,
-            fontWeight: FontWeight.w600,
-            fontSize: titleSize.sp,
-            color: foreground,
-          ),
-        );
-  }
-
-  Widget _buildCollapsedTitleWidget(Color foreground) {
-    return titleWidget ??
-        Text(
-          collapsedTitle ?? title ?? '',
-          style: TextStyle(
-            fontFamily: FontFamily.sFPro,
-            fontWeight: FontWeight.w600,
-            fontSize: titleSize.sp,
-            color: foreground,
-          ),
-        );
   }
 
   @override
@@ -179,8 +147,16 @@ class CustomSliverAppBar extends StatelessWidget {
     final builtLeading = _buildLeading(context);
 
     // Pre-build scroll-independent widgets
-    final expandedTitle = _buildTitleWidget(foreground);
-    final collapsedTitleWidget = _buildCollapsedTitleWidget(foreground);
+    final expandedTitle =
+        titleWidget ??
+        _BarTitle(title ?? '', size: titleSize, color: foreground);
+    final collapsedTitleWidget =
+        titleWidget ??
+        _BarTitle(
+          collapsedTitle ?? title ?? '',
+          size: titleSize,
+          color: foreground,
+        );
     const titleSpacingWithLeading = 0.0;
     final titleSpacingWithout = 16.w;
 
@@ -250,6 +226,50 @@ class CustomSliverAppBar extends StatelessWidget {
           flexibleSpace: resolvedFlexibleSpace,
         );
       },
+    );
+  }
+}
+
+class _FlexibleOverlay extends StatelessWidget {
+  const _FlexibleOverlay({
+    required this.alignment,
+    required this.top,
+    required this.safeArea,
+    required this.child,
+  });
+
+  final AlignmentGeometry alignment;
+  final double top;
+  final bool safeArea;
+  final Widget child;
+
+  @override
+  Widget build(BuildContext context) {
+    final overlay = Align(
+      alignment: alignment,
+      child: Padding(
+        padding: EdgeInsets.only(left: 16.w, right: 16.w, top: top),
+        child: child,
+      ),
+    );
+    return safeArea ? SafeArea(child: overlay) : overlay;
+  }
+}
+
+class _BarTitle extends StatelessWidget {
+  const _BarTitle(this.text, {required this.size, required this.color});
+
+  final String text;
+  final double size;
+  final Color color;
+
+  @override
+  Widget build(BuildContext context) {
+    return Text(
+      text,
+      style: context.textTheme.titleMedium
+          .withColor(color)
+          ?.copyWith(fontSize: size.r),
     );
   }
 }

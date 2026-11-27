@@ -76,25 +76,32 @@ class QuantityButton extends StatelessWidget {
       child: _hasQuantity
           ? KeyedSubtree(
               key: const ValueKey('quantity_control'),
-              child: _buildQuantityControl(context),
+              child: _QuantityControl(button: this),
             )
           : KeyedSubtree(
               key: const ValueKey('add_button'),
-              child: _buildAddButton(context),
+              child: _AddButton(button: this),
             ),
     );
   }
+}
 
-  Widget _buildAddButton(BuildContext context) {
+class _AddButton extends StatelessWidget {
+  const _AddButton({required this.button});
+
+  final QuantityButton button;
+
+  @override
+  Widget build(BuildContext context) {
     final effectiveAddPadding =
-        paddingAll ?? _bySize(small: 3.r, medium: 4.r, big: 6.r);
+        button.paddingAll ?? button._bySize(small: 3.r, medium: 4.r, big: 6.r);
     final effectiveAddIconSize =
-        iconSize ?? _bySize(small: 16.r, medium: 24.r, big: 26.r);
-    final borderWidth = _bySize(small: 1.0, medium: 1.5, big: 2.0);
+        button.iconSize ?? button._bySize(small: 16.r, medium: 24.r, big: 26.r);
+    final borderWidth = button._bySize(small: 1.0, medium: 1.5, big: 2.0);
     return CustomContainer(
       onTap: () {
         HapticFeedback.lightImpact();
-        onIncrement.call();
+        button.onIncrement.call();
       },
       paddingAll: effectiveAddPadding,
       shape: BoxShape.circle,
@@ -107,24 +114,35 @@ class QuantityButton extends StatelessWidget {
       ),
     );
   }
+}
 
-  Widget _buildQuantityControl(BuildContext context) {
-    final isDelete = (count ?? 0) <= 1;
+class _QuantityControl extends StatelessWidget {
+  const _QuantityControl({required this.button});
+
+  final QuantityButton button;
+
+  @override
+  Widget build(BuildContext context) {
+    final isDelete = (button.count ?? 0) <= 1;
     final effectiveIconSize =
-        iconSize ?? _bySize(small: 14.r, medium: 20.r, big: 22.r);
+        button.iconSize ?? button._bySize(small: 14.r, medium: 20.r, big: 22.r);
     final effectiveButtonPadding =
-        paddingAll ?? _bySize(small: 4.r, medium: 5.r, big: 8.r);
-    final buttonRadius = _bySize(small: 4.r, medium: 8.r, big: 10.r);
-    final containerRadius = _bySize(small: 6.r, medium: 10.r, big: 12.r);
+        button.paddingAll ?? button._bySize(small: 4.r, medium: 5.r, big: 8.r);
+    final buttonRadius = button._bySize(small: 4.r, medium: 8.r, big: 10.r);
+    final containerRadius = button._bySize(small: 6.r, medium: 10.r, big: 12.r);
     final effectiveFontSize =
-        fontSize ?? _bySize(small: 12.r, medium: 16.r, big: 18.r);
-    final textFontWeight = _bySize(
+        button.fontSize ?? button._bySize(small: 12.r, medium: 16.r, big: 18.r);
+    final textFontWeight = button._bySize(
       small: FontWeight.w600,
       medium: FontWeight.w500,
       big: FontWeight.w600,
     );
-    final horizontalPadding = _bySize(small: 6.w, medium: 10.w, big: 14.w);
-    final containerPadding = _bySize(small: 2.r, medium: 2.r, big: 3.r);
+    final horizontalPadding = button._bySize(
+      small: 6.w,
+      medium: 10.w,
+      big: 14.w,
+    );
+    final containerPadding = button._bySize(small: 2.r, medium: 2.r, big: 3.r);
 
     return CustomContainer(
       color: context.colors.bgTertiary,
@@ -136,14 +154,14 @@ class QuantityButton extends StatelessWidget {
           CustomContainer(
             onTap: () {
               HapticFeedback.lightImpact();
-              onDecrement.call();
+              button.onDecrement.call();
             },
             paddingAll: effectiveButtonPadding,
             radiusAll: buttonRadius,
             color: context.colors.background,
             child: AnimatedSwitcher(
               duration: const Duration(milliseconds: 180),
-              transitionBuilder: _scaleFadeTransition,
+              transitionBuilder: QuantityButton._scaleFadeTransition,
               child: Icon(
                 isDelete ? Icons.delete_outline_rounded : Icons.remove,
                 key: ValueKey<bool>(isDelete),
@@ -157,7 +175,7 @@ class QuantityButton extends StatelessWidget {
           Padding(
             padding: EdgeInsets.symmetric(horizontal: horizontalPadding),
             child: Text(
-              '$count',
+              '${button.count}',
               style: context.textTheme.titleSmall?.copyWith(
                 fontSize: effectiveFontSize,
                 fontWeight: textFontWeight,
@@ -167,7 +185,7 @@ class QuantityButton extends StatelessWidget {
           CustomContainer(
             onTap: () {
               HapticFeedback.lightImpact();
-              onIncrement.call();
+              button.onIncrement.call();
             },
             paddingAll: effectiveButtonPadding,
             radiusAll: buttonRadius,

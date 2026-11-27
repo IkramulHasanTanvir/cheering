@@ -6,7 +6,9 @@ import 'package:cheering/core/widgets/widgets.dart';
 import 'package:cheering/features/food/presentation/bloc/restaurant_list_bloc.dart';
 import 'package:cheering/features/food/presentation/bloc/restaurant_list_state.dart';
 
-class AllRestaurantsSection extends StatelessWidget {
+/// Every restaurant, open ones first, as a sliver: only the cards on screen
+/// are built.
+class AllRestaurantsSection extends StatelessWidget with BuildsSliver {
   const AllRestaurantsSection({super.key});
 
   @override
@@ -14,7 +16,7 @@ class AllRestaurantsSection extends StatelessWidget {
     return BlocBuilder<RestaurantListBloc, RestaurantListState>(
       builder: (context, state) {
         if (state.restaurants.isEmpty) {
-          return const SizedBox.shrink();
+          return const SliverToBoxAdapter(child: SizedBox.shrink());
         }
 
         final sortedRestaurants = [
@@ -22,30 +24,26 @@ class AllRestaurantsSection extends StatelessWidget {
           ...state.restaurants.where((r) => !r.isOpen),
         ];
 
-        return Column(
-          mainAxisSize: MainAxisSize.min,
-          children: [
-            SectionHeaderWidget(
-              title: context.l10n.allRestaurants,
-            ).horizontal(16.w),
-            SizedBox(height: 8.w),
-            ListView.separated(
-              physics: const NeverScrollableScrollPhysics(),
-              shrinkWrap: true,
-              padding: EdgeInsets.zero,
+        return SliverMainAxisGroup(
+          slivers: [
+            SliverToBoxAdapter(
+              child: SectionHeaderWidget(
+                title: context.l10n.allRestaurants,
+              ).horizontal(16.w),
+            ),
+            SliverToBoxAdapter(child: SizedBox(height: 8.w)),
+            SliverList.separated(
               itemCount: sortedRestaurants.length,
               separatorBuilder: (context, index) => SizedBox(height: 4.w),
-              itemBuilder: (context, index) {
-                return CustomItemAnimator(
-                  index: index,
-                  animationType: CustomItemAnimationType.slide,
-                  child: HRestaurantCardWidget(
-                    restaurant: sortedRestaurants[index],
-                  ),
-                );
-              },
+              itemBuilder: (context, index) => CustomItemAnimator(
+                index: index,
+                animationType: CustomItemAnimationType.slide,
+                child: HRestaurantCardWidget(
+                  restaurant: sortedRestaurants[index],
+                ),
+              ),
             ),
-            SizedBox(height: 20.w),
+            SliverToBoxAdapter(child: SizedBox(height: 20.w)),
           ],
         );
       },

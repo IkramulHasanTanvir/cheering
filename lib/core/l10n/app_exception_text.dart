@@ -1,5 +1,6 @@
 import 'package:cheering/core/errors/app_exception.dart';
 import 'package:cheering/core/l10n/generated/app_localizations.dart';
+import 'package:cheering/core/services/current_location_service.dart';
 
 /// User-facing text for an [AppException] in the current language.
 ///
@@ -18,5 +19,16 @@ extension AppExceptionText on AppException {
     ServerException(:final statusCode) when (statusCode ?? 500) >= 500 =>
       l10n.errorGeneric,
     _ => message,
+  };
+}
+
+/// User-facing text for a [CurrentLocationFailure] in the current language.
+extension CurrentLocationFailureText on CurrentLocationFailure {
+  String localized(AppLocalizations l10n) => switch (this) {
+    CurrentLocationFailure.serviceDisabled => l10n.locationServiceDisabled,
+    CurrentLocationFailure.permissionDenied => l10n.locationPermissionDenied,
+    CurrentLocationFailure.permissionDeniedForever =>
+      l10n.locationPermissionDeniedForever,
+    CurrentLocationFailure.unavailable => l10n.locationUnavailable,
   };
 }

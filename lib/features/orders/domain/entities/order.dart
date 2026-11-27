@@ -4,8 +4,9 @@ import 'package:meta/meta.dart';
 import 'package:cheering/shared/delivery/rider.dart';
 
 /// An order as shown in the order list.
+/// `base`: extended by [OrderDetail] only, never implemented.
 @immutable
-class Order extends Equatable {
+base class Order extends Equatable {
   const Order({
     required this.id,
     required this.orderNumber,

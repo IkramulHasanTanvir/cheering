@@ -49,7 +49,7 @@ class ManualAddressLocationSheet extends StatelessWidget {
                   crossAxisAlignment: CrossAxisAlignment.start,
                   children: [
                     Text(
-                      address.isEmpty ? 'Loading...' : address,
+                      address.isEmpty ? context.l10n.loadingText : address,
                       style: context.textTheme.titleMedium,
                       maxLines: 1,
                       overflow: TextOverflow.ellipsis,

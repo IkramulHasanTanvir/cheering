@@ -46,6 +46,8 @@ class _OrderTrackingMapPageState extends State<OrderTrackingMapPage> {
       final overlay = await TrackingMapOverlay.build(
         tracking: widget.tracking,
         directionsClient: widget.directions,
+        riderLabel: context.l10n.rider,
+        routeColor: context.colors.info,
       );
       if (!mounted) return;
       _overlay.value = overlay;

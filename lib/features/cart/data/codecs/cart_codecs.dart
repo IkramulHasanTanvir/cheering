@@ -2,7 +2,7 @@ import 'package:cheering/core/cache/json_codec.dart';
 import 'package:cheering/core/utils/json_read.dart';
 import 'package:cheering/features/cart/domain/entities/cart.dart';
 import 'package:cheering/features/cart/domain/entities/checkout_summary.dart';
-import 'package:cheering/features/food/food.dart';
+import 'package:cheering/features/food/food_data.dart';
 
 /// JSON mapping for the cart API. Used for responses and for the cache.
 abstract final class CartCodecs {

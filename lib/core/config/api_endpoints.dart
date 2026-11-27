@@ -60,6 +60,18 @@ class ApiEndpoints {
   static String orderReviews(String id) => '/orders/$id/reviews';
   static String orderMessages(String id) => '/orders/$id/messages';
 
+  // ── Payments ────────────────────────────────────────────────
+  static const String epsPayments = '/payments/eps';
+  static String payment(String id) => '/payments/$id';
+
+  /// EPS sends the payment WebView here (`…/{id}/success|fail|cancel`)
+  /// once the customer is done. Relative to the base URL.
+  static const String epsReturnPath = '/payments/eps/return/';
+
+  /// Where EPS's return page sends the app once the server has it set:
+  /// `crshop://payment?payment_id=…&status=PAID&order_id=…`.
+  static const String paymentDeepLink = 'crshop://payment';
+
   // ── Devices & Notifications ─────────────────────────────────
   static const String devices = '/users/me/devices';
   static String deleteDevice(String fcmToken) => '/users/me/devices/$fcmToken';

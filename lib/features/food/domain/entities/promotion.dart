@@ -1,6 +1,8 @@
 import 'package:equatable/equatable.dart';
+import 'package:meta/meta.dart';
 
-class Promotion extends Equatable {
+@immutable
+final class Promotion extends Equatable {
   const Promotion({
     required this.code,
     required this.title,

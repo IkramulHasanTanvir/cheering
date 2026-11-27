@@ -1,6 +1,8 @@
 import 'package:equatable/equatable.dart';
+import 'package:meta/meta.dart';
 
-class MenuVariant extends Equatable {
+@immutable
+final class MenuVariant extends Equatable {
   const MenuVariant({
     required this.id,
     required this.name,
@@ -18,7 +20,8 @@ class MenuVariant extends Equatable {
   List<Object?> get props => [id, name, price, isDefault, isAvailable];
 }
 
-class MenuAddOn extends Equatable {
+@immutable
+final class MenuAddOn extends Equatable {
   const MenuAddOn({
     required this.id,
     required this.name,
@@ -34,7 +37,8 @@ class MenuAddOn extends Equatable {
   List<Object?> get props => [id, name, price, isAvailable];
 }
 
-class MenuItem extends Equatable {
+@immutable
+final class MenuItem extends Equatable {
   const MenuItem({
     required this.id,
     this.categoryId,
@@ -84,7 +88,8 @@ class MenuItem extends Equatable {
   ];
 }
 
-class MenuCategory extends Equatable {
+@immutable
+final class MenuCategory extends Equatable {
   const MenuCategory({
     required this.id,
     required this.name,
