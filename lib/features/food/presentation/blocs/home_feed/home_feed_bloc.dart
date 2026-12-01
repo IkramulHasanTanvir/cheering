@@ -1,3 +1,4 @@
+import 'package:bloc_concurrency/bloc_concurrency.dart';
 import 'package:flutter_bloc/flutter_bloc.dart';
 import 'package:rxdart/rxdart.dart';
 import '../../../../food/domain/entities/home_feed_entity.dart';
@@ -13,7 +14,9 @@ class HomeFeedBloc extends Bloc<HomeFeedEvent, HomeFeedState> {
 
   HomeFeedBloc(this._getHomeFeedUseCase, this._getCategoriesUseCase)
     : super(const HomeFeedState()) {
-    on<LoadHomeFeed>(_onLoadHomeFeed);
+    // A new load (e.g. after the location changes) cancels the old one, so a
+    // late response for the previous location can't overwrite the new feed.
+    on<LoadHomeFeed>(_onLoadHomeFeed, transformer: restartable());
   }
 
   Future<void> _onLoadHomeFeed(

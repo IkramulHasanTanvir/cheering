@@ -30,8 +30,22 @@ class FoodScreen extends StatelessWidget {
       listenWhen: (previous, current) =>
           previous.activeAddress != current.activeAddress,
       listener: (context, state) {
+        // Everything location-based reloads. These go through the same
+        // restartable handlers as the first load, so a slower request for the
+        // previous location is cancelled instead of overwriting this one.
         context.read<HomeFeedBloc>().add(const LoadHomeFeed());
-        context.read<ReelsBloc>().add(const RefreshReels());
+        final reels = context.read<ReelsBloc>();
+        reels.add(
+          LoadReels(params: reels.state.currentParams.copyWith(offset: 0)),
+        );
+        final restaurants = context.read<RestaurantListBloc>();
+        restaurants.add(
+          LoadRestaurants(
+            params:
+                restaurants.state.baseParams ??
+                const RestaurantQueryParams(limit: 50, radius: 25000),
+          ),
+        );
       },
       child: BlocBuilder<HomeFeedBloc, HomeFeedState>(
         builder: (context, state) {

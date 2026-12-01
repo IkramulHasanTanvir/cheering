@@ -1,3 +1,4 @@
+import 'package:bloc_concurrency/bloc_concurrency.dart';
 import 'package:flutter_bloc/flutter_bloc.dart';
 import '../../../domain/entities/reel_entity.dart';
 import '../../../domain/usecases/get_reels_usecase.dart';
@@ -8,8 +9,8 @@ class ReelsBloc extends Bloc<ReelsEvent, ReelsState> {
   final GetReelsUseCase _getReelsUseCase;
 
   ReelsBloc(this._getReelsUseCase) : super(const ReelsState()) {
-    on<LoadReels>(_onLoadReels);
-    on<RefreshReels>(_onRefreshReels);
+    on<LoadReels>(_onLoadReels, transformer: restartable());
+    on<RefreshReels>(_onRefreshReels, transformer: restartable());
     on<LoadMoreReels>(_onLoadMoreReels);
   }
 

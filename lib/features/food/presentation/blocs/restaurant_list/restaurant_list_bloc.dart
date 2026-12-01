@@ -1,3 +1,4 @@
+import 'package:bloc_concurrency/bloc_concurrency.dart';
 import 'package:flutter_bloc/flutter_bloc.dart';
 import '../../../../food/domain/entities/restaurant_entity.dart';
 import '../../../../food/domain/usecases/get_restaurants_usecase.dart';
@@ -10,7 +11,7 @@ class RestaurantListBloc
 
   RestaurantListBloc(this._getRestaurantsUseCase)
     : super(const RestaurantListState()) {
-    on<LoadRestaurants>(_onLoadRestaurants);
+    on<LoadRestaurants>(_onLoadRestaurants, transformer: restartable());
     on<RefreshRestaurants>(_onRefreshRestaurants);
     on<ApplyRestaurantFilter>(_onApplyFilter);
   }

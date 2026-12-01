@@ -67,13 +67,22 @@ class AddressBloc extends Bloc<AddressEvent, AddressState> {
           final defaultId =
               addresses.where((a) => a.isDefault).firstOrNull?.id;
 
+          // Only the first load picks the server default. After that, keep
+          // what the user selected (current location or a saved address) as
+          // long as it still exists — otherwise every refresh, including the
+          // cached-then-fresh pair, would jump back to the default.
+          final current = state.activeDefaultId;
+          final keepCurrent =
+              state.addresses.isNotEmpty &&
+              (current == AddressEntity.currentLocationId ||
+                  addresses.any((a) => a.id == current));
+
           return state.copyWith(
             status: AddressStatus.success,
             addresses: addresses,
-            activeDefaultId:
-                defaultId ??
-                state.activeDefaultId ??
-                AddressEntity.currentLocationId,
+            activeDefaultId: keepCurrent
+                ? current
+                : defaultId ?? current ?? AddressEntity.currentLocationId,
             clearError: true,
           );
         },
