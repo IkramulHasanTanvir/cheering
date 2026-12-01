@@ -5,8 +5,6 @@ import '../../../../core/router/app_router_notifier.dart';
 import '../../../../core/services/active_location_service.dart';
 import '../../../../core/services/current_location_service.dart';
 import '../../../../core/services/notification_service.dart';
-import '../../../address/presentation/bloc/address_bloc.dart';
-import '../../../address/presentation/bloc/address_event.dart';
 import '../../../profile/presentation/bloc/profile_bloc.dart';
 import '../../../profile/presentation/bloc/profile_event.dart';
 import '../../data/services/biometric_service.dart';
@@ -385,7 +383,6 @@ class AuthBloc extends Bloc<AuthEvent, AuthState> {
     try {
       getIt<ActiveLocationService>().clear();
       CurrentLocationService.clearCache();
-      getIt<AddressBloc>().add(const ClearAddressesEvent());
       getIt<ProfileBloc>().add(const ProfileSessionCleared());
     } catch (_) {}
   }

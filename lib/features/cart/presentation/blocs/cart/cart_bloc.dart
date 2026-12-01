@@ -28,20 +28,33 @@ class CartBloc extends Bloc<CartEvent, CartState> {
     on<RemoveCartItemEvent>(_onRemoveCartItem);
   }
 
+  /// Bumped by every event that changes the cart. A load that started before
+  /// a change must not overwrite it with its older server/cached copy.
+  int _changeCount = 0;
+
+  @override
+  void onEvent(CartEvent event) {
+    super.onEvent(event);
+    if (event is! LoadCart) _changeCount++;
+  }
+
   void _onClearCart(ClearCart event, Emitter<CartState> emit) {
     emit(const CartState());
   }
 
   Future<void> _onLoadCart(LoadCart event, Emitter<CartState> emit) async {
+    final startedAt = _changeCount;
     emit(state.copyWith(status: CartStatus.loading, clearError: true));
     try {
       await emit.forEach<CartEntity>(
         _getCartUseCase(),
-        onData: (cart) => state.copyWith(
-          status: CartStatus.success,
-          cart: cart,
-          clearError: true,
-        ),
+        onData: (cart) => _changeCount != startedAt
+            ? state.copyWith(status: CartStatus.success)
+            : state.copyWith(
+                status: CartStatus.success,
+                cart: cart,
+                clearError: true,
+              ),
         onError: (error, _) => state.copyWith(
           status: CartStatus.failure,
           errorMessage: error.toString(),

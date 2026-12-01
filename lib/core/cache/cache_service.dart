@@ -24,5 +24,8 @@ abstract interface class CacheService {
 
   Future<void> remove(String key);
 
+  /// Removes every key starting with [prefix], e.g. all pages of a list.
+  Future<void> removeByPrefix(String prefix);
+
   Future<void> clear();
 }

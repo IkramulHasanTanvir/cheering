@@ -36,7 +36,12 @@ void setupCoreDependencies(GetIt getIt) {
         );
       },
       onLogout: () async {
+        // Session expired (refresh failed). Clear user data so the next login
+        // doesn't see this user's cached profile, cart, orders or addresses.
         await TokenStorage.clearTokens();
+        await getIt<CacheService>().clear();
+        getIt<ActiveLocationService>().clear();
+        CurrentLocationService.clearCache();
         getIt<AppRouterNotifier>().updateAuth(isAuthenticated: false);
       },
     ),

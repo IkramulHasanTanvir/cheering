@@ -1,3 +1,4 @@
+import 'package:bloc_concurrency/bloc_concurrency.dart';
 import 'package:flutter_bloc/flutter_bloc.dart';
 import '../../../../orders/domain/entities/order_entity.dart';
 import '../../../../orders/domain/usecases/get_orders_usecase.dart';
@@ -8,8 +9,10 @@ class OrderListBloc extends Bloc<OrderListEvent, OrderListState> {
   final GetOrdersUseCase _getOrdersUseCase;
 
   OrderListBloc(this._getOrdersUseCase) : super(const OrderListState()) {
-    on<LoadOrders>(_onLoadOrders);
-    on<RefreshOrders>(_onRefreshOrders);
+    // Switching tabs quickly must not let the previous tab's late response
+    // overwrite the current one.
+    on<LoadOrders>(_onLoadOrders, transformer: restartable());
+    on<RefreshOrders>(_onRefreshOrders, transformer: restartable());
   }
 
   Future<void> _onLoadOrders(

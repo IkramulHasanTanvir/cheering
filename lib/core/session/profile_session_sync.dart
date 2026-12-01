@@ -48,6 +48,7 @@ class _ProfileSessionSyncState extends State<ProfileSessionSync> {
     if (_wasAuthenticated && !isAuthenticated) {
       profileBloc.add(const ProfileSessionCleared());
       cartBloc.add(const ClearCart());
+      addressBloc.add(const ClearAddressesEvent());
     } else if (!_wasAuthenticated && isAuthenticated) {
       _requestProfileIfNeeded(profileBloc);
       cartBloc.add(const LoadCart());

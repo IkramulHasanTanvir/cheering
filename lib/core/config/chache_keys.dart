@@ -12,7 +12,9 @@ class CacheKeys {
   static const String cart = 'cart_data';
   static String checkoutSummary(Map<String, dynamic> query) =>
       'checkout_summary_${_q(query)}';
-  static String orders(Map<String, dynamic> query) => 'orders_${_q(query)}';
+  static const String ordersPrefix = 'orders_';
+  static String orders(Map<String, dynamic> query) =>
+      '$ordersPrefix${_q(query)}';
   static String orderMessages(String orderId) => 'order_messages_$orderId';
   static const String favorites = 'favorites_data';
 

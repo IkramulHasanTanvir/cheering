@@ -169,6 +169,14 @@ class HiveCacheService implements CacheService {
   }
 
   @override
+  Future<void> removeByPrefix(String prefix) async {
+    final keys = _box.keys
+        .where((k) => k is String && k.startsWith(prefix))
+        .toList();
+    if (keys.isNotEmpty) await _box.deleteAll(keys);
+  }
+
+  @override
   Future<void> clear() async {
     await _box.clear();
   }
