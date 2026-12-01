@@ -24,7 +24,7 @@ class FoodRepositoryImpl implements IFoodRepository {
   @override
   Stream<HomeFeedEntity> getHomeFeed({double? lat, double? lng}) {
     return _cache.getOrFetch<HomeFeedModel>(
-      CacheKeys.homeFeed,
+      CacheKeys.homeFeed(lat: lat, lng: lng),
       fromJson: (json) => HomeFeedModel.fromJson(json),
       toJson: (data) => data.toJson(),
       fetch: () => _remoteSource.getHomeFeed(lat: lat, lng: lng),

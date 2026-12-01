@@ -1,6 +1,5 @@
 import 'dart:io';
 import 'package:dio/dio.dart';
-import 'package:dio_cache_interceptor/dio_cache_interceptor.dart';
 import 'package:flutter/foundation.dart';
 import '../config/api_endpoints.dart';
 import '../errors/app_exception.dart';
@@ -15,7 +14,6 @@ import 'interceptors/queued_auth_interceptor.dart';
 
 class DioApiClient implements IApiClient {
   final Dio _dio;
-  late final CacheOptions defaultCacheOptions;
 
   DioApiClient({
     required String baseUrl,
@@ -45,13 +43,6 @@ class DioApiClient implements IApiClient {
            responseType: ResponseType.json,
          ),
        ) {
-    defaultCacheOptions = CacheOptions(
-      store: MemCacheStore(),
-      policy: CachePolicy.request,
-      maxStale: const Duration(days: 7),
-      priority: CachePriority.normal,
-    );
-
     _dio.interceptors.addAll([
       ConnectivityInterceptor(),
       QueuedAuthInterceptor(
@@ -62,7 +53,6 @@ class DioApiClient implements IApiClient {
         onLogout: onLogout,
         refreshEndpoint: refreshEndpoint,
       ),
-      DioCacheInterceptor(options: defaultCacheOptions),
       CustomRetryInterceptor(
         dio: _dio,
         retries: 2,

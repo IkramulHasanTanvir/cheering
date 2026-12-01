@@ -26,8 +26,19 @@ class HiveCacheService implements CacheService {
       Hive.registerAdapter(CacheEntryAdapter());
     }
 
-    _cacheBox = await Hive.openBox<CacheEntry>(_boxName);
+    final box = await Hive.openBox<CacheEntry>(_boxName);
+    _cacheBox = box;
+
+    // Expired entries are kept so they can be shown offline, but drop the
+    // ones that are too old to be useful.
+    final cutoff = DateTime.now().subtract(_keepStaleFor);
+    final oldKeys = box.keys
+        .where((k) => box.get(k)?.expiresAt.isBefore(cutoff) ?? true)
+        .toList();
+    if (oldKeys.isNotEmpty) await box.deleteAll(oldKeys);
   }
+
+  static const Duration _keepStaleFor = Duration(days: 7);
 
   Box<CacheEntry> get _box {
     final box = _cacheBox;
@@ -88,16 +99,16 @@ class HiveCacheService implements CacheService {
     required T Function(Map<String, dynamic> json) fromJson,
   }) {
     final entry = _box.get(key);
+    if (entry == null || entry.isExpired) return null;
+    return _read(key, entry, fromJson);
+  }
 
-    if (entry == null) {
-      return null;
-    }
-
-    if (entry.isExpired) {
-      _remove(key);
-      return null;
-    }
-
+  /// Decodes an entry regardless of expiry. Corrupt entries are removed.
+  T? _read<T>(
+    String key,
+    CacheEntry entry,
+    T Function(Map<String, dynamic> json) fromJson,
+  ) {
     final json = _decode(entry.bytes);
 
     if (json == null) {
@@ -122,12 +133,14 @@ class HiveCacheService implements CacheService {
     Duration ttl = const Duration(minutes: 30),
     bool skipFetchIfCached = false,
   }) async* {
-    final cached = get<T>(key, fromJson: fromJson);
+    // Emit cached data immediately, even if expired (stale-while-revalidate).
+    // The TTL only decides whether a refetch can be skipped.
+    final entry = _box.get(key);
+    final cached = entry == null ? null : _read<T>(key, entry, fromJson);
 
-    // Emit cached data immediately.
     if (cached != null) {
       yield cached;
-      if (skipFetchIfCached) return;
+      if (skipFetchIfCached && !entry!.isExpired) return;
     }
 
     // Fetch fresh data.
