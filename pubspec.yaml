@@ -25,6 +25,7 @@ dependencies:
   flutter_screenutil: ^5.9.3
   flutter_svg: ^2.3.0
   cached_network_image: ^3.4.1
+  flutter_cache_manager: ^3.4.2
   shimmer: ^4.0.0
   pinput: ^6.0.2
   google_maps_flutter: ^2.18.0

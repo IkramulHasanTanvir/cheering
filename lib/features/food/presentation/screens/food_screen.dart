@@ -43,7 +43,7 @@ class FoodScreen extends StatelessWidget {
           LoadRestaurants(
             params:
                 restaurants.state.baseParams ??
-                const RestaurantQueryParams(limit: 50, radius: 25000),
+                const RestaurantQueryParams(limit: 50),
           ),
         );
       },
@@ -54,7 +54,7 @@ class FoodScreen extends StatelessWidget {
               context.read<HomeFeedBloc>().add(const LoadHomeFeed());
               context.read<RestaurantListBloc>().add(
                 const LoadRestaurants(
-                  params: RestaurantQueryParams(limit: 50, radius: 25000),
+                  params: RestaurantQueryParams(limit: 50),
                 ),
               );
               context.read<ReelsBloc>().add(const RefreshReels());

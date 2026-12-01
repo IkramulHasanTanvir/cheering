@@ -1,3 +1,4 @@
+import 'package:bloc_concurrency/bloc_concurrency.dart';
 import 'package:flutter_bloc/flutter_bloc.dart';
 import '../../../../orders/domain/usecases/create_order_usecase.dart';
 import '../../../../orders/domain/entities/create_order_params.dart';
@@ -15,7 +16,12 @@ class CheckoutSummaryBloc
     this._getCheckoutSummaryUseCase,
     this._createOrderUseCase,
   ) : super(const CheckoutSummaryState()) {
-    on<LoadCheckoutSummary>(_onLoadCheckoutSummary);
+    // Only the latest request counts, so a slow response for a previous
+    // address or promo can't overwrite the current summary.
+    on<LoadCheckoutSummary>(
+      _onLoadCheckoutSummary,
+      transformer: restartable(),
+    );
     on<ApplyPromoCodeEvent>(_onApplyPromoCode);
     on<UpdateTipEvent>(_onUpdateTip);
     on<UpdateDeliveryTypeEvent>(_onUpdateDeliveryType);

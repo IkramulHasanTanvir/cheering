@@ -17,6 +17,7 @@ import 'package:flutter_screenutil/flutter_screenutil.dart';
 import 'package:cheering/features/cart/presentation/blocs/cart/cart_bloc.dart';
 import 'package:cheering/features/cart/presentation/blocs/cart/cart_event.dart';
 import 'package:cheering/features/cart/presentation/blocs/cart/cart_state.dart';
+import 'package:cheering/features/address/domain/entities/address_entity.dart';
 import 'package:cheering/features/address/presentation/bloc/address_bloc.dart';
 import 'package:flutter_bloc/flutter_bloc.dart';
 import 'package:go_router/go_router.dart';
@@ -40,6 +41,17 @@ class _CartScreenState extends State<CartScreen> {
         ),
       );
     }
+  }
+
+  /// Orders need a saved address (the API takes an `address_id`), so the GPS
+  /// location is saved first — the same add-address flow the address screen
+  /// uses. The new address becomes the selected one, then checkout opens.
+  Future<void> _saveCurrentLocationThenCheckout(AddressEntity current) async {
+    final saved = await context.push<bool>(
+      RoutePaths.addAddress,
+      extra: current.copyWith(id: '', type: AddressType.home, isDefault: false),
+    );
+    if (saved == true && mounted) context.push(RoutePaths.checkout);
   }
 
   @override
@@ -86,8 +98,14 @@ class _CartScreenState extends State<CartScreen> {
                       : () {
                           final addressState = context.read<AddressBloc>().state;
                           final activeAddress = addressState.activeAddress;
-                          if (activeAddress == null || activeAddress.isCurrentLocation) {
+                          final hasGpsFix = activeAddress != null &&
+                              activeAddress.latitude != 0 &&
+                              activeAddress.longitude != 0;
+                          if (activeAddress == null ||
+                              (activeAddress.isCurrentLocation && !hasGpsFix)) {
                             context.push(RoutePaths.address);
+                          } else if (activeAddress.isCurrentLocation) {
+                            _saveCurrentLocationThenCheckout(activeAddress);
                           } else {
                             final checkoutBloc = context.read<CheckoutSummaryBloc>();
                             final activeCode = checkoutBloc.state.currentParams?.promoCode ??

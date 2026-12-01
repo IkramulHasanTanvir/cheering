@@ -1,6 +1,7 @@
 import 'dart:async';
 import 'package:flutter/material.dart';
 import 'package:video_player/video_player.dart';
+import 'package:cheering/core/cache/video_cache.dart';
 import 'package:cheering/features/food/presentation/helpers/reels_video_controller_manager.dart';
 
 /// A high-performance, reusable video player widget optimized for previews,
@@ -192,12 +193,14 @@ class _PreviewVideoState extends State<PreviewVideo>
       }
     }
 
-    final controller = VideoPlayerController.networkUrl(
-      Uri.parse(url),
-      videoPlayerOptions: VideoPlayerOptions(
-        mixWithOthers: _effectiveMixWithOthers,
-      ),
+    final controller = await VideoCache.controllerFor(
+      url,
+      options: VideoPlayerOptions(mixWithOthers: _effectiveMixWithOthers),
     );
+    if (_disposed || widget.videoUrl.trim() != url) {
+      controller.dispose();
+      return;
+    }
     _controller = controller;
 
     try {

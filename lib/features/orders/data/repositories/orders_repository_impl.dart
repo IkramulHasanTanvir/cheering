@@ -20,14 +20,15 @@ class OrdersRepositoryImpl implements IOrdersRepository {
   @override
   Future<OrderDetailEntity> createOrder(CreateOrderParams params) async {
     final result = await _remoteSource.createOrder(params);
-    final order = result.fold(
-      onSuccess: (data) => data,
+    return result.fold(
+      onSuccess: (data) async {
+        // The server empties the cart and adds the order.
+        await _cache.remove(CacheKeys.cart);
+        await _cache.removeByPrefix(CacheKeys.ordersPrefix);
+        return data;
+      },
       onFailure: (e) => throw e,
     );
-    // The server empties the cart and adds the order.
-    await _cache.remove(CacheKeys.cart);
-    await _cache.removeByPrefix(CacheKeys.ordersPrefix);
-    return order;
   }
 
   @override
@@ -55,14 +56,18 @@ class OrdersRepositoryImpl implements IOrdersRepository {
   @override
   Future<void> cancelOrder(String orderId, String reason) async {
     final result = await _remoteSource.cancelOrder(orderId, reason);
-    result.fold(onSuccess: (_) {}, onFailure: (e) => throw e);
-    await _cache.removeByPrefix(CacheKeys.ordersPrefix);
+    return result.fold(
+      onSuccess: (_) => _cache.removeByPrefix(CacheKeys.ordersPrefix),
+      onFailure: (e) => throw e,
+    );
   }
 
   @override
   Future<void> submitReview(SubmitReviewParams params) async {
     final result = await _remoteSource.submitReview(params);
-    result.fold(onSuccess: (_) {}, onFailure: (e) => throw e);
-    await _cache.removeByPrefix(CacheKeys.ordersPrefix);
+    return result.fold(
+      onSuccess: (_) => _cache.removeByPrefix(CacheKeys.ordersPrefix),
+      onFailure: (e) => throw e,
+    );
   }
 }

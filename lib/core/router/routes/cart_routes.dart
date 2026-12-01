@@ -26,8 +26,22 @@ final List<RouteBase> cartRoutes = [
     builder: (context, state) {
       final addressId = context.read<AddressBloc>().state.activeDefaultId;
       final bloc = context.read<CheckoutSummaryBloc>();
-      if (addressId != null && bloc.state.currentParams == null) {
-        bloc.add(LoadCheckoutSummary(CheckoutSummaryParams(addressId: addressId)));
+      final current = bloc.state.currentParams;
+      // The bloc lives for the whole app, so its params can still hold the
+      // address from an earlier checkout. Reload whenever the selected address
+      // differs, otherwise the server checks delivery range against (and the
+      // order is placed to) the old address.
+      if (addressId != null && current?.addressId != addressId) {
+        bloc.add(
+          LoadCheckoutSummary(
+            CheckoutSummaryParams(
+              addressId: addressId,
+              promoCode: current?.promoCode,
+              tip: current?.tip,
+              deliveryType: current?.deliveryType ?? 'STANDARD',
+            ),
+          ),
+        );
       }
       return const CheckoutScreen();
     },

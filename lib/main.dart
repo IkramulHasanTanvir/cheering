@@ -1,12 +1,15 @@
+import 'dart:async';
 import 'dart:ui';
 import 'package:cheering/core/cache/hive_cache_service.dart';
 import 'package:flutter/material.dart';
 import 'package:flutter/services.dart';
 import 'package:firebase_core/firebase_core.dart';
 import 'package:firebase_messaging/firebase_messaging.dart';
+import 'package:lottie/lottie.dart';
 import 'firebase_options.dart';
 import 'app.dart';
 import 'core/config/app_config.dart';
+import 'core/utils/assets/assets.gen.dart';
 import 'core/di/service_locator.dart';
 import 'core/services/notification_service.dart';
 import 'core/storage/token_storage.dart';
@@ -34,6 +37,13 @@ void main() async {
   // Optimize image memory cache to prevent Out Of Memory crashes on low/mid-range phones
   PaintingBinding.instance.imageCache.maximumSize = 100;
   PaintingBinding.instance.imageCache.maximumSizeBytes = 50 << 20; // 50MB max
+
+  // The home banner Lottie is large (~3.5 MB JSON). Parse it off the UI thread
+  // while the rest of startup runs, so it is already in Lottie's cache when
+  // the home screen opens instead of appearing late.
+  unawaited(
+    AssetLottie(Assets.lotties.banner.path, backgroundLoading: true).load(),
+  );
 
   await Firebase.initializeApp(
     options: DefaultFirebaseOptions.currentPlatform,

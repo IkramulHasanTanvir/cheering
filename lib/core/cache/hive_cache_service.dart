@@ -14,6 +14,7 @@ class HiveCacheService implements CacheService {
 
   static const String _boxName = 'app_cache';
   static const int _typeId = 0;
+  static const Duration _keepStaleFor = Duration(days: 1);
 
   static Box<CacheEntry>? _cacheBox;
 
@@ -37,8 +38,6 @@ class HiveCacheService implements CacheService {
         .toList();
     if (oldKeys.isNotEmpty) await box.deleteAll(oldKeys);
   }
-
-  static const Duration _keepStaleFor = Duration(days: 7);
 
   Box<CacheEntry> get _box {
     final box = _cacheBox;

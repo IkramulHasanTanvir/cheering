@@ -123,7 +123,7 @@ class NearbyRestaurantsSection extends StatelessWidget {
         SectionHeaderWidget(
           title: 'Food Near 🔥',
           onTap: () {
-            context.push(RoutePaths.restaurantList, extra: RestaurantListArgs(title: 'Food Near 🔥', params: const RestaurantQueryParams(radius: 5000)));
+            context.push(RoutePaths.restaurantList, extra: RestaurantListArgs(title: 'Food Near 🔥', params: const RestaurantQueryParams()));
           }
         ).horizontal(16.w),
         SizedBox(height: 10.w),

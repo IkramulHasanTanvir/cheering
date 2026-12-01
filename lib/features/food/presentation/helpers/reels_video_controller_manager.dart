@@ -1,6 +1,7 @@
 import 'dart:async';
 import 'package:flutter/foundation.dart';
 import 'package:video_player/video_player.dart';
+import 'package:cheering/core/cache/video_cache.dart';
 
 /// Centralized manager & pool for [VideoPlayerController] instances used in Reels and Bites.
 ///
@@ -96,11 +97,9 @@ class ReelsVideoControllerManager {
   }) async {
     _evictOldIfNeeded();
 
-    final controller = VideoPlayerController.networkUrl(
-      Uri.parse(url),
-      videoPlayerOptions: VideoPlayerOptions(
-        mixWithOthers: mixWithOthers,
-      ),
+    final controller = await VideoCache.controllerFor(
+      url,
+      options: VideoPlayerOptions(mixWithOthers: mixWithOthers),
     );
 
     try {

@@ -37,10 +37,7 @@ final List<RouteBase> mainRoutes = [
                   create: (_) => getIt<ReelsBloc>()..add(const LoadReels()),
                 ),
                 BlocProvider(
-                  create: (_) => getIt<RestaurantListBloc>()..add(const LoadRestaurants(params: RestaurantQueryParams(
-                    limit: 50,
-                    radius: 25000,
-                  ))),
+                  create: (_) => getIt<RestaurantListBloc>()..add(const LoadRestaurants(params: RestaurantQueryParams(limit: 50))),
                 ),
               ],
               child: const FoodScreen(),
