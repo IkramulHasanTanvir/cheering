@@ -8,6 +8,8 @@ definitions:
     APP_ID: com.ctibd.cheering-bd
     PACKAGE_NAME: com.ctibd.cheering-bd
     APP_STORE_APPLE_ID: 6822406768
+    # Shorebird nijer default Flutter use kore; env_versions er sathe mil rakho
+    SHOREBIRD_FLUTTER_VERSION: 3.44.7
   scripts:
     - &install_deps
       name: Install Flutter dependencies
@@ -70,11 +72,17 @@ workflows:
       - name: Shorebird release iOS
         script: |
           set -e
-          LATEST=$(app-store-connect get-latest-testflight-build-number "$APP_STORE_APPLE_ID" 2>/dev/null || echo 0)
+          # Error lukano hoy na: fail korle log e karon dekha jabe
+          if ! LATEST=$(app-store-connect get-latest-testflight-build-number "$APP_STORE_APPLE_ID"); then
+            echo "WARNING: TestFlight build number pawa jay ni (upore error dekho), 0 dhora holo"
+            LATEST=0
+          fi
           if [ -z "$LATEST" ] || ! [ "$LATEST" -eq "$LATEST" ] 2>/dev/null; then
             LATEST=0
           fi
+          echo "Latest TestFlight build: $LATEST -> new build: $((LATEST + 1))"
           shorebird release ios \
+            --flutter-version="$SHOREBIRD_FLUTTER_VERSION" \
             --export-options-plist=/Users/builder/export_options.plist \
             -- --build-number=$((LATEST + 1))
     artifacts:
@@ -118,6 +126,7 @@ workflows:
         script: |
           set -e
           shorebird release android --artifact aab \
+            --flutter-version="$SHOREBIRD_FLUTTER_VERSION" \
             -- --build-number=$((PROJECT_BUILD_NUMBER + BUILD_NUMBER_OFFSET))
     artifacts:
       - build/app/outputs/bundle/release/*.aab
