@@ -1,4 +1,5 @@
 import 'package:cheering/core/common_widgets/quantity_button.dart';
+import 'package:cheering/core/helpers/toast_message_helper.dart';
 import 'package:cheering/core/router/route_paths.dart';
 import 'package:cheering/core/widgets/widgets.dart';
 import 'package:cheering/features/cart/domain/entities/add_cart_item_params.dart';
@@ -34,6 +35,12 @@ class ItemDetailsBottomBar extends StatelessWidget {
             ) ??
             0;
         void updateQuantity(int quantity) {
+          if (quantity > count) {
+            if (!menuItem.isAvailable) {
+              ToastMessageHelper.show('This item is currently unavailable.');
+              return;
+            }
+          }
           context.read<CartBloc>().add(
             AddOrUpdateCartItemEvent(
               AddCartItemParams(

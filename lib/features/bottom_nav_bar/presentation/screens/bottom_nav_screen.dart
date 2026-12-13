@@ -2,7 +2,6 @@ import 'package:flutter/foundation.dart';
 import 'package:flutter/material.dart';
 import 'package:go_router/go_router.dart';
 import 'package:upgrader/upgrader.dart';
-
 import '../../../../core/config/app_update_config.dart';
 import '../../../../core/router/app_router.dart';
 import '../../../../core/theme/app_theme_colors.dart';

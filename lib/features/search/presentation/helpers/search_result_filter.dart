@@ -7,6 +7,7 @@ abstract final class SearchResultFilter {
     required SearchFilterSelection filters,
   }) {
     final items = result.items.where((item) {
+      if (!item.isAvailable) return false;
       if (!_matchesPrice(item.basePrice, filters.priceRange)) return false;
       if (filters.dietary == SearchDietary.vegetarian && item.isVeg != true) {
         return false;

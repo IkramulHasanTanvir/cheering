@@ -62,6 +62,14 @@ class _CartScreenState extends State<CartScreen> {
           previous.cart != current.cart ||
           previous.errorMessage != current.errorMessage,
       builder: (context, state) {
+        final checkoutError = switch (state.cart) {
+          final cart? when !cart.restaurantIsOpen =>
+            'Restaurant is currently closed',
+          final cart? when cart.items.any((item) => !item.isAvailable) =>
+            'Remove unavailable items to continue',
+          _ => null,
+        };
+
         return SliverScaffold(
           isNavWrap: false,
           backgroundColor: context.colors.bgSecondary,
@@ -90,10 +98,8 @@ class _CartScreenState extends State<CartScreen> {
           bottomNavigationBar:
               state.cart?.items != null && state.cart!.items.isNotEmpty
               ? CartBottomBarWidget(
-                  errorText: state.cart?.restaurantIsOpen == false
-                      ? 'Restaurant is currently closed'
-                      : null,
-                  onPressed: state.cart?.restaurantIsOpen == false
+                  errorText: checkoutError,
+                  onPressed: checkoutError != null
                       ? null
                       : () {
                           final addressState = context.read<AddressBloc>().state;
