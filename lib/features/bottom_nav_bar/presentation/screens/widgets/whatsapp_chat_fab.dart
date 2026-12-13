@@ -175,7 +175,7 @@ class _HelpLabel extends StatelessWidget {
                 style: TextStyle(
                   fontFamily: FontFamily.sFPro,
                   color: context.colors.textPrimary,
-                  fontSize: 13.r,
+                  fontSize: 12.r,
                   fontWeight: FontWeight.w600,
                 ),
               ),
