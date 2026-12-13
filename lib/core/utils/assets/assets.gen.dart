@@ -367,8 +367,12 @@ class $AssetsLottiesGen {
   LottieGenImage get banner =>
       const LottieGenImage('assets/lotties/banner.json');
 
+  /// File path: assets/lotties/simple_bot.json
+  LottieGenImage get simpleBot =>
+      const LottieGenImage('assets/lotties/simple_bot.json');
+
   /// List of all assets
-  List<LottieGenImage> get values => [banner];
+  List<LottieGenImage> get values => [banner, simpleBot];
 }
 
 abstract final class Assets {

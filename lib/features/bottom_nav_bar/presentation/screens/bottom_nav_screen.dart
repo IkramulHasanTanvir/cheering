@@ -8,6 +8,7 @@ import '../../../../core/router/app_router.dart';
 import '../../../../core/theme/app_theme_colors.dart';
 import '../../data/models/nav_item_model.dart';
 import 'widgets/bottom_nav_bar.dart';
+import 'widgets/whatsapp_chat_fab.dart';
 
 class BottomNavScreen extends StatefulWidget {
   final StatefulNavigationShell navigationShell;
@@ -47,6 +48,7 @@ class _BottomNavScreenState extends State<BottomNavScreen> {
         extendBody: true,
         backgroundColor: context.colors.background,
         body: widget.navigationShell,
+        floatingActionButton: const WhatsAppChatFab(),
         bottomNavigationBar: BottomNavBar(
           navItems: NavItemModel.navItems,
           selectedIndex: widget.navigationShell.currentIndex,
