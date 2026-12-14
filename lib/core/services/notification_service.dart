@@ -1,5 +1,7 @@
 import 'dart:convert';
 import 'dart:io';
+import 'dart:typed_data';
+import 'package:dio/dio.dart';
 import 'package:firebase_core/firebase_core.dart';
 import 'package:firebase_messaging/firebase_messaging.dart';
 import 'package:flutter/widgets.dart';
@@ -81,14 +83,14 @@ class NotificationService {
       sound: true,
     );
 
-    // 4. Foreground push banner
+    // 4. Foreground push banner (iOS shows it via the presentation options)
     FirebaseMessaging.onMessage.listen((RemoteMessage message) {
       final notification = message.notification;
-      if (notification != null &&
-          (Platform.isAndroid || message.notification == null)) {
+      if (notification != null && Platform.isAndroid) {
         _showNotification(
           title: notification.title ?? 'Cheering',
           body: notification.body ?? '',
+          imageUrl: notification.android?.imageUrl,
           payload: jsonEncode(message.data),
         );
       }
@@ -113,16 +115,27 @@ class NotificationService {
   static Future<void> _showNotification({
     required String title,
     required String body,
+    String? imageUrl,
     String? payload,
   }) async {
-    const details = NotificationDetails(
+    final image = await _downloadImage(imageUrl);
+    final picture = image == null ? null : ByteArrayAndroidBitmap(image);
+
+    final details = NotificationDetails(
       android: AndroidNotificationDetails(
         _channelId,
         _channelName,
         importance: Importance.high,
         priority: Priority.high,
+        largeIcon: picture,
+        styleInformation: picture == null
+            ? null
+            : BigPictureStyleInformation(
+                picture,
+                hideExpandedLargeIcon: true,
+              ),
       ),
-      iOS: DarwinNotificationDetails(
+      iOS: const DarwinNotificationDetails(
         presentAlert: true,
         presentBadge: true,
         presentSound: true,
@@ -136,6 +149,20 @@ class NotificationService {
       notificationDetails: details,
       payload: payload,
     );
+  }
+
+  static Future<Uint8List?> _downloadImage(String? url) async {
+    if (url == null || url.isEmpty) return null;
+    try {
+      final response = await Dio().get<List<int>>(
+        url,
+        options: Options(responseType: ResponseType.bytes),
+      );
+      final bytes = response.data;
+      return bytes == null ? null : Uint8List.fromList(bytes);
+    } catch (_) {
+      return null;
+    }
   }
 
   static void _handleNavigation(Map<String, dynamic> data) {

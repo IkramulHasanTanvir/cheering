@@ -19,6 +19,7 @@ import 'core/storage/biometric_storage.dart';
 import 'core/storage/locale_storage.dart';
 import 'core/storage/onboarding_storage.dart';
 import 'core/storage/recent_search_storage.dart';
+import 'core/storage/in_app_message_storage.dart';
 import 'features/authentication/data/services/biometric_service.dart';
 
 void main() async {
@@ -59,6 +60,7 @@ void main() async {
   await LocaleStorage.init();
   await OnboardingStorage.init();
   await RecentSearchStorage.init();
+  await InAppMessageStorage.init();
   await setupServiceLocator();
   await NotificationService.init();
   await getIt<BiometricService>().loadUiKind();

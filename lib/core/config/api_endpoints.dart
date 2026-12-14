@@ -45,6 +45,7 @@ class ApiEndpoints {
   static String restaurantMenu(String id) => '/restaurants/$id/menu';
   static const String categories = '/categories';
   static const String search = '/search';
+  static const String inAppMessages = '/in-app-messages';
 
   // ── Cart & Checkout ────────────────────────────────────────
   static const String cart = '/cart';

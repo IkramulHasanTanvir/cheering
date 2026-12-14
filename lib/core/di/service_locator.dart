@@ -10,6 +10,7 @@ import 'tracking_dependencies.dart';
 import 'search_dependencies.dart';
 import 'chat_dependencies.dart';
 import 'favorites_dependencies.dart';
+import 'in_app_message_dependencies.dart';
 
 /// Global GetIt instance alias
 final GetIt getIt = GetIt.instance;
@@ -27,4 +28,5 @@ Future<void> setupServiceLocator() async {
   setupTrackingDependencies(getIt);
   setupSearchDependencies(getIt);
   setupChatDependencies(getIt);
+  setupInAppMessageDependencies(getIt);
 }

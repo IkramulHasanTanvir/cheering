@@ -5,6 +5,7 @@ import 'package:upgrader/upgrader.dart';
 import '../../../../core/config/app_update_config.dart';
 import '../../../../core/router/app_router.dart';
 import '../../../../core/theme/app_theme_colors.dart';
+import '../../../in_app_messages/presentation/helpers/in_app_message_presenter.dart';
 import '../../data/models/nav_item_model.dart';
 import 'widgets/bottom_nav_bar.dart';
 import 'widgets/whatsapp_chat_fab.dart';
@@ -22,6 +23,9 @@ class _BottomNavScreenState extends State<BottomNavScreen> {
   @override
   void initState() {
     super.initState();
+    WidgetsBinding.instance.addPostFrameCallback((_) {
+      if (mounted) InAppMessagePresenter.show(context);
+    });
   }
 
   void _onTabSelected(int index) {

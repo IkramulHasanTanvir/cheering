@@ -28,7 +28,7 @@ class PlacingOrderScreen extends StatefulWidget {
 
 class _PlacingOrderScreenState extends State<PlacingOrderScreen> {
   Timer? _timer;
-  final _secondsLeft = ValueNotifier<int>(5);
+  final _secondsLeft = ValueNotifier<int>(10);
 
   @override
   void initState() {
