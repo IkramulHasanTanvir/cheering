@@ -90,7 +90,8 @@ class NotificationService {
         _showNotification(
           title: notification.title ?? 'Cheering',
           body: notification.body ?? '',
-          imageUrl: notification.android?.imageUrl,
+          imageUrl:
+              notification.android?.imageUrl ?? message.data['image_url'],
           payload: jsonEncode(message.data),
         );
       }
